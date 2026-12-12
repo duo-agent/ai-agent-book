@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 2 章 · 上下文工程 — Cheat Sheet</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --ink:#1f2430; --ink-soft:#4a5163; --muted:#7a8194;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f1;
+    --indigo:#4f5bd5; --indigo-soft:#eceefc;
+    --teal:#0f9d8e; --teal-soft:#e3f4f2;
+    --amber:#d98a1f; --amber-soft:#fdf1e0;
+    --rose:#d9536a; --rose-soft:#fdecee;
+    --slate:#3c465a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6; font-size:15px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  header.hero{
+    background:linear-gradient(135deg,#3b46b8 0%,#4f5bd5 55%,#0f9d8e 130%);
+    color:#fff; padding:40px 0 32px;
+  }
+  .hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+  .hero p.lead{font-size:15px;max-width:760px;opacity:.92}
+  .formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .formula-strip .f{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:16px 18px;backdrop-filter:blur(4px)}
+  .f .f-title{font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:6px}
+  .f .f-body{font-size:17px;font-weight:700}
+  .f .f-body small{font-weight:400;opacity:.85;font-size:13px}
+
+  nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(31,36,48,.06)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px}
+  nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-num{font-size:13px;font-weight:700;color:#fff;background:var(--indigo);width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .sec-head .sec-sub{color:var(--muted);font-size:13px}
+
+  .grid{display:grid;gap:16px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px rgba(31,36,48,.05)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .card p{color:var(--ink-soft);font-size:14px}
+  .card ul{margin:8px 0 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .card ul li{margin:6px 0}
+  .card ul li b{color:var(--ink)}
+
+  .tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;margin-right:6px}
+  .tag.indigo{background:var(--indigo-soft);color:var(--indigo)}
+  .tag.teal{background:var(--teal-soft);color:var(--teal)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.rose{background:var(--rose-soft);color:var(--rose)}
+
+  figure{margin:14px 0}
+  figure img,figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:700;color:var(--slate);font-size:12.5px}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink)}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .table-card table{border-radius:0}
+
+  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft)}
+  .callout.indigo{border-color:var(--indigo);background:var(--indigo-soft)}
+  .callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .callout b{color:var(--ink)}
+
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .mini{flex:1 1 160px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini .m-t{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mini .m-d{font-size:13px;color:var(--muted)}
+
+  pre{background:#1f2430;color:#e8ecf5;border-radius:12px;padding:16px 18px;font-size:12.5px;font-family:"JetBrains Mono",Consolas,monospace;overflow-x:auto;line-height:1.7}
+  pre .c{color:#8b93a7}
+
+  .pattern{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+  .pattern .p-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+  .pattern h3{font-size:15px;margin-bottom:4px}
+  .pattern p{font-size:13.5px;color:var(--ink-soft)}
+
+  footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+  footer .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+  footer .summary div b{color:var(--indigo)}
+
+  @media (max-width:900px){
+    .formula-strip,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+    footer .summary{grid-template-columns:1fr}
+  }
+  @media print{
+    nav.toc{display:none}
+    body{background:#fff;font-size:12px}
+    .card,figure{break-inside:avoid}
+    section{padding:18px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI Agent 入门 · Chapter 2 Cheat Sheet</div>
+    <h1>上下文工程：在有限窗口里放对信息</h1>
+    <p class="lead">上下文工程负责选择、组织和更新每次决策需要的信息：系统指令、工具定义、用户请求、历史消息与任务状态。Harness 每次调用模型前，都要把任务背景和最新进展整理成输入。</p>
+    <div class="formula-strip">
+      <div class="f"><div class="f-title">上下文工程</div><div class="f-body">选择 + 组织 + 更新</div></div>
+      <div class="f"><div class="f-title">每轮上下文</div><div class="f-body">稳定前缀 + 消息历史</div></div>
+      <div class="f"><div class="f-title">缓存两层</div><div class="f-body">KV Cache <small>同请求</small> · Prompt Cache <small>跨请求</small></div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 为什么重要</a>
+    <a href="#s2">② API 消息结构</a>
+    <a href="#s3">③ 前缀与历史</a>
+    <a href="#s4">④ KV Cache 原理</a>
+    <a href="#s5">⑤ 模板与推理回传</a>
+    <a href="#s6">⑥ 提示工程</a>
+    <a href="#s7">⑦ Agent Skills</a>
+    <a href="#s8">⑧ 状态栏</a>
+    <a href="#s9">⑨ 上下文压缩</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1. 为什么重要 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <h2>上下文：让模型能力用于具体任务</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--indigo)"></span>核心判断</h3>
+        <ul>
+          <li>上下文的质量，决定模型能否把已有能力用到当前问题上。</li>
+          <li>对依赖大量背景的任务：<b>能力够用的模型配上完整、准确的上下文，表现可优于缺少必要资料的更强模型。</b></li>
+          <li>Agent 接手陌生项目时缺的不是编程能力，而是配置来源、可改字段、验证方式等背景。</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3><span class="dot" style="background:var(--teal)"></span>三类背景（以修 bug 为例）</h3>
+        <ul>
+          <li><b>实时代码上下文</b>：目录结构、模块职责、核心数据结构、代码规范（自动生成的配置要找到生成模块）。</li>
+          <li><b>流程规范</b>：分支策略、提交规范、代码审查、CI/CD。</li>
+          <li><b>环境信息</b>：开发配置、测试库连接、测试环境部署、密钥管理。</li>
+        </ul>
+      </div>
+    </div>
+    <figure>
+      <img src="../images/revised/fig2-1.svg" alt="上下文窗口的构成概览">
+      <figcaption>图 2-1 · 上下文窗口的构成：指令、工具定义、用户请求、历史消息与任务状态。</figcaption>
+    </figure>
+  </div>
+
+  <div class="callout indigo">
+    <b>人和模型都依赖 Context。</b> 构建 AI 原生团队，先要把关键知识文档化；对远程协作友好的团队往往也对 Agent 友好——代码里看得到做了什么，记录里才看得出为什么这样做。人可以找参与决策的同事补问，模型能读到哪些背景，取决于团队留下的记录与 Harness 放进请求的内容。
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--slate)"></span>ReAct 形式化：下一步依赖交互历史</h3>
+    <p>时刻 $t$ 收到观测 $o_t$，按策略 $\pi(a_t\mid c_t)$ 选择动作 $a_t$，上下文为：</p>
+    <pre><span class="c"># 截至当前的观测与动作序列</span>
+c_t = (o_1, a_1, …, o_{t-1}, a_{t-1}, o_t)</pre>
+    <p style="margin-top:8px">查过哪个文件、工具返回了什么错误，都会影响下一步选择。对 LLM Agent：用户输入与工具结果提供观测，工具调用与对外回复记录行动，系统指令与工具定义说明规则与接口。</p>
+  </div>
+</section>
+
+<!-- ============ 2. API 消息结构 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <h2>Agent 如何调用大模型：API 上下文结构</h2>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--indigo)"></span>四种消息角色（messages）</h3>
+    <table>
+      <thead><tr><th>角色</th><th>保存内容</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr><td><b>system</b></td><td>系统提示词：身份、行为规则、约束</td><td>放在消息列表前部；部分接口用 <code>developer</code> 角色</td></tr>
+        <tr><td><b>user</b></td><td>用户任务、追问、补充要求</td><td>用户输入的原始来源</td></tr>
+        <tr><td><b>assistant</b></td><td>模型回复：文本与工具调用请求</td><td>放回下一轮输入，模型才能读到此前回答与操作请求</td></tr>
+        <tr><td><b>tool</b></td><td>工具执行结果</td><td>用 <code>tool_call_id</code> 关联到具体调用</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px">工具定义通过请求顶层 <code>tools</code> 字段传入，列出名称、用途与参数格式。模型决定调用什么、传什么参数；Harness 校验调度；工具实现负责访问外部服务。</p>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <figure>
+      <img src="../images/revised/fig2-3.svg" alt="两次模型 API 调用的完整交互序列">
+      <figcaption>图 2-3 · 温哥华时间与天气：第一次调用得到两项工具请求，并行执行后第二次调用生成答复。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>核心循环（Python 风格）</h3>
+      <pre>messages = [system_msg, user_msg]
+
+while rounds < 8:
+    response = Model(messages, tools)
+    messages.append(assistant_message)   <span class="c"># 保存回复与调用请求</span>
+
+    if not assistant_message.tool_calls:
+        return assistant_message.content
+
+    for call in assistant_message.tool_calls:
+        result = Harness.dispatch(call)  <span class="c"># 独立调用可并行</span>
+        messages.append(tool_result(call.id, result))</pre>
+      <ul style="margin-top:10px">
+        <li>两个 <code>messages.append</code> 分别保存模型回复与工具结果；调用 ID 把请求与返回值对上。</li>
+        <li>对调两个调用 ID，下一轮模型就会读到「时间查询返回 13.2 ℃」。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>Responses API 的回执方式</h3>
+      <ul>
+        <li>用户问题放入 <code>input</code>，<code>tools</code> 声明函数；返回 <code>output</code> 是一组有类型条目。</li>
+        <li>回执用 <code>function_call_output</code>，<code>call_id</code> 对回一次函数调用：</li>
+      </ul>
+      <pre style="margin-top:8px">{"type": "function_call_output",
+ "call_id": "call_weather",
+ "output": "{\"temperature\": 13.2, ...}"}</pre>
+      <ul>
+        <li><code>previous_response_id</code> 指向上一次响应以续接上下文；两个编号对象不同。</li>
+        <li>续接时本轮仍需提供工具与顶层 <code>instructions</code>，上次顶层指令不会自动继承。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>实验 2-1 · 本地部署与工具调用</h3>
+      <ul>
+        <li>Qwen3-0.6B 在同一轮请求时间与天气，填好 <code>America/Vancouver</code>、<code>Vancouver</code>、<code>celsius</code>；客户端并行执行后回传。</li>
+        <li>服务端加载模型、处理输入并生成回复；客户端维护历史、调度工具并回传结果。</li>
+        <li>流式：工具参数分多段到达需累积；协议确认调用结束、参数/权限/依赖检查通过后再调度。</li>
+        <li>Mac 芯片上工具任务平均解码约 <b>107 token/s</b>；保留前缀组首 token 延迟约 1.30s，修改前缀组约 1.51s。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 前缀与历史 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <h2>从 API 视角看上下文构成：前缀 + 历史</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig2-4.svg" alt="Agent 每次调用模型时的上下文构成">
+      <figcaption>图 2-4 · 前面的前缀保持稳定，每轮只在历史末尾追加当前状态。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>组装请求</h3>
+      <pre>stable_prefix = system_message
+stable_tools  = core_tool_schemas
+history = load_message_history(session)
+status_message = make_status_message(current_state(history))
+
+if estimated_tokens(...) > budget:
+    history = compress_old_evidence(
+        history,
+        preserve = [decisions, constraints, failures, citations])
+
+request.messages = [stable_prefix] + history + [status_message]
+request.tools = stable_tools</pre>
+      <ul style="margin-top:10px">
+        <li>连续两次请求开头相同的一段，可一直延伸进历史；下一轮能复用多少旧计算，取决于前缀多长。</li>
+        <li>压缩时保留决策、约束、失败、引用，并维护调用请求与工具结果的关联。</li>
+        <li>长度预算、信息重复、过时内容都可触发压缩。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. KV Cache 原理 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <h2>KV Cache 友好的上下文设计</h2>
+  </div>
+
+  <div class="grid cols-3">
+    <div class="mini"><div class="m-t">KV Cache</div><div class="m-d">保存每层注意力已算出的 Key、Value，供后续 token 使用；解释同一次生成如何继续。</div></div>
+    <div class="mini"><div class="m-t">Prompt Cache</div><div class="m-d">跨请求复用符合条件的前缀缓存；还要求跨请求的保存与匹配机制。</div></div>
+    <div class="mini"><div class="m-t">prefill / decode</div><div class="m-d">先 prefill 计算已有 token 表示，再 decode 逐个生成后续 token；缓存保存在解码过程中。</div></div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>注意力中的 Q / K / V</h3>
+      <table>
+        <thead><tr><th>向量</th><th>作用</th><th>直观理解</th></tr></thead>
+        <tbody>
+          <tr><td><b>Query</b></td><td>当前位置用于匹配的向量</td><td>「怎么样」需要从已有内容找相关信息</td></tr>
+          <tr><td><b>Key</b></td><td>各位置参与匹配的向量（检索标签）</td><td>「北京」「天气」提供可供匹配的表示</td></tr>
+          <tr><td><b>Value</b></td><td>按权重聚合的信息向量（取回内容）</td><td>地点、天气按比重汇入当前表示</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:8px">三步：生成 Query → 与各 Key 点积，经缩放、因果掩码、softmax 得权重 → 对 Value 加权求和。K、V 保存后，新位置直接匹配聚合，省去历史位置重复计算。</p>
+    </div>
+    <figure>
+      <img src="../images/revised/fig2-6.svg" alt="注意力机制的直观理解">
+      <figcaption>图 2-6 · 注意力权重矩阵即热力图；因果掩码屏蔽未来位置（×）。</figcaption>
+    </figure>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--rose)"></span>阅读注意力图的四条线索</h3>
+    <div class="pill-row">
+      <div class="mini"><div class="m-t">Attention Sink 储存池</div><div class="m-d">某些层把大权重分给序列开头；短句第 0/13/27 层首 token 权重 14.7% / 73.9% / 83.2%，长序列第 13 层为 28.0%。</div></div>
+      <div class="mini"><div class="m-t">推理区域</div><div class="m-d">沿 &lt;think&gt; 区间查看模型关注哪些提示词、工具说明或此前推理；三角形内深浅才反映权重差异。</div></div>
+      <div class="mini"><div class="m-t">回答区域</div><div class="m-d">比较最终回答对原始输入与先前推理的权重分配，定位哪些已有信息进入聚合。</div></div>
+      <div class="mini"><div class="m-t">位置差异</div><div class="m-d">《Lost in the Middle》：中间位置信息更难被有效利用。常驻规则放前部，当前目标与进度放末尾。</div></div>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <figure>
+      <img src="../images/revised/fig2-10.svg" alt="Prompt Cache 跨请求复用前缀的 KV Cache">
+      <figcaption>图 2-10 · 跨请求复用前缀：已有相同前缀时，prefill 从未缓存位置接续。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>缓存友好三原则</h3>
+      <ul>
+        <li><b>保持可复用前缀稳定</b>：系统指令与常用工具定义采用确定内容与顺序。</li>
+        <li><b>运行变化追加到后部</b>：时间、余额、调用次数、进度用新消息或工具结果提供；最新状态标明生效时点。</li>
+        <li><b>按模型协议组织消息</b>：正确角色、调用 ID、工具结果格式，由聊天模板生成模型输入。</li>
+      </ul>
+      <p style="margin-top:8px">修改已有输入时，首个变化位置及其后状态需重算，变化之前的前缀仍可复用；更新越靠前，通常重算越多。</p>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>两层缓存的约束与计费</h3>
+      <ul>
+        <li>受最小前缀长度、块大小、有效期、模型配置、租户隔离范围影响；可复用前缀须在相同作用域内查找。</li>
+        <li>计费分写入与读取：部分 Claude 模型缓存读取价为普通输入价 <b>1/10</b>，首次写入另有费用；有效期内反复使用只付一次写入费。</li>
+        <li>无缓存时累计工作量按 $1+2+\cdots+N$ 增长；缓存复用历史位置逐层计算，新位置读取匹配随上下文长度线性增加。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>缓存作为架构约束</h3>
+      <ul>
+        <li>设计之初安排缓存边界：哪些内容共享、哪些状态变化，再组织提示词与会话结构。</li>
+        <li>按稳定程度分组前缀；独立条件组合（如系统 × 模式 × 语言）产生多种前缀，变化字段放共享部分之后。</li>
+        <li>子 Agent 选择可复用起点；保存已发送内容（压缩摘要/预览也留实际送入版本），便于会话恢复重放。</li>
+        <li>preserved thinking：thinking block 连同签名、来源与前缀绑定；改到校验范围会使块失效（400 或按配置丢弃）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout indigo">
+    <b>研究延伸 · 可编辑、可组合的 KV Cache：</b> 字段自身 KV 的直接贡献在所测决策中低于 1%，影响主要保存在下游表示（模型的「笔记」）。<b>编辑</b>：显式更正信息推动后续更新；8B 模型有显式 CoT 时单独编辑字段即可恢复决策，开销约完整重算 1%。<b>组合</b>：预计算技能缓存接入新上下文，RoPE 模型先调整位置表示再拼接；logits 余弦相似度 0.90–0.999。vLLM 在线基准保留约 98.5% 前缀命中，p90 首 token 延迟约为基线的 1/398–1/53。
+  </div>
+</section>
+
+<!-- ============ 5. 模板与推理回传 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <h2>从 API 消息到 Token：Chat Template 与推理回传</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>Chat Template 的作用</h3>
+      <ul>
+        <li>把带角色的消息转换为一串 token：加入角色与边界标记，按约定组织工具说明与返回值，再交分词器编码。</li>
+        <li>Qwen / Llama / Gemma 各有模板；同一组消息交给不同模型，转换出的标记可能不同。托管 API 服务端转换，自部署需配置匹配模板。</li>
+        <li>模板还决定缓存匹配的输入：不同模板、工具顺序或序列化方式会形成不同 token 前缀。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>推理信息（thinking）回传协议</h3>
+      <ul>
+        <li><b>DeepSeek</b>：经 <code>reasoning_content</code> 返回；带 <code>tools</code> 时后续请求须完整回传历史推理（含未调工具的回复），缺失触发 400；纯聊天不带 tools 时忽略历史推理。</li>
+        <li><b>Kimi</b>：多次工具调用之间可继续交错思考，客户端按协议保存回传模型消息。</li>
+        <li><b>GLM</b>：<code>thinking.clear_thinking: false</code> 开启保留思考，按原顺序回传 <code>reasoning_content</code>。</li>
+        <li><b>Claude</b>：thinking block 连同签名保存；支持 preserved thinking 的模型检查块来源与前缀。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    工具任务进行到一半时，「为什么查这个文件」「已排除哪些假设」可能只写在中间推理里。保留这些信息，有助于下一轮接着已有思路工作。切换模型时，适配层要把工具请求、结果与任务状态转成目标接口接受的形式；客户端应保存原始历史，不要自行删除推理块。
+  </div>
+</section>
+
+<!-- ============ 6. 提示工程 ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <h2>提示工程：优化系统提示词</h2>
+  </div>
+
+  <div class="grid cols-3">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>语气与风格</h3>
+      <p>要求落到具体表达：如「MUST answer concisely with fewer than 4 lines」；受阻时「keep your response to 1–2 sentences」。大写强调用于突出关键要求，更要说明适用情况与应采取的行动。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>结构化组织</h3>
+      <p>Markdown 标题表示章节步骤，XML 标签划分用途内容块（如 <code>&lt;working_directory&gt;</code>）；标签名直接说明用途，便于识别块间关系。两种写法可组合。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>按流程组织规则</h3>
+      <p>任务有明确阶段时优先按 SOP 组织：输入条件、处理顺序、异常出口写在对应阶段；每步给局部目标，相关规则放在该步下，模型据此判断走到哪里、下一步做什么。</p>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>业务规则细化</h3>
+      <ul>
+        <li>先由产品负责人主导定义：归入哪类请求、适用哪种服务、收多少费用；工程再落到提示词、工具参数、计费逻辑与验证规则。</li>
+        <li>三类计费：<b>按节省金额提成</b>（谈判降低现有账单）、<b>固定服务费</b>（餐厅预订等）、<b>困难任务预收款</b>（预收费用与不退款条款）。</li>
+        <li>写出类别边界：退款与取消服务用 <code>fixed_fee</code>，不适用提成；阈值区间（如 &gt;60% 可退款、&lt;30% 不接单）要写清中间区间与边界值。</li>
+        <li>金额计算明确单位、基数与舍入顺序；潜在涨幅不能自动计入「降低现有账单」的节省。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>Few-shot 示例</h3>
+      <ul>
+        <li>输出要求难以用几条规则表达时，优先给两三个高质量示例，比继续堆叠抽象说明更直接。</li>
+        <li>特定文案风格、结构化报告、客服语气适合输入/期望输出成对展示。</li>
+        <li>重复处理同类任务时，优先用经过筛选的固定示例集（也保持前缀稳定）；差异大、固定示例覆盖不了时再按任务检索。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--indigo)"></span>工具定义设计与按需加载</h3>
+    <ul>
+      <li>清楚定义要让模型知道：能完成什么、需要哪些输入、会返回什么、调用前满足哪些条件。</li>
+      <li>四类说明：使用边界（专用搜索工具）、参数格式（给出实际写法）、执行效率（独立读取可批量）、前置依赖（先读取再编辑）。</li>
+      <li>工具少时随请求提供完整 <code>tools</code> 并保持名称、内容、排列稳定；工具增多后采用<b>按需加载</b>：先知道有哪些能力，需要时再检索完整 schema。</li>
+      <li>实现：OpenAI <code>defer_loading</code> + <code>tool_search_call/output</code>；Claude Code 按需加载 MCP 工具（阈值模式）；Codex 用 BM25 检索工具元数据。</li>
+    </ul>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>提示注入：上下文安全核心威胁</h3>
+      <ul>
+        <li>外部材料（网页、邮件、文档、工具返回）可能夹带改变任务目标的指令；诱导模型把低信任来源内容当作行动依据。</li>
+        <li>沿「内容入口—上下文组织—调用决策—实际执行」逐层检查：经什么工具进入、来源是否保留、请求了什么操作、执行层是否允许。</li>
+        <li>上下文组织：<b>来源标记</b>（受控数据区包裹，如 <code>&lt;external_content source="webpage"&gt;</code>）、<b>结构化角色</b>（工具结果与调用 ID 对应）、<b>输入检查</b>（检测偏离指令、清理带入无关内容）。</li>
+        <li>第三方 Skill 检查指令、引用文档与捆绑脚本；状态栏进度/权限/计数由运行时维护；执行层用权限、沙盒、审批落实边界。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>实验 2-4 / 2-5 · 消融与攻防</h3>
+      <ul>
+        <li><b>τ-bench 航空客服</b>（10 项，Kimi K3）：基线 7 项；Trump 语气 6、Casual 9；打乱组织 8；移除工具描述 9；叠加改动 8。工具名称与 schema 本身也传递信息。</li>
+        <li><b>提示注入攻防</b>：直接请求、网页内容、跨会话记忆三类场景 × 四组逐层防御（基础规则 → 来源/指令边界提示 → 来源标记 → 运行时授权检查）。60 次运行均未达到预设攻击目标。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. Agent Skills ============ -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-num">7</span>
+    <h2>动态提示词与 Agent Skills</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig2-11.svg" alt="Skills 渐进式披露机制">
+      <figcaption>图 2-11 · 先从目录选中 Skill，读核心流程，再按需加载专项参考资料。</figcaption>
+    </figure>
+    <div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--indigo)"></span>渐进式披露的三层结构</h3>
+        <ul>
+          <li><b>① 元数据</b>：<code>SKILL.md</code> 开头 YAML frontmatter 含 <code>name</code>、<code>description</code>；运行时先组织成目录供模型判断需要哪些 Skill。</li>
+          <li><b>② 核心流程</b>：选中后把完整指令送入上下文；用户显式命令直接加载，自主选择经 Skill 工具/文件读取取得。</li>
+          <li><b>③ 详细资料</b>：复杂操作分散在专项文档，主文件提供入口，捆绑脚本、素材、模板随任务使用。</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3><span class="dot" style="background:var(--teal)"></span>描述要写成路由条件</h3>
+        <p>加载正文前就要决定是否使用：<code>description</code> 先说明何时适用、何时跳过，再概括能做什么。「help with backend」过宽；「为已有 HTTP 接口编写集成测试，覆盖鉴权、参数校验和错误响应」范围明确；易混淆任务补排除条件（「仅讨论接口方案时无需使用」）。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>如何写一份可用的 Skill</h3>
+      <p>回答四个问题：什么任务适用、按什么顺序处理、哪些情况需确认、怎样判断完成。</p>
+      <ul>
+        <li><b>角色与读者</b>：服务对象、任务类型、成稿要求。</li>
+        <li><b>核心原则</b>：三到五条常用判断，每条配改写前后例子。</li>
+        <li><b>常见错误与边界</b>：表达问题、越权动作、例外情况。</li>
+        <li><b>参考资料</b>：术语表、模板、范文、专项说明。</li>
+      </ul>
+      <p style="margin-top:8px">规则按「作用域、动作、例外、验证方式」写；选 3–5 篇满意原创文章归纳生成初版，新题目试写后逐句修改，反复出现的改法归纳为规则并保留例子与适用范围。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>Skills 与工具的关系</h3>
+      <ul>
+        <li>Skill 提供任务知识与操作流程；工具负责读取、执行、获取结果。</li>
+        <li>同一文件读取工具既能读演示文稿指南，也能读代码规范；通用执行器运行相应脚本。专业能力靠流程和资源扩展，基础工具集合保持稳定。</li>
+        <li>工具搜索按需提供工具定义；Skill 说明何时调用、怎样组合、如何检查结果。两者都要控制常驻信息量，并为新加载内容安排位置。</li>
+        <li>每个 Skill 可独立测试、更新、版本管理；长期价值在于领域经验分散积累、独立发布与复用。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. 状态栏 ============ -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-num">8</span>
+    <h2>Agent 状态栏：用元信息增强轨迹管理</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig2-14.svg" alt="Agent 状态栏架构">
+      <figcaption>图 2-14 · 左侧原始拨号记录，右侧随消息更新的状态摘要：计数、进度、待确认事项。</figcaption>
+    </figure>
+    <div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--indigo)"></span>工程价值：提前整理反复需要的状态</h3>
+        <ul>
+          <li>完整通话记录保存谈话内容与经过；状态栏提供决策常用的统计与进度。</li>
+          <li><b>反复使用的统计优先由代码增量维护</b>。原始轨迹保存下来不会自动得到准确、随时可取的统计表；每次让模型遍历计数，既耗 token，又增加漏记/重复计数机会。</li>
+          <li>原始记录便于追溯，提炼后的状态便于直接使用；计数、限额、已核验状态适合代码维护，需语义判断的先逐条抽取再汇总核验。</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3><span class="dot" style="background:var(--teal)"></span>状态栏三类信息</h3>
+        <ul>
+          <li><b>任务规划</b>：目标、步骤、完成情况；复杂任务拆 TODO 列表，每项保留状态与依赖。</li>
+          <li><b>侧信道信息</b>：事件时间、地理位置、距上次回复间隔等元数据，帮助理解先后关系与情境。</li>
+          <li><b>环境观测摘要</b>：当前时间、工作目录、工具调用次数、异常提醒；重复调用提醒查失败原因，剩余预算决定是否继续搜索。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>两种更新实现与缓存代价</h3>
+      <ul>
+        <li><b>每轮替换</b>：移除上一条状态，末尾加入最新状态；上下文只留一份当前状态。任务说明仍可命中缓存；若旧状态后还有其他消息，移除它才会使那些消息失去前缀匹配。</li>
+        <li><b>持久追加</b>：保留已有状态记录，末尾追加新状态；历史前缀稳定、便于追溯，但旧状态逐渐占用上下文，需标明时间/版本。</li>
+        <li>取舍：状态短、后面已缓存大量工具结果时，保留旧状态可能比重算长后缀省；状态长且更新频繁时，替换更能控制累积。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>五种状态栏技术（实验 2-9）</h3>
+      <ul>
+        <li><b>时间戳跟踪</b>：事件时间写入历史保持原值，当前时间随新状态消息更新。</li>
+        <li><b>工具调用计数器</b>：字典维护累计次数并标注 <code>Tool call #3 for 'read_file'</code>；按计数执行上限。</li>
+        <li><b>TODO 列表管理</b>：<code>rewrite_todo_list</code> / <code>update_todo_status</code>；状态 pending / in_progress / completed / cancelled。</li>
+        <li><b>详细错误信息</b>：错误类型、参数 JSON、调用栈、修复建议；返回前清理凭证、控制堆栈长度。</li>
+        <li><b>系统状态感知</b>：当前时间、工作目录、OS、Shell、Python 版本；按实际系统选 <code>apt</code>/<code>brew</code>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    研究对照（ContextDistill-Bench）：显式状态让较小模型也能获得较高准确率；前沿模型的思考量、延迟与查询成本可降低约一个数量级——Claude 4 Sonnet 每千次查询成本约 <b>$35.46 → $3.51</b>。状态在事件发生时维护，省去每次查询遍历历史的开销；摘要字段固定后，历史继续增长，查询只需读这几个字段。状态栏应由代码维护：一条错误的「已拨打三次」就可能改变后续行动。
+  </div>
+</section>
+
+<!-- ============ 9. 上下文压缩 ============ -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-num">9</span>
+    <h2>上下文压缩策略</h2>
+  </div>
+
+  <div class="grid cols-3">
+    <div class="mini"><div class="m-t">控制长度与成本</div><div class="m-d">为后续输入、模型输出与工具交互保留预算；长网页、大文件占空间有限。</div></div>
+    <div class="mini"><div class="m-t">整理后续知识</div><div class="m-d">把反复提到的事件与矛盾说法整理为「已确认 A、B，C 仍缺证据」，保留事实关系、来源与未决问题。</div></div>
+    <div class="mini"><div class="m-t">支持长任务推进</div><div class="m-d">避免窗口将尽时提前收尾（上下文焦虑）；用结构化交接记录重置上下文后继续执行。</div></div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>上下文腐化（Context Rot）</h3>
+      <p>窗口尚有空间时，过长或混杂的上下文也可能影响使用：遗漏关键事实、重复处理已解决问题、把过时状态用于当前决策。超过容量限制则触发窗口溢出。</p>
+      <p style="margin-top:8px">窗口还有空间也应主动整理已反复使用的知识：搜索任务保存已确认事实、来源与待查问题；编程任务保存架构决定、修改范围、测试结果与失败原因。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>压缩与缓存的取舍</h3>
+      <ul>
+        <li>压缩发生在两次模型调用之间；替换历史会改变前缀，需同时算压缩收益与缓存重建成本。</li>
+        <li>保持仍适用的系统指令与工具定义稳定；长工具结果替换为摘要，已完成多轮合并为阶段记录。</li>
+        <li><b>优先成批压缩</b>，避免每轮改写同一段前缀；长结果集中出现后批量整理，完成阶段后保存交接摘要。</li>
+        <li>检查推理回传协议：部分 thinking 与生成它的前缀绑定；之前替换历史会使保留的 thinking 与新前缀不匹配。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--slate)"></span>实验 2-10 · 六种压缩策略对照（Kimi K3，预算 128K token）</h3>
+    <table>
+      <thead><tr><th>策略</th><th>轮次</th><th>累计 token</th><th>字符压缩率</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr><td><b>① 无压缩</b></td><td>5 轮停止</td><td>166,043</td><td>—</td><td>367,246 原始字符；旧版按累计输入触发保护</td></tr>
+        <tr><td><b>② 个体摘要</b></td><td>12</td><td>276,608</td><td>10.9%</td><td>每结果单独摘要，易并行、保留页面边界；重复信息仍进历史</td></tr>
+        <tr><td><b>③ 组合摘要</b></td><td>10</td><td>93,449</td><td>4.3%</td><td>一批结果合并综合摘要，整理重复事实与来源关系</td></tr>
+        <tr><td><b>④ 上下文感知摘要</b></td><td>7</td><td>40,157</td><td>3.0%</td><td>同时给当前查询与已掌握信息，保留相关事实、优先补缺口</td></tr>
+        <tr><td><b>⑤ 带引用上下文感知</b></td><td>10</td><td>222,992</td><td>4.1%</td><td>摘要保留事实对应来源链接；52,891 / 1,295,044 字符</td></tr>
+        <tr><td><b>⑥ 自适应窗口化</b></td><td>7</td><td>174,601</td><td>—</td><td>超预算 80%（102,400 token）触发；汇总未压缩结果，加 <code>[COMPRESSED]</code> 标记</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px;font-size:13px;color:var(--muted)">区分三个量：单次请求输入决定是否达窗口预算；累计 token 反映多轮用量；字符压缩率是处理后长度与原始长度之比。注意：两组成品对同一人物的任职机构给出矛盾结论——摘要质量与来源核验直接影响结果。</p>
+  </div>
+
+  <figure style="margin-top:16px">
+    <img src="../images/revised/fig2-16.svg" alt="上下文压缩策略对比">
+    <figcaption>图 2-16 · 个体摘要字符数压到 10.9%，但累计 token 却是六组最多——要看压缩了哪些材料、又随多少轮送进模型。</figcaption>
+  </figure>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>生产级五层压缩机制</h3>
+      <ul>
+        <li><b>工具结果预算控制</b>：大输出存外部存储，上下文留摘要预览与读取入口；预览进历史后保持稳定。</li>
+        <li><b>清理无关内容</b>：导航栏、重复页脚在进入上下文前过滤；删除历史内容先确认依赖并算缓存成本。</li>
+        <li><b>API 层上下文编辑</b>：服务端按规则清理旧工具结果，客户端配置触发条件并处理返回编辑信息。</li>
+        <li><b>归档式摘要</b>：按轮次/阶段记录目标、操作、结果、未完成事项，保留执行顺序（任务变更记录）。</li>
+        <li><b>会话整体压缩</b>：局部清理不足时，整理目标、约束、已确认事实、关键决定与下一步为交接摘要；连续失败则重试上限/熔断停止，保存可恢复状态。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>压缩设计原则</h3>
+      <ul>
+        <li><b>按任务价值分配篇幅</b>：人员名单、身份关系、待查问题直接保留；关键证据保留来源与细节；导航、广告、重复内容清理；争议差异也是重要信息。</li>
+        <li><b>保持语义完整</b>：人物、时间、动作、机构共同构成事实，避免只剩「Sutskever 离开」这类难解释片段。</li>
+        <li><b>围绕后续问题组织</b>：检索重覆盖，分析重关系与依据，创作保留有用细节与例子。</li>
+        <li><b>验证摘要能否支持执行</b>：复杂材料语义压缩优先用理解能力接近主模型的模型；被丢掉的条件、例外、证据，主模型再强也难补回。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout indigo">
+    <b>子 Agent 上下文隔离：</b>交付边界清楚、会产生大量中间材料的任务，优先隔离。主 Agent 把任务交给拥有独立上下文的子 Agent，由其阅读中间结果，再返回结论、证据位置与未解决问题；主上下文只留后续决策所需信息。委派请求与返回结果追加到历史时，原有前缀仍可复用。任务描述要完整：目标、范围、约束、返回格式、歧义处理方式。
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="summary">
+      <div><b>上下文质量决定能力发挥：</b>够用模型配上完整准确的上下文，可优于缺资料的更强模型；关键知识先文档化，远程协作友好即对 Agent 友好。</div>
+      <div><b>消息结构即协议：</b>system / user / assistant / tool 四角色，tools 顶层定义；调用 ID 关联请求与返回；Responses API 用 function_call_output 与 call_id 回执。</div>
+      <div><b>缓存是架构约束：</b>前缀稳定、变化追加后部、按协议组织消息；KV Cache 管同请求，Prompt Cache 管跨请求；设计之初安排缓存边界。</div>
+      <div><b>提示与 Skill 按需加载：</b>系统指令结构化、按流程组织规则；Skills 元数据常驻、正文按需披露；第三方 Skill 与外部内容先查来源边界。</div>
+      <div><b>状态提前提炼：</b>计数、限额、进度由代码增量维护；状态栏分任务规划、侧信道信息、环境摘要；替换与追加按缓存代价取舍。</div>
+      <div><b>压缩为长任务续命：</b>控制长度、整理知识、支持交接；成批压缩、保留语义与来源，复杂材料用接近主模型的模型做摘要；中间材料交给子 Agent 隔离。</div>
+    </div>
+    <div>依据《上下文工程》chapter2.md 整理 · 配套原图位于 images/revised/ · 下一章讨论跨任务的用户记忆与共享知识库（第三章）。</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

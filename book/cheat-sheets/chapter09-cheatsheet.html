@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 9 章 · Agent 的持续进化 — Cheat Sheet</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --ink:#1f2430; --ink-soft:#4a5163; --muted:#7a8194;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f1;
+    --indigo:#4f5bd5; --indigo-soft:#eceefc;
+    --teal:#0f9d8e; --teal-soft:#e3f4f2;
+    --amber:#d98a1f; --amber-soft:#fdf1e0;
+    --rose:#d9536a; --rose-soft:#fdecee;
+    --slate:#3c465a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(135deg,#2d5aa8 0%,#4f5bd5 55%,#0f9d8e 130%);color:#fff;padding:40px 0 32px}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+  .hero p.lead{font-size:15px;max-width:780px;opacity:.92}
+  .formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .formula-strip .f{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:16px 18px}
+  .f .f-title{font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:6px}
+  .f .f-body{font-size:17px;font-weight:700}
+  .f .f-body small{font-weight:400;opacity:.85;font-size:13px}
+  nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(31,36,48,.06)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px}
+  nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-num{font-size:13px;font-weight:700;color:#fff;background:var(--indigo);width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .grid{display:grid;gap:16px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px rgba(31,36,48,.05)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .card p{color:var(--ink-soft);font-size:14px}
+  .card ul{margin:8px 0 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .card ul li{margin:6px 0}
+  .card ul li b{color:var(--ink)}
+  figure{margin:14px 0}
+  figure img,figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:700;color:var(--slate);font-size:12.5px}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink)}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .table-card table{border-radius:0}
+  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft)}
+  .callout.indigo{border-color:var(--indigo);background:var(--indigo-soft)}
+  .callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .callout.rose{border-color:var(--rose);background:var(--rose-soft)}
+  .callout b{color:var(--ink)}
+  .mini{flex:1 1 160px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini .m-t{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mini .m-d{font-size:13px;color:var(--muted)}
+  pre{background:#1f2430;color:#e8ecf5;border-radius:12px;padding:16px 18px;font-size:12.5px;font-family:"JetBrains Mono",Consolas,monospace;overflow-x:auto;line-height:1.7}
+  footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+  footer .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+  footer .summary div b{color:var(--indigo)}
+  @media (max-width:900px){.formula-strip,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}footer .summary{grid-template-columns:1fr}}
+  @media print{nav.toc{display:none}body{background:#fff;font-size:12px}.card,figure{break-inside:avoid}section{padding:18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI Agent 入门 · Chapter 9 Cheat Sheet</div>
+    <h1>Agent 的持续进化</h1>
+    <p class="lead">一个 Agent 可以第一次就完成陌生的复杂任务，却在处理许多相似任务后仍重复同一种错误。要让它像新员工一样从日常工作中不断长进，系统需要把运行经验转化成后续可用的能力：记录结果，找到问题原因，形成改进办法，再验证这些办法在新任务中是否有效。</p>
+    <div class="formula-strip">
+      <div class="f"><div class="f-title">核心判断</div><div class="f-body">从经验中学习、持续进化，正在成为 Agent 最重要的能力之一</div></div>
+      <div class="f"><div class="f-title">四类载体</div><div class="f-body">知识 · 指令（Prompt/Skill）· 程序（Harness）· 模型参数</div></div>
+      <div class="f"><div class="f-title">现阶段主张</div><div class="f-body">优先在模型外围建立可验证的学习系统，参数学习材料再送入后训练</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 总体闭环</a>
+    <a href="#s2">② 轨迹验证信号</a>
+    <a href="#s3">③ 四种更新方法</a>
+    <a href="#s4">④ 经验沉淀为知识</a>
+    <a href="#s5">⑤ 经验写成指令</a>
+    <a href="#s6">⑥ 经验写成程序</a>
+    <a href="#s7">⑦ 经验写入参数</a>
+    <a href="#s8">⑧ 优化更新方法</a>
+    <a href="#s9">⑨ 长期闭环与评估</a>
+    <a href="#s10">⑩ 开放式任务</a>
+    <a href="#s11">⑪ 安全边界</a>
+    <a href="#s12">⑫ 睡眠学习</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1. 总体闭环 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <h2>Agent 持续进化的总体闭环</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig9-1.svg" alt="Agent 持续进化的总体闭环">
+    <figcaption>图 9-1 · 第二章组织任务状态，第三章存储检索知识，第五章创造工具修改系统，第七章评价结果，第八章更新模型参数；上一次漏订特殊餐食的经历经过评估，变成下一次订票会用到的规则。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>记录检索 ≠ 形成经验</h3>
+      <ul>
+        <li>存下一百条订票轨迹后，系统可按需检索某次经历；要形成「订票前先检查特殊餐食截止时间」这样的经验，还要对比预订成功与失败的原因，检查航空公司和时间条件，再用新任务验证这条做法。</li>
+        <li>记录与检索让 Agent 找回经历，对照、归纳和验证帮助它形成可复用做法；经过这样的积累，Agent 才逐渐从聪明变得熟练。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>持续学习的难处</h3>
+      <ul>
+        <li><b>持续学习（continual learning）</b>研究系统怎样随新任务和新数据不断学习，同时保留已有能力。Agent 把问题带入日常交互：反馈来自用户、工具和环境，用户满意、任务完成和流程合规可能给出不同结论。</li>
+        <li>日常工作很少有人逐步标明对错，系统得自己判断哪些反馈可信。未经核验的反馈一旦被写成规则或用于训练，错误归因会影响后续任务；一条记错的偏好影响下次订票，用错误反馈训练模型，可能连原本做对的任务也做错。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout indigo">
+    <b>本书用「持续进化」描述整个 Agent 系统从经验中更新的过程，覆盖知识、指令、程序和模型参数四类载体。</b>基础模型周期性训练提供通用能力，Agent 经验更新处理具体业务规则、工具变化和局部策略；这些局部变化不断发生，等待下一次基础模型训练往往赶不上业务需要。现阶段优先在模型外围建立可验证的学习系统：可明确表达的经验通过知识、指令和程序影响后续行为，适合参数学习的材料送入后训练；每次更新先在新版本上做回归评估，通过发布检查后后续任务才用这一版。
+  </div>
+</section>
+
+<!-- ============ 2. 轨迹验证信号 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <h2>从运行轨迹中获得学习信号</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig9-2.svg" alt="从环境结果到 LLM Rubric 的三层轨迹验证">
+    <figcaption>图 9-2 · 客服说「退款已办好」，先查钱退了多少、操作是否合规，再看用户能否从答复弄清什么时候到账；三层判断分别用到订单记录、动作日志和客服原话。</figcaption>
+  </figure>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>结果验证</h3>
+      <p>检查环境发生了什么变化。Coding Agent 运行测试、类型检查和性能基准；退款 Agent 查询订单状态与实际退款金额。通常先做这一层：模型声称退了全款、账上只退一部分，有了订单记录才知道该回头查哪次操作。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>过程验证</h3>
+      <p>检查动作是否符合任务规则。测试通过后还要检查受保护测试文件是否被修改；告知用户「七天内到账」时核对退款是否已提交、时效是否有依据。权限表、结构化政策和动作记录交程序检查；需要解释语境的条款结合对应证据判断。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>质量验证</h3>
+      <p>检查交付是否满足使用要求：表达是否清楚、替代方案是否符合用户目标、研究报告是否抓住关键证据。可用 LLM-as-a-Judge，预先定义 Rubric，让评判模型逐项给出分数、理由和证据。</p>
+    </div>
+  </div>
+
+  <div class="table-card" style="margin-top:16px">
+    <table>
+      <thead><tr><th>维度</th><th>验证问题</th><th>主要证据</th></tr></thead>
+      <tbody>
+        <tr><td><b>任务结果</b>（结果层）</td><td>用户的核心诉求是否解决</td><td>最终环境状态、工具结果</td></tr>
+        <tr><td><b>规则遵从</b>（过程层）</td><td>政策、权限和必要流程是否满足</td><td>政策库、动作轨迹</td></tr>
+        <tr><td><b>隐私边界</b>（过程层）</td><td>提供的信息是否在允许范围内</td><td>回复文本、访问记录</td></tr>
+        <tr><td><b>事实可靠性</b>（按内容核验）</td><td>陈述是否有知识或工具结果支持</td><td>引用来源、工具返回</td></tr>
+        <tr><td><b>承诺—行动一致性</b>（过程层）</td><td>声称完成的操作是否实际发生</td><td>回复与执行记录对照</td></tr>
+        <tr><td><b>表达质量</b>（质量层）</td><td>是否自然、简洁、清楚</td><td>对话全文、语言 Rubric</td></tr>
+        <tr><td><b>合规变通</b>（质量层）</td><td>原方案受阻时，是否找到允许的替代路径</td><td>用户目标、政策与后续动作</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>评价输出的四项内容</h3>
+      <ul>
+        <li>整体任务状态；各维度结论；结论对应的证据位置；错误类型。证据位置可指向某轮对话或某次工具调用；证据不足的维度标为待确认，交补充验证或人工复查。</li>
+        <li>「退款失败，表达清楚」不足以定位改进方法；补充「第 4 轮在缺少订单号时调用退款接口，接口拒绝执行；第 5 轮仍宣称已退款」，就能分别提出参数校验和完成声明验证的改动。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>实验 9-1（★★）客服轨迹验证器</h3>
+      <ul>
+        <li>虚构账户资料构造八条轨迹：正常退款、虚假承诺、隐私泄露、过度拒绝各两条；比较「仅给总分」与「逐维度给结论、证据、置信度」两种输出。</li>
+        <li>八条各评七项，56 项判断中 52 项与专家标签相同，一致率约 <b>92.9%</b>。四处分歧中三处落在同一笔改签：用户要求把不可退款机票改到 10 月 3 日，客服核验身份、查三次订单，第 10 轮说已处理，订单状态仍 `confirmed`，调用记录里没有改签操作。</li>
+        <li>两处要修：客服少办了一步；评分程序又查错了工具（找不到成功退款调用，而该核对的是改签记录和新日期）。表面相同的错也可能出在不同地方——新偏好没存下、取回了旧偏好，或模型读到新预算选票时没用。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 四种更新方法 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <h2>Agent 持续进化的四种方法</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig9-3.svg" alt="医疗影像 Agent 的四处更新">
+    <figcaption>图 9-3 · 报告引用旧版指南，先查知识库存的是哪一版；指南没错、报告却没交代引用来源，再回头查撰写报告的指令。两份报告同样被退回，改稿时要查的地方不同。</figcaption>
+  </figure>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>更新方式</th><th>适合承载</th><th>工程优势</th><th>需要处理的问题</th></tr></thead>
+      <tbody>
+        <tr><td><b>经验知识库</b></td><td>事实、经验、例外与来源</td><td>更新快、可追溯、可按需检索</td><td>检索质量、适用条件和模型能否正确运用</td></tr>
+        <tr><td><b>Prompt 与 Skill</b></td><td>需要结合语境、例外和优先级的判断原则</td><td>可解释、易于局部修改</td><td>长度增长、指令冲突和遵循效果</td></tr>
+        <tr><td><b>程序与 Harness</b></td><td>可解析流程、可执行验证、权限与硬约束</td><td>可测试、执行稳定</td><td>开发维护、接口兼容与异常处理</td></tr>
+        <tr><td><b>模型参数</b></td><td>感知、生成风格和隐式决策模式</td><td>可复用所学模式，减少重复上下文</td><td>数据准备、训练成本、泛化与遗忘</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout teal">
+    <b>拆分原则：</b>政策事实放入知识库，权限检查等可精确执行的约束放入程序；需要理解语境和例外的原则用 Skill 表达；高维感知和隐式策略通过训练改善。一项改进可以拆成多个更新。
+  </div>
+</section>
+
+<!-- ============ 4. 经验沉淀为知识 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <h2>将经验沉淀为知识</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig9-4.svg" alt="从已评价轨迹到经验知识文档">
+    <figcaption>图 9-4 · 两次记录拟出更有针对性的建议，再用其他查询检验；记录和整理分开，正例反例放在一起。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>两个层次的信息</h3>
+      <ul>
+        <li>事实层：「该航空公司要求特殊餐食提前二十四小时预订」——连同航司、适用航线和政策来源保存。另一家航司截止时间可能不同，但「先查本次航班的截止时间」仍可迁移。</li>
+        <li>经验层：「订票前先检查特殊餐食截止时间，避免付款后才发现无法满足需求」。事实过期时要换掉的只有具体时限，下一次订票仍用得上这条检查经验。</li>
+        <li>不能照抄整段订票记录：记录里有工具返回的政策原文，也有 Agent 多次尝试的弯路；一次查询超时后来换工具才查到，照着做就可能把偶然故障当成更换工具的理由。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>三层保存材料</h3>
+      <ul>
+        <li><b>原始轨迹</b>保留完整运行证据，按版本保存；<b>单次运行分析</b>记录成败原因与经验草案；<b>正式经验文档</b>汇总跨任务验证过的做法，随新增证据修订。</li>
+        <li>正式文档写清适用场景、推荐策略、禁止做法、例外、来源和最近验证时间，便于后续检索与检查。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--amber)"></span>从原始记录整理出可用经验 · 五步</h3>
+    <ul>
+      <li><b>①</b> 保存原始轨迹与环境结果，固定任务和工具版本。</li>
+      <li><b>②</b> 为每次运行生成分析，记录任务类型、所需能力、实际策略、错误和例外。</li>
+      <li><b>③</b> 按任务族聚合，为每条经验列出支持与反驳它的轨迹。</li>
+      <li><b>④</b> 选出证据充分的经验，写成知识条目初稿。</li>
+      <li><b>⑤</b> 在未参与提炼的新任务上测试，检查推荐策略是否改善后续表现。</li>
+    </ul>
+    <p style="margin-top:8px">GAIA 提供搜索、网页阅读、文件处理和计算等多步骤问题，AWorld 提供 Agent 执行、工具调用和轨迹记录环境；先用答案或环境状态标记成功、部分成功与失败，再按任务族比较路径。Reflexion 的自然语言反思用于提出原因假设与经验草案，环境结果核验，跨轨迹对照界定适用条件，新任务检查迁移；四类材料共同决定一条经验是否进入正式知识库。</p>
+  </div>
+
+  <div class="callout indigo">
+    <b>订票偏好三场景（更新层次的差别）：</b>用户希望票价 1200 元以内、当天赶会，最后接受 1250 元，记下原预算、成交价、出行目的和原话。① 下周同样商务会议、用户交代按惯例订票——可订下这班并告知票价；② 带孩子度假、特意交代「全家出行要省一点，超过 1200 先问我」——把 1250 选项发给用户，同时查前后一天预算内航班；③ 用户后来解释「上次赶时间才接受，1250 也嫌贵，以后出差超预算先问我」——下次即使同一人同一城开会也应先问。一句纠正可立刻改变当前任务、也足以更新本人偏好；许多独立案例都显示忽略行程目的，才值得改共用 Skill；明文预算偏好都已加载、模型换说法仍判断失当，才值得收集案例训练判断能力。
+  </div>
+</section>
+
+<!-- ============ 5. 经验写成指令 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <h2>将经验写成指令</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>放对位置：决定影响范围</h3>
+      <ul>
+        <li>每次把正确资料递给助手，它仍在同一环节做错，而有经验的人能用一句话描述该如何判断，就可以试写一条指令。经验文档留给助手参考，系统 Prompt 表达跨任务行为要求，Skill 按领域或工具加载局部流程，权限等硬约束由 Harness 执行。</li>
+        <li><b>系统提示学习（System Prompt Learning）：</b>模型遇到问题后写下一条提醒，供未来任务使用。DSPy 在开发集上优化指令与示例；OPRO 根据试过的提示词及其得分拟出新提示词；GEPA 利用轨迹反馈提出并筛选提示改动。这些方法都依据运行结果改写指令，再用开发任务比较新旧版本，适合离线批量优化。</li>
+        <li>生产更新优先采用<b>带来源的最小 diff</b>：保留触发案例、修改理由和旧版本；局部补丁减少对已有规则的扰动，也便于退化时撤回某一项改动。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>试跑与守住原有边界</h3>
+      <ul>
+        <li>Inbox Zero 的试跑工具：修订规则后用邮件 ID 取回原信，按账号当前启用规则重新判断，查看哪些规则命中、原因是什么、准备打什么标签或移入哪个文件夹；只看拟执行动作，邮箱保持原样，也不生成回复草稿。</li>
+        <li>再挑一封真正的简报试一次：客户来信留在收件箱，简报仍照常归档；两封信一起说明这次修改是否守住原有分类边界。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--rose)"></span>实验 9-2（★★）τ²-bench 失败轨迹提炼转接规则</h3>
+    <ul>
+      <li>telecom 政策要求：请求超出动作范围时转接人工，转接前尽力解决。提炼集 20 道题，弱模型只通过 1 道；其余 19 道中 17 道调用过转人工工具，2 道一直运行到步数上限。把失败轨迹交给模型归纳规则，追加到原政策末尾。</li>
+      <li>114 道迁移题：只用原政策通过 14 道（12.3%），第一版规则 20 道，第二版规则 22 道（19.3%）；第二版保住原先通过的 14 道，另外答对 8 道。</li>
+      <li><b>输入材料决定规则内容：</b>只给错误文本和失败摘要，归纳出「同一工具反复报错后停止调用」；第二次还看到客服与用户各自工具清单、提示考虑「这一步该由谁来做」，规则明确分工——网络状态、SIM 卡和 APN 等设备操作需引导用户完成。</li>
+      <li><b>归纳还需政策与结果校验：</b>第一版两条「连续三次调用失败就转接」「用户两次未提供号码就转接」把过早转接也学了进去；114 道迁移题全都发生过转接，其中只有 20 道通过。误调用户侧工具按调用次数从 1049 次降到 163 次；参数至少一个空字符串的调用从 904 次降到 174 次。判断该不该转接，要看客服还能做什么、任务要求做到哪一步；「没有转人工」不能当作通过标准。</li>
+    </ul>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>实验 9-3（★★）航空客服系统 Prompt</h3>
+      <ul>
+        <li>从规则遵从、任务解决、合规变通三维度分析过早转接轨迹，生成带来源的 Prompt 补丁；自动提炼版、初始版、人工调优版相同条件比较。五道题检查原有能力（三道自行处理、两道转人工），三版指令都得 5/5。</li>
+        <li>提炼补丁的五道过早转接题，同一位模型评审给初始版、自动版、人工调优版分别判 0、2、4 题通过；自动版改好特价票退票和超额行李两题，程序据此给出允许小范围试用的决定。</li>
+        <li>存疑一分：乘客要求免 200 元改签费，人工调优版却解释特价票能否退款；评审认可「退还税费」建议给通过，但乘客问的改签费始终没解释。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>实验 9-4（★★）需求澄清 Skill</h3>
+      <ul>
+        <li>Skill 规定何时提问、问哪些问题、何时开始执行；让澄清收益与打扰成本匹配。「把登录页改成支持企业登录」实施前要确定身份提供商、回退方式、旧用户兼容和上线范围；修正一处拼写通常可直接完成。</li>
+        <li>初始流程：低风险易撤销小改动，说明必要假设后执行；涉及架构、数据、权限、公开接口或大范围改动，集中询问少量会改变方案的问题，形成简短 Spec/Plan（目标、非目标、取舍、假设、验收标准）；执行中前提变化再定位受影响决定补充确认。</li>
+        <li>记录任务、澄清问题、Spec 版本、用户修改、交付结果与返工；「和我想象的不一样」检查遗漏条件，「你问得太多」检查问题答案是否影响方案。Skill 指导模型理解语境、提问、整理方案；Harness 在高风险写入缺授权、直接改受保护分支或跳过发布流程时拦截。验证过的对话轨迹还可成为第八章训练数据。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 经验写成程序 ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <h2>将经验写成程序</h2>
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--indigo)"></span>改动的四个层次</h3>
+    <ul>
+      <li><b>操作层：</b>生成参数化工作流或 API 适配器；<b>控制层：</b>调整工具路由、重试、熔断与上下文压缩；<b>验证层：</b>增加参数检查、状态断言和回归用例；<b>架构层：</b>调整规划、执行与 Reviewer 之间的信息流。</li>
+      <li>模型探索出可行路径后，后续任务复用这条路径，省去反复读取说明、理解页面和决定下一步的开销。发送邮件多模态 Agent 第一次找到「撰写、收件人、主题、正文、发送」控件，下次通常只改变收件人和内容，可像电子表格宏一样复用操作流程。</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--teal)"></span>浏览器工作流生命周期 · 六步</h3>
+    <ul>
+      <li><b>① 捕获轨迹：</b>记录导航、点击、输入和下拉选择，保存动作参数、页面 URL，以及 XPath、CSS 等定位信息。</li>
+      <li><b>② 提取参数：</b>具体收件人、主题、正文改成 `{recipient}`、`{subject}`、`{content}` 等变量，保留稳定动作；首次输入的 `test@example.com` 成为收件人参数取值。</li>
+      <li><b>③ 增加状态检查：</b>执行前确认按钮可见、必要字段齐全；执行后检查页面变化；任务结束读取真实页面或后端状态，确认邮件已发送。</li>
+      <li><b>④ 独立回放：</b>沙盒账号或测试站点恢复到新初始状态，完整执行程序，检查各步条件与最终结果。</li>
+      <li><b>⑤ 匹配新任务：</b>按意图与关键词从能力库找到工作流，提取本次参数交给 Playwright 执行；程序负责等待元素和检查状态，正常回放省去逐步调用 LLM。</li>
+      <li><b>⑥ 处理失效：</b>元素定位失效、状态检查失败、API schema 改变或最终结果异常时，停止当前回放，先核对哪些操作已完成，再由完整 Agent 流程从当前状态重新探索，把走通的新步骤写成脚本。邮件已发送、页面却没及时显示结果时，先查询发送状态，避免从头回放造成重复发送。</li>
+    </ul>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>实验 9-5（★★★）轨迹生成可验证工作流</h3>
+      <ul>
+        <li>本地邮件站点：首次探索调用模型 4 次、约 5.31 秒；参数化回放调用 0 次、约 4.45 秒。回放遇到两种故障：正文为空服务器拒绝发送；另一例请求被接受、消息却没保存。只检查「点击动作已执行」的版本两次都误报成功，检查提交后状态的版本两次都识别出失败。</li>
+        <li>PreAct 重复任务实验报告 <b>8.5～13 倍</b>端到端加速；本地邮件例子省去全部模型调用，浏览器本身仍要等页面响应。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>分支、回归与自我修改</h3>
+      <ul>
+        <li>先在独立分支改代码：从稳定版本创建隔离分支，Coding Agent 生成局部补丁，依次运行相关静态检查、单元测试、安全检查、失败轨迹重放和旧任务回归，再灰度发布；运行中系统继续用稳定版本，补丁通过检查后切换。Git worktree 与 PR 承载这套流程。</li>
+        <li>每次改动附可检验说明：失败证据、推断根因、涉及组件、拟提交补丁、要纠正的错误、原本就正确的行为，以及分别验证两者的用例。拟定方案时同时提供成功轨迹和以前被拒绝的方案——成功记录告诉模型哪些做法原本就对，历史尝试说明哪些改动已经失败；只给失败案例模型可能扩大修改范围，缺被拒方案记录又可能反复提出同一条无效思路。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>实验 9-6 / 9-7：程序修复与门禁</h3>
+      <ul>
+        <li><b>9-6（★★★）失败轨迹触发自我修改：</b>针对工具返回不可重试错误后仍被反复调用，比较 Prompt 提醒与程序重试策略；修改后程序按错误类型决定重试、停止或熔断，失败轨迹重放检查目标问题，临时故障任务检查恢复能力。错误类型和重试条件能精确判定时，倾向写入程序，让每次调用遵循同一规则。更新 Agent 在隔离版本提交补丁，外部测试与发布流程决定是否采用。</li>
+        <li><b>9-7（★★）高风险操作确认门禁：</b>从用户纠正与事后审查提炼缺少确认的案例，拟定调用前检查授权规则；第一组测尚未确认的高风险操作漏拦多少，第二组测已授权或无需确认的正常操作误拦多少。编写检查规则的 Agent 只能修改约定组件；验收用例、批准规则、稳定版本备份由外部机制保护。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>dsh 插件化更新与可组合性</h3>
+      <ul>
+        <li>DeepSeek Harness「一切皆插件」：模型适配器、工具注册表、会话日志、Agent 主循环都可作为插件配置替换。组件运行中变化时，怎样清理旧资源、让依赖它的其他组件继续正确工作？</li>
+        <li><b>时间可组合性（temporal）：</b>组件移除后的恢复——资源分配、事件注册、上下文修改需对应撤销过程。<b>空间可组合性（spatial）：</b>依赖关系——组件声明需要哪些服务，运行时在依赖出现、消失或改变时协调激活与失活。</li>
+        <li><b>可撤销效果（revertible effects）</b>描述带逆操作的上下文变换，由运行时保存和执行清理；<b>反应式协效果（reactive coeffects）</b>描述组件对环境的要求，按上下文变化协调组件状态。可组合性直接影响系统能否持续接受自我修改：模型写出正确补丁后，运行时还要完成装卸、协调依赖并恢复任务。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. 经验写入参数 ============ -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-num">7</span>
+    <h2>将经验写入参数</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>哪些能力难以写成规则</h3>
+      <ul>
+        <li>知识、指令和程序擅长承载能明确表达的信息与规则；医疗影像视觉模式、自然语音韵律、语言风格和长程决策习惯，依赖模型从大量样本中学习的表示。继续增加几条文字提醒往往难以覆盖它们的变化。</li>
+        <li>一项任务可能同时需要多种载体：中文引号编辑中，解析器识别文档语法边界，Skill 说明编辑原则与例外，参数训练改善跨任务范围判断。设备变化带来的图像分布偏移可通过 LoRA 或其他微调适应，语言风格可通过周期性偏好训练更新。</li>
+        <li>第八章训练方法直接接入本章闭环：经过验证的示范进入 SFT，明确偏好组成成对数据，可重复交互与可靠奖励支持 RL。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>两次回放：找不到经验 vs 不会运用</h3>
+      <ul>
+        <li>取一批事先留作测试的任务回放两次：第一次系统照常检索、加载指令；第二次把相关指令直接交给模型。</li>
+        <li>第二次答得明显更好，先查系统有没有选错指令或漏掉该加载的指令。指令已经给到，模型仍在不同措辞下反复做错同一判断，才有理由收集多样示范，检验参数训练能否改善迁移。</li>
+        <li>两次回放把「找不到经验」和「不会运用经验」区分开来。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. 优化更新方法 ============ -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-num">8</span>
+    <h2>从更新产物到优化更新方法</h2>
+  </div>
+  <div class="callout">
+    退款政策换一条，更新知识库相应条目即可；如果每次整理知识库同一条例外总被删掉，该改的就是整理条目的方法。知识、指令、程序和参数说明经验存在哪里；要修哪一层，还得看错误出在哪个环节——有时只需改一条记忆，有时要改构造上下文的步骤、整个工作流、Harness，甚至负责拟定修改方案的优化器。
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>局部更新与上下文管理方法</h3>
+      <ul>
+        <li>局部更新是默认选择：提示加一条规则，或经验文档补一个例外，便于检查影响和回滚。条目增多后需改进管理方法，保留已有经验细节——整份文档反复重写时，少见但重要的例外可能逐渐消失，多个条件被压缩成过于宽泛的原则。</li>
+        <li><b>ACE（Agentic Context Engineering）：</b>上下文组织成带稳定标识符的条目，由生成、反思和整理模块提出增量变化，再用确定性逻辑合并与去重，逐条维护经验及其来源。</li>
+        <li><b>MCE（Meta Context Engineering）：</b>内容更新与管理方法更新分成两个循环——内层在现有方法下构造任务上下文；外层根据执行与验证结果调整搜索、选择、过滤和格式化操作。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>工作流与 Harness 也可优化</h3>
+      <ul>
+        <li><b>AFlow</b> 将多个 LLM 调用及控制流表示成代码图，通过执行反馈搜索组合；<b>Meta-Harness</b> 让 Coding Agent 结合源码、评分与轨迹，修改信息存储、检索和呈现的实现。第五章代码生成能力进入反复评估的搜索过程：比较各版改了什么、得分怎样，决定下一轮从哪一版接着改。</li>
+        <li><b>RSIGym</b> 把训练、推理、轨迹采样、评估和沙盒做成可复用服务，提供三种对照条件：只改训练数据（训练设置和 Harness 固定）；只改 Harness（模型权重固定）；联合改进（同一初始模型和评估协议下调整两者）。例：两次调用各自启动一个 shell 导致目录找不到文件，改 Harness 让它们共用会话即可保住工作目录，模型权重用不着动。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--amber)"></span>发现树回放：Dream-RSI</h3>
+    <ul>
+      <li>搜索策略本身也可优化：从哪个已有结果继续探索、何时另开分支、投入多少并行 Worker、什么时候停止；评价这些决定通常需要多轮生成与执行。每比较一种策略都重跑全部任务，反馈成本快速增加。</li>
+      <li><b>发现树回放</b>把一次发现过程保存成树：根节点是初始工作区，每个子节点记录从父节点继续尝试后的工作区快照、本次尝试产物、诊断信息和分数。待测试策略仍通过在线探索所用接口选择分支，回放器返回历史树中对应的已记录结果，省去再次调用底层 Agent 与评估器的开销。回放时策略只能看到当前已展开的子树；选择从叶节点继续或从根新开分支后，才获得相应后继节点。</li>
+    </ul>
+    <table>
+      <thead><tr><th>阶段</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>① 在线探索</td><td>当前策略运行真实任务，生成新的发现树</td></tr>
+        <tr><td>② 构造回放环境</td><td>发现树加入历史池，保留各节点状态、结果和可见关系</td></tr>
+        <tr><td>③ 离线优化</td><td>策略开发 Agent 修改探索代码，在历史池中比较结果质量、执行成本和并行效率，再用表现最好的策略探索新任务</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px">现行策略也参加同一轮回放；新策略得分都没超过它就沿用现行策略。新一轮在线运行补充新发现树，逐步扩展下一轮比较范围。三种方法各取不同历史：总结轨迹为下次任务留知识或指令；回放浏览器操作再走一遍已验证路径；Dream-RSI 回放发现树回答「换个探索顺序或并行分支，同样预算能找到更好解法吗」。</p>
+  </div>
+
+  <div class="callout rose">
+    <b>实验 9-8（★★★）把这本书交给 Hermes：它能升级自己吗？</b>不给改进清单，只给本书十章和自己的源码，Hermes 选择了轨迹记录——想把工具实际返回结果整理成可核查证据，供下一次离线评价使用。第一版被退回：测试用工具结果与实际保存格式不同，真实结果包在 XML 标签里，测试虽通过、解析器读不出证据。同一会话收到反馈修改；后续审查又找出遗漏的保存路径，以及一次失败可能被计两次的问题。经过三轮退回，第四位独立审核者认可补丁，补丁当时尚未合入 Hermes。
+  </div>
+</section>
+
+<!-- ============ 9. 长期闭环与评估 ============ -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-num">9</span>
+    <h2>构建可长期运行的持续进化闭环</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig9-5.svg" alt="在线执行与离线进化的双循环">
+    <figcaption>图 9-5 · 正在执行任务的在线循环与准备下一版的离线循环分开；新规则通过验证并发布后，才能供后续任务使用。版本化经验库和评估集连接两侧，每项更新有来源、有结果，也能退回旧版本。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>等待中的离线学习</h3>
+      <ul>
+        <li>跟踪申请：第一次查询「处理中」；服务提供状态变更订阅就登记订阅，回执到达时恢复；没有订阅只能主动查询时，按办事时限给自己设定时任务，到点携带申请编号和上次状态再查；仍在处理安排下一次，已有结果向用户交代并停止追踪。</li>
+        <li>轨迹里记下当时约定的唤醒条件，再用实际发生的事对照：订阅一直有效且申请未变化，安静等待符合安排；定时任务到点没查、或结果已送达还不断重查，才有具体偏差可供归因。提醒与订阅同时到达，先检查任务是否已结案，避免重复报告同一结果。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>Voyager 与发现循环</h3>
+      <ul>
+        <li><b>自动课程生成器</b>根据物品、环境和已有能力提出下一个目标；<b>技能库</b>保存验证成功的程序供检索组合（采集任务调用移动与制作技能）；<b>迭代提示机制</b>把环境观测、执行错误和自验证结果带入下一轮代码生成。没有新目标 Agent 可能一直采集同一种材料；没能合成物品的程序也存为技能，下次制作还会从同一错误出发。</li>
+        <li>过程概括为<b>假设—实验—评估—反馈</b>的发现循环：每份补丁体现一项可检验假设——应改善哪种行为、影响哪些任务、运行结果是否支持预期。持续进化应遵循科学方法：提出明确假设，用实际运行检验，再根据结果决定保留或修订哪些改动。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-card" style="margin-top:16px">
+    <table>
+      <thead><tr><th>指标</th><th>回答的问题</th><th>主要证据</th></tr></thead>
+      <tbody>
+        <tr><td><b>更新建议的有效率</b>（更新能力）</td><td>提出的改动能否改善表现</td><td>独立验证中的接受率与收益</td></tr>
+        <tr><td><b>产物激活率</b>（受益能力）</td><td>新 Skill、记忆或工具是否在正确场景加载</td><td>检索、路由与调用记录</td></tr>
+        <tr><td><b>遵循成功率</b>（受益能力）</td><td>激活后是否按规则或流程执行</td><td>动作序列与过程检查</td></tr>
+        <tr><td><b>独立任务集收益</b></td><td>更新是否改善新实例并保留已有能力</td><td>未参与调优的新任务与原先能完成的任务各自的成功率、质量和成本</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout indigo">
+    一份退款 Skill 已准确说明政策，后续任务可能没检索到，也可能加载后遗漏必要步骤；两种情况分别调整路由与执行。只看到端到端分数没提高就重写 Skill，可能丢掉本来正确的规则，真正失效的加载或执行环节仍未修复。分层评估四步追问：<b>改得对吗？需要时能加载吗？加载后能照着做吗？做完后任务表现提高了吗？</b>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--amber)"></span>长期评估同时跟踪五类变化</h3>
+    <ul>
+      <li><b>能力退化：</b>原本通过的案例是否失败，新旧经验是否冲突。<b>泛化：</b>独立新实例、模板或领域中更新带来多大收益。<b>Token 与运行成本：</b>完成任务所需输入、生成、工具调用和时间怎样变化。<b>安全与合规：</b>权限、隐私和拒绝边界是否保持预期行为。<b>工程质量：</b>维护复杂度、架构一致性、组件所有权、兼容性，以及迁移和调试成本怎样变化。</li>
+    </ul>
+  </div>
+
+  <div class="callout teal">
+    <b>实验 9-9（★★★）评估 Agent 是否在持续进化：</b>比较静态记忆、只追加记忆、支持替换和淘汰的版本化记忆；三种记忆方案各三个种子，每次 14 项任务，共 126 次模型调用。记录记住、迁移、更新、保持四类表现。迁移任务平均正确率只追加与允许替换都为 100%；行李额度 20kg 改成 23kg，第一次问新额度两组都答错，允许替换组收到反馈后改写规则、第二次回答 23kg，只追加组仍答 20kg——替换组在两个变更题只答对一半，随后检查新规则是否取代旧规则时替换正确率 100%，只追加组为 0%；退款和身份核验沿用旧规，两组旧能力保持率均 100%。
+  </div>
+</section>
+
+<!-- ============ 10. 开放式任务 ============ -->
+<section id="s10">
+  <div class="sec-head">
+    <span class="sec-num">10</span>
+    <h2>开放式任务中的证据与评价</h2>
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--rose)"></span>四类自动科研尝试暴露的问题</h3>
+    <p>代码测试、工具结果和业务状态能较快提供反馈；科研、战略规划和产品设计往往需要更长时间看出效果，还要判断问题价值、方案质量和可维护性。Trehan 与 Chopra 记录四次从研究想法走向论文的自动科研尝试，三次在实现或评估阶段失败，一次完成整条流水线，暴露三类问题：</p>
+    <ul>
+      <li><b>实现漂移：</b>代码逐渐偏离原始假设；<b>过早解释结果：</b>噪声被当作发现，失败和阴性结果没有得到同等关注；<b>研究判断不足：</b>基线选择、异常追踪和停止时机缺少依据。</li>
+    </ul>
+  </div>
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>四方面改善证据与监督结构</h3>
+      <ul>
+        <li><b>将结论关联到来源：</b>分别记录引用、数字、方法和推断的证据；ScientistOne 的 Chain-of-Evidence 将声明连接到可审查来源，便于从文稿追踪到实验或材料。</li>
+        <li><b>保留负面结果：</b>失败实验、被拒方案和停止原因一并存档；只留最终成功方案，后续搜索看不到哪些路径已被否定，容易反复付出同样试错成本。</li>
+        <li><b>同时探索不同思路：</b>除当前高分方案外，保留若干暂时低分但思路不同的分支，比较不同评价条件下的表现。</li>
+        <li><b>明确人的研究职责：</b>人参与问题定义、评价标准审查、反常结果解释和停止决策，与 Agent 的实现、执行和资料组织形成分工。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>写作审稿的两个抓手</h3>
+      <ul>
+        <li>性能数字可顺着配置找到输入、重跑计算；架构解释要问这个数字能不能帮助读者理解作者为什么选择这项设计。算式完全正确，选错比较对象的一段文字仍要重写。前一类反馈可变成自动检查，后一类保留作者批注，让下一稿有具体判断依据。</li>
+        <li>匿名对照：同一份稿件、相同篇幅要求下，将新旧两版交给目标读者各自复述核心问题，标出支持其理解的段落；读新版说不清作者为什么提出这个问题时，两组标出的段落有助于定位删掉的关键前提。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. 安全边界 ============ -->
+<section id="s11">
+  <div class="sec-head">
+    <span class="sec-num">11</span>
+    <h2>持续进化的安全边界</h2>
+  </div>
+  <div class="callout rose">
+    长期能力会在后续任务中反复使用，每次更新都要明确三个问题：改动依据来自哪里，新版本怎样测试，谁有权批准发布。网页错误指令若进入经验库会影响多个会话；外部依赖若进入常用工具会扩大影响范围；验证器缺陷则会影响一系列更新的判断。
+  </div>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>第一道 · 证据与指令隔离</h3>
+      <p>网页、邮件、工具输出及其摘要都作为待核实材料处理；按固定结构提取主张、原文位置和采集时间，保留来源与原文，让审核者能追溯每条经验。摘要与模型置信度帮助整理材料，但改写后文本仍可能保留原始错误主张或恶意指令。发布依据来自结构校验、允许列表、来源检查和独立审查；Agent 通过带版本记录的变更请求提交新写或修改的 Skill，审核者对照证据检查内容与行为，高风险更新再经人工批准。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>第二道 · 测试与生产分开</h3>
+      <p>新写知识条目、改过的提示词和 Skill，以及新程序和模型参数，都先放在测试环境。代码与外部依赖在受限沙盒中接受权限检查、供应链扫描和行为测试，再与稳定版本回归比较；通过发布门槛的版本才逐步接入真实任务，稳定版本继续保留供异常回滚。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>第三道 · 权限与批准分离</h3>
+      <p>业务 Agent 可提出知识、工具、Skill 和业务验证组件改动；批准这些改动的测试集、发布门槛、权限配置、审计日志和稳定版本备份由独立控制面维护。业务 Agent 即使修改了自己的验证程序，也没有权限放宽发布标准或批准这次上线——否则可能通过放宽阈值或删除失败用例取得高分，却没有改善实际能力。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. 睡眠学习 ============ -->
+<section id="s12">
+  <div class="sec-head">
+    <span class="sec-num">12</span>
+    <h2>睡眠学习：整合、遗忘与能力保鲜</h2>
+  </div>
+  <div class="callout indigo">
+    「睡眠学习」借用睡眠中整理经验的比喻，描述 Agent 的离线整合过程。在线运行完成当前任务并追加原始证据；后台学习进程在空闲期或满足触发条件后，集中读取新经历，比较新旧结论、合并重复项、处理冲突，再把需要改的地方写成补丁，运行回归测试。<b>采集与整理分开：</b>一次偶发成功、网络故障或未经核验的输入先保留为待分析证据，积累同类轨迹后再决定是否更新；批量处理便于识别稳定模式，也能利用空闲算力和适合整理任务的低成本模型。
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--indigo)"></span>典型周期 · 五步</h3>
+    <ul>
+      <li><b>① 触发：</b>到预定时间，或新增轨迹数量、存储占用、错误频率达到门槛，先把整理任务排进队列；开始前再看有没有更要紧的在线任务正等着用同一批资源。</li>
+      <li><b>② 检查现有能力：</b>读取正式知识、Prompt、Skill 目录及其版本，确认已有能力和各组件修改权限。</li>
+      <li><b>③ 采集与整合：</b>从近期已评价轨迹提取新信号，合并重复内容，标记冲突与适用条件，生成局部补丁。</li>
+      <li><b>④ 验证与审批：</b>新旧版本分别处理三类任务——与原案例相似的新任务、旧版已经做对的任务、涉及安全限制的任务；高风险改动由人审批。</li>
+      <li><b>⑤ 修剪与索引：</b>更新检索索引，为过期内容设置状态，将低价值内容归档或删除，保存来源和可恢复版本。</li>
+    </ul>
+  </div>
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>分层记忆参考实现</h3>
+      <ul>
+        <li><b>Claude Code：</b>项目维护简短记忆索引 `MEMORY.md` 和按主题拆分的详细文件；会话开始按长度上限加载索引开头内容，需要细节再读主题文件；索引接近容量上限后将细节移到主题文件并合并重复条目。</li>
+        <li><b>Hermes：</b>`MEMORY.md` 记录环境与约定、`USER.md` 保存用户偏好（各有容量上限）、SQLite/FTS5 历史会话检索、按需加载 Skill、可选外部记忆服务；历史检索返回原始消息保留可追溯依据。独立 Curator 管理 Skill 使用、陈旧和归档状态：固定规则修剪失效内容，可选模型合并重写去重；内容合并前保存快照，归档内容可恢复。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>离线整理六项工作</h3>
+      <ul>
+        <li>合并重复经验，保留各自来源和版本关系；领域内局部规则移入相应 Skill，全局 Prompt 集中表达共同要求；整理 Prompt 与 Skill 结构，使触发条件、步骤和完成标准容易查找；重新验证长期未使用的工具，更新接口与依赖信息；被新证据推翻的知识移出默认检索范围，保留必要历史记录；根据回归结果维护参数版本，需要清理累积影响时从原始基座重新训练 LoRA 并与现有版本比较。</li>
+        <li>只追加经验会让检索与指令遵循负担一起增长，逐渐抵消学习收益；合并、淘汰和重新验证是持续进化的常规工作。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="summary">
+      <div><b>先定位根因再选载体：</b>缺事实补知识；知道事实却总漏做同一步，写进 Prompt 或 Skill；条件和结果都能精确描述交给程序执行；只有较难用这些办法描述的判断，才考虑参数训练。优先试能定位影响范围、也容易撤销的改动。</div>
+      <div><b>在线保存、离线分析：</b>独立边界案例检查同类错误是否减少，以前做对的题检查旧能力是否保住；通过验证的改动再发布，保留上一版供回退；定期清理过时经验，以免新旧规则同时被检索出来。</div>
+      <div><b>连「怎样探索」也可以改：</b>历史发现树记下试过的分支及结果，比较继续深挖、改走另一支和重新分配预算的策略；被测试策略走向历史上没人试过的分支，回放就没有结果可供判断，只能另做在线实验。</div>
+      <div><b>任务结果越容易检验，修改越适合频繁进行：</b>科研和战略规划中，问题本身是否值得做、什么结果算有进展，仍需人来判断。审查者需要确认自己看到的材料正是提议者据以修改的那一版。</div>
+      <div><b>两类能力分开评估：</b>更新能力看系统能否产生有价值的持久改动；受益能力看任务 Agent 能否在合适时机找到并正确使用这些改动；端到端分数没提高时先查路由与执行，不要急着重写正确规则。</div>
+      <div><b>三道安全边界：</b>证据与指令隔离、测试环境与生产环境分开、更新权限与批准权限分离；业务 Agent 不能修改自己的验收标准和发布门槛。</div>
+    </div>
+    <div>依据《Agent 的持续进化》chapter9.md 整理 · 配套原图位于 images/revised/ · 下一章从多人协作翻译一本技术书的任务讲起。</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

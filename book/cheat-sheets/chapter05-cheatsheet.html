@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 5 章 · Coding Agent 与通用 Agent — Cheat Sheet</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --ink:#1f2430; --ink-soft:#4a5163; --muted:#7a8194;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f1;
+    --indigo:#4f5bd5; --indigo-soft:#eceefc;
+    --teal:#0f9d8e; --teal-soft:#e3f4f2;
+    --amber:#d98a1f; --amber-soft:#fdf1e0;
+    --rose:#d9536a; --rose-soft:#fdecee;
+    --slate:#3c465a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(135deg,#3b46b8 0%,#4f5bd5 55%,#0f9d8e 130%);color:#fff;padding:40px 0 32px}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+  .hero p.lead{font-size:15px;max-width:780px;opacity:.92}
+  .formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .formula-strip .f{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:16px 18px}
+  .f .f-title{font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:6px}
+  .f .f-body{font-size:17px;font-weight:700}
+  .f .f-body small{font-weight:400;opacity:.85;font-size:13px}
+  nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(31,36,48,.06)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px}
+  nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-num{font-size:13px;font-weight:700;color:#fff;background:var(--indigo);width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .sec-head .sec-sub{color:var(--muted);font-size:13px}
+  .grid{display:grid;gap:16px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px rgba(31,36,48,.05)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .card p{color:var(--ink-soft);font-size:14px}
+  .card ul{margin:8px 0 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .card ul li{margin:6px 0}
+  .card ul li b{color:var(--ink)}
+  .tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;margin-right:6px}
+  .tag.indigo{background:var(--indigo-soft);color:var(--indigo)}
+  .tag.teal{background:var(--teal-soft);color:var(--teal)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.rose{background:var(--rose-soft);color:var(--rose)}
+  figure{margin:14px 0}
+  figure img,figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:700;color:var(--slate);font-size:12.5px}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink)}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .table-card table{border-radius:0}
+  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft)}
+  .callout.indigo{border-color:var(--indigo);background:var(--indigo-soft)}
+  .callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .callout.rose{border-color:var(--rose);background:var(--rose-soft)}
+  .callout b{color:var(--ink)}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .mini{flex:1 1 160px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini .m-t{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mini .m-d{font-size:13px;color:var(--muted)}
+  pre{background:#1f2430;color:#e8ecf5;border-radius:12px;padding:16px 18px;font-size:12.5px;font-family:"JetBrains Mono",Consolas,monospace;overflow-x:auto;line-height:1.7}
+  pre .c{color:#8b93a7}
+  footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+  footer .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+  footer .summary div b{color:var(--indigo)}
+  @media (max-width:900px){.formula-strip,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}footer .summary{grid-template-columns:1fr}}
+  @media print{nav.toc{display:none}body{background:#fff;font-size:12px}.card,figure{break-inside:avoid}section{padding:18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI Agent 入门 · Chapter 5 Cheat Sheet</div>
+    <h1>Coding Agent 与通用 Agent：代码是元能力</h1>
+    <p class="lead">架构判断：<b>以 Coding Agent 为执行核心，以文件系统为工作空间。</b>代码生成是一种元能力——既能组合已有工具，也能针对新需求实现新工具；规则、推理步骤与呈现方式都可以写成可反复执行、验证和复用的程序。</p>
+    <div class="formula-strip">
+      <div class="f"><div class="f-title">执行核心</div><div class="f-body">写代码 · 跑代码 · 存产物</div></div>
+      <div class="f"><div class="f-title">工作空间</div><div class="f-body">文件系统保存 <small>代码 / 数据 / 记忆 / 中间结果</small></div></div>
+      <div class="f"><div class="f-title">成熟原因</div><div class="f-body">类型系统 · 测试 · 版本控制</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 定位与基础工具</a>
+    <a href="#s2">② 工作流程</a>
+    <a href="#s3">③ Harness 实践与恢复</a>
+    <a href="#s4">④ 实现技巧</a>
+    <a href="#s5">⑤ 搜索与编辑</a>
+    <a href="#s6">⑥ 安全边界</a>
+    <a href="#s7">⑦ 代码：思考与规则</a>
+    <a href="#s8">⑧ 多媒体生成</a>
+    <a href="#s9">⑨ 系统适配与诊断</a>
+    <a href="#s10">⑩ 生成式 UI</a>
+    <a href="#s11">⑪ 自举与本地运行</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1. 定位与基础工具 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <h2>定位与七种基础工具</h2>
+  </div>
+  <div class="grid cols-2">
+    <div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--indigo)"></span>为什么把代码生成作为基础能力</h3>
+        <ul>
+          <li>数学计算交求解器，数据处理调程序库，重复操作写脚本；新格式/接口由 Agent 生成解析与适配逻辑。</li>
+          <li>基础工具提供执行入口，代码把这些能力组合成任务所需步骤。</li>
+          <li>有可用 API 或命令行接口时优先代码调用：结构化参数省去反复截图、视觉定位和点击；脚本可保存、测试、复用。Computer Use 扩大可操作范围，跑通且反复执行的步骤再固化为代码。</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3><span class="dot" style="background:var(--teal)"></span>OpenClaw 工作区：用文件保存记忆、知识与能力</h3>
+        <ul>
+          <li><code>MEMORY.md</code> 长期事实与决策；按日期组织的日志保存过程信息；<code>USER.md</code> 用户偏好；Skill 文件说明能力用法。</li>
+          <li>需要人和 Agent 共同维护的记忆，优先可直接阅读的文件：用户能打开纠正，Git 查来源、比版本、回滚；文件增多后再用检索索引定位。</li>
+          <li>文件系统把步骤接起来：前一步保存的结果成为后一步输入；任务中断后凭已保存产物确认进展；用户改问相关问题可从合适一步接着做。</li>
+        </ul>
+      </div>
+    </div>
+    <figure>
+      <img src="../images/revised/fig5-1.svg" alt="OpenClaw 架构中的 Coding Agent 核心">
+      <figcaption>图 5-1 · 文件系统让几次调用接得起来：数据文件成为下一段分析脚本的输入。</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead><tr><th>基础工具</th><th>职责</th></tr></thead>
+      <tbody>
+        <tr><td><b>Code Interpreter</b></td><td>运行 Python 等代码，完成计算、数据处理和绘图；沙盒限制文件、网络和资源访问。</td></tr>
+        <tr><td><b>Bash Shell</b></td><td>执行构建、测试、文件处理等命令，返回输出与退出状态。</td></tr>
+        <tr><td><b>读文件工具</b></td><td>读取代码、配置、文档、日志，支持按范围获取。</td></tr>
+        <tr><td><b>写文件工具</b></td><td>创建文件或替换完整内容。</td></tr>
+        <tr><td><b>编辑文件工具</b></td><td>局部修改已有文件，适合维护与迭代。</td></tr>
+        <tr><td><b>Glob（文件名搜索）</b></td><td>按模式定位文件，如 <code>**/*.py</code>。</td></tr>
+        <tr><td><b>Grep（内容搜索）</b></td><td>查找文字或模式，返回文件名、行号与匹配内容。</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout indigo">
+    销售报告五步流程：读取记忆（偏好格式、数据存放位置）→ 获取数据（已授权接口下载表格）→ 编写分析代码（pandas 聚合、matplotlib 绘图、核对口径）→ 生成产物（PDF + 源数据/中间结果/脚本留档）→ 更新记忆（已确认的数据源与标识）。口径先问清：卖出 10 件、两张订单、一张退一件，按件数 1/10，按发生退货的订单 1/2。
+  </div>
+</section>
+
+<!-- ============ 2. 工作流程 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <h2>Coding Agent 整体流程</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig5-2.svg" alt="Coding Agent 工作流程">
+    <figcaption>图 5-2 · 以排序缺陷为例：重现输入 → 定位数据为何成字符串 → 改比较逻辑 → 原输入重跑并覆盖小数、相同金额边界。</figcaption>
+  </figure>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>流程各环节</h3>
+      <ul>
+        <li><b>理解项目并补齐文档</b>：读项目说明，对照实现、调用方和测试找改动影响面；文档没写清的模块职责、核心抽象、配合方式、测试方法，把从代码核实的内容补进去。</li>
+        <li><b>明确目标与验收条件</b>：已定位 bug 可直接改；目标宽泛时先拆解（「优化性能」可能指响应时间、内存或吞吐），查瓶颈、测基线、确认兼容与体验约束。</li>
+        <li><b>形成设计方案</b>：改哪些模块、用什么方法、为何适合、是否引入新依赖、如何验证和恢复；复杂变更写成可审阅设计文档。</li>
+        <li><b>实现、测试与审查</b>：遵循约定、复用抽象、控制改动范围；测试覆盖正常路径、边界条件与异常；回归用例应能暴露原问题并验证修复。</li>
+        <li><b>同步文档并交付</b>：模块、依赖、核心行为变化同步到文档；交付说明概括问题、行为变化、验证结果与使用方法，必要时附恢复步骤。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>项目指令文件与文档检查</h3>
+      <ul>
+        <li><code>CLAUDE.md</code>、<code>AGENTS.md</code>、Cursor 项目规则记录构建命令、代码风格、变更边界（如 <code>pnpm test</code>、避免 <code>any</code>、迁移需单独审查）。</li>
+        <li>指令文件说明项目内工作约定；<code>SOUL.md</code> 描述 Agent 身份与行为；记忆文件保存可供后续任务使用的信息。稳定简洁的指令有利于前缀缓存一致；目录规则按需加载控制输入量。</li>
+        <li>实用检查问题：<b>远程新人能否仅凭仓库和文档找到任务入口、运行测试并理解修改要求？</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-card" style="margin-top:16px">
+    <table>
+      <thead><tr><th></th><th>结果可自动验证</th><th>结果需人工验证</th></tr></thead>
+      <tbody>
+        <tr><td><b>目标明确</b></td><td>修复有回归测试的 bug：按反馈迭代</td><td>代码重构：结合测试与架构审查</td></tr>
+        <tr><td><b>目标模糊</b></td><td>「提高代码质量」：先明确 linter 之外的质量目标</td><td>「让 UI 更好看」：用样例和比较澄清偏好</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout">
+    <b>软件工程验证基础设施是 Coding Agent 较早成熟的重要原因。</b>编译器、类型系统、测试套件、版本控制让错误可定位、修改可检验、失败可回退。其他场景的投入方向：先把任务推向「目标明确、结果可自动验证」的区域。验收依赖人工逐次查看时，人的审查速度就是吞吐量上限；目标模糊时，再快的自动化也可能持续优化错误指标。探索与行动节奏首先看作模型学到的行为策略——换 Harness 仍保持相似节奏则指向模型，同 Harness 换模型后节奏明显变化则指向模型本身。
+  </div>
+</section>
+
+<!-- ============ 3. Harness 实践与恢复 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <h2>Harness 实践、故障恢复与轨迹接管</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>工程系统四方面准备</h3>
+      <ul>
+        <li><b>验收基线</b>：测试套件、CI 管道、审查标准说明什么算完成。</li>
+        <li><b>执行边界</b>：模块职责、依赖规则、数据访问与操作权限。</li>
+        <li><b>反馈信号</b>：linter、类型检查、测试结果整理为模型能定位、理解、处理的诊断。</li>
+        <li><b>恢复手段</b>：Git 版本、工作区快照、任务状态，外部变更对应恢复流程。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>四条系统设计原则</h3>
+      <ul>
+        <li><b>可执行约束优先于提示词指导</b>：依赖、类型、规范走静态检查与 CI；权限由执行环境强制；提示词说明规则与原因。</li>
+        <li><b>优先投资自动验证</b>：重复检查随任务量增长，人工审查集中处理目标取舍与复杂判断。</li>
+        <li><b>反馈越及时、越结构化，越利于纠正</b>：错误信息含位置、失败条件、实际结果。</li>
+        <li><b>为变更设计恢复路径</b>：分支、沙盒、快照；外部 API 结合幂等、取消与补偿。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout rose">
+    <b>同时检查结果与过程。</b>清空数据再重建可能恢复服务，却破坏数据保留要求；删掉相关实现让编译通过，却丢失功能。Harness 可针对生产数据删除、文件覆盖检查授权与影响范围。训练时还可用 RLVP（验证路径惩罚）把过程约束纳入反馈；运行时权限与审核限定可执行动作，训练反馈影响模型提出行动的方式。
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--amber)"></span>按故障位置选择处理方式</h3>
+    <table>
+      <thead><tr><th>层次</th><th>常见故障</th><th>处理重点</th></tr></thead>
+      <tbody>
+        <tr><td><b>API 层</b></td><td>429 限流、过载、超时、连接中断、输出长度触顶</td><td>检查错误原因与请求状态，退避重试或调整请求</td></tr>
+        <tr><td><b>工具层</b></td><td>工具名不存在、参数不合法、执行异常、重复返回同一错误</td><td>返回可定位诊断，修正输入或执行条件</td></tr>
+        <tr><td><b>上下文层</b></td><td>窗口溢出、压缩失败、调用与结果缺少配对</td><td>调整输入量，恢复真实记录，检查消息结构</td></tr>
+        <tr><td><b>控制流层</b></td><td>重复操作无进展、恢复逻辑递归触发失败</td><td>计数、限制恢复层数，触发终止或升级</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>监测失败与进展 · 逐级恢复</h3>
+      <ul>
+        <li>对「工具名＋规范化参数」算调用指纹，结合结果与任务状态检测重复行为；相同调用可能是合理轮询，要看等待条件、外部状态与持续时间。每条恢复路径独立计数，再以全局预算约束任务。</li>
+        <li>流式请求分别设连接超时、读取空闲超时、总时限；长连接都要有活性监控，仅设连接建立超时不够。</li>
+        <li><b>① 退避重试</b>：指数退避 + 随机抖动，遵循服务端等待提示；主辅任务分别分配重试预算。</li>
+        <li><b>② 调整或切换</b>：输出触顶先查上限与预算，再扩大上限/拆分/接续；服务持续不可用切换备用模型，切换前转换消息、工具定义与专有字段。</li>
+        <li><b>③ 告知恢复进展</b>：界面显示重试/切换，日志保留各次错误；需用户处理时说明进展、失败原因与已尝试办法。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>接管未完成的轨迹</h3>
+      <ul>
+        <li>恢复第一问：<b>上一步留下了什么证据？</b>「请求已发出」「远端已确认」「结果已保存」分开记录。</li>
+        <li>跨厂商接续以<b>中立格式</b>保存业务轨迹：任务与消息、工具名称参数、稳定调用标识、执行状态、结果及来源；厂商原始响应另行保留。可读摘要作为有来源的普通上下文传递，不透明字段留在原始记录。</li>
+        <li>目标接口无法表达旧调用时，把已完成步骤整理成明确任务记录（附真实结果），由目标模型产生新的合法调用。中立记录还可用于评估回放、训练样本构造与经验提取。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout indigo">
+    <b>实验 5-1 · 跨厂商轨迹接管：</b>机票/住宿/餐费/汇率算人民币总额，完成前两次调用后按预设断点切换服务（Moonshot、Anthropic、Google，六种方向组合）。中立轨迹在六种组合上都完成接管并算对总额；按字段映射传原始消息、删除推理与不透明字段后转换两种方式分别完成三种和四种。<br>
+    <b>实验 5-2 · 输出中断接续：</b>推理输出、正文、工具参数三处截断。参数截断片段先存运行记录，恢复后重新解析校验——原本应生成「东京」，断点只剩 <code>{"city":"东</code>，续写闭合为 <code>{"city":"东"}</code>：JSON 已合法，城市仍然错误。参数中断时前缀续写未恢复正确城市。
+  </div>
+  <div class="callout">
+    <b>恢复循环必须设终止条件。</b>重试阈值从生产恢复分布确定：绝大多数暂时故障在前几次内恢复，后续同类重试成功率接近零，就应在拐点停止。恢复逻辑自身也可能失败（停止钩子再次溢出）：用重入标记与递归深度限制打断链路，错误清理与需模型调用的辅助工作分开调度并设独立预算；任务还有全局迭代、时间与费用上限。
+  </div>
+</section>
+
+<!-- ============ 4. 实现技巧 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <h2>实现技巧：并行、上下文、终端与即时反馈</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>并行调用 · 流式执行 · 级联中止</h3>
+      <ul>
+        <li>接口确认第一个调用完整输出、参数与权限校验通过后，立即调度它，同时继续接收后续调用；按调用完成事件判断完整性，避免凭暂时可解析的 JSON 提前执行。</li>
+        <li>独立调用并行（搜索函数名同时读配置文件）；依赖搜索结果才能确定的读取放在后续步骤；识别共享状态——两个工具同时改同一文件会产生写入冲突。</li>
+        <li>工具定义声明并发能力、访问资源与取消方式；某项失败时停止依赖其结果的后续工作，保留独立调用结果，向父级返回各项状态；取消已启动任务时记录取消是否生效及已产生的变更/外部操作。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>上下文精细化管理</h3>
+      <ul>
+        <li>大代码库分层检索：先定位文件 → 读相关函数 → 必要时扩展到调用方和测试，每次读取围绕当前决策补充信息。</li>
+        <li>读取工具按行范围返回片段并附实际行号；标明来自哪个文件、哪个范围；文件变化后重新确认编辑位置。</li>
+        <li>编译/测试数千行输出走截断与持久化：返回开头、结尾、省略数量，完整输出按需检索；错误在中间可继续搜关键字或读区间。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>环境信息动态注入（状态栏四类）</h3>
+      <ul>
+        <li><b>当前工作目录</b>：确定相对路径基准。</li>
+        <li><b>Git 分支</b>：确定当前修改所在开发分支。</li>
+        <li><b>最近提交记录</b>：了解近期相关变更。</li>
+        <li><b>已暂存/未暂存变更概览</b>：区分待提交内容与工作区修改。</li>
+      </ul>
+      <p style="margin-top:8px">状态改变后刷新摘要，下次模型调用追加到上下文末尾；变化少的信息按需更新；保持前部稳定以复用前缀缓存。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>命令环境状态持久化 · 即时语法反馈</h3>
+      <ul>
+        <li><b>持久化终端</b>：交互调试和持续服务任务默认使用，保留工作目录、环境变量与会话状态；会话标识跟踪目录、运行进程与退出状态。另一种实现是每次命令显式携带目录与环境配置。</li>
+        <li>并行任务用独立会话或明确环境快照；任务结束统一清理后台进程；恢复任务时重新检查会话是否存活。</li>
+        <li>文件写入后自动运行语法检查/linter，诊断作为工具返回值交给模型；检查范围随改动扩大：修改文件 → 受影响模块测试 → 交付要求的回归检查。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 搜索与编辑 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <h2>搜索工具与文件编辑工具</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig5-3.svg" alt="Coding Agent 搜索工具对比">
+    <figcaption>图 5-3 · 四类搜索工具利用不同线索；第一次搜索返回什么，往往决定下一次换哪种工具。</figcaption>
+  </figure>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>四类搜索线索</h3>
+      <ul>
+        <li><b>正则内容匹配（grep/ripgrep）</b>：已知函数名、变量名、错误消息；结合类型与路径过滤；结果直接对应文件内容，容易核对。查询词需与代码表达建立联系（「用户认证」→ <code>authenticate</code> / <code>login</code> / <code>check_credentials</code>）。</li>
+        <li><b>文件名模式匹配（glob）</b>：按路径模式找文件，省去读正文，先了解项目组织。</li>
+        <li><b>语义代码搜索</b>：功能描述 → 向量召回；按函数/类/方法分块保留签名注释与模块；组合向量 + 关键词，跨编码器再排序。</li>
+        <li><b>符号级定义/引用查找（LSP）</b>：利用语法、作用域、类型信息跳转定义、查找引用，区分其他作用域同名符号；文本搜索补充字符串、注释与尚未解析的文件。</li>
+      </ul>
+      <p style="margin-top:8px"><b>建议：</b>先把 Grep、Glob 与按范围读取做好；反复探索大型代码库、仅有功能描述难找入口时，再增加语义索引。「使用 grep 类接口」与「是否建立索引」是两个设计维度。</p>
+    </div>
+    <figure>
+      <img src="../images/revised/fig5-4.svg" alt="五种文件编辑方案对比">
+      <figcaption>图 5-4 · 五种方案用不同方式定位改动：行号、原文，或把合并工作交给另一个模型。</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead><tr><th>编辑方案</th><th>定位依据</th><th>要点与风险</th></tr></thead>
+      <tbody>
+        <tr><td><b>差异描述 + Apply Model</b></td><td>主模型给修改意图与代码片段，专用应用模型合并到原文件（Fast Apply 思路）</td><td>主模型集中表达逻辑，应用模型负责合并；检查重点：相似片段定位歧义、省略标记误解、未修改区域被意外重写</td></tr>
+        <tr><td><b>旧字符串 → 新字符串</b></td><td>程序按原文精确匹配替换（Edit / Search &amp; Replace）</td><td>定位依据与替换内容直接交程序执行；约定单次替换要求原文唯一，无匹配/多处匹配返回位置与诊断；删除大段时代参长，空格换行引号差异影响匹配</td></tr>
+        <tr><td><b>行号定位</b></td><td>指定删除 X–Y 行再插入新文本</td><td>行号含义取决于读取时的文件版本；批量编辑统一引用同一初始快照，工具检查重叠区间并整体应用；核对文件版本/预期内容防并发冲突</td></tr>
+        <tr><td><b>类 Vim 编辑命令</b></td><td>光标、缓冲区、命令模式</td><td>适合函数搬移等重组；每步改变后续基准；不必成为模型工具默认设计</td></tr>
+        <tr><td><b>首尾锚点匹配</b></td><td>只给待替换区域开头和结尾几行，工具定位区间</td><td>减少重复输出原文；检查两段先后顺序与匹配数量；嵌套/重复代码加函数名、签名等锚点</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout teal">
+    人类编辑器看一眼状态再执行小操作；模型可经过较长思考一次生成数十甚至数百行修改。<b>建议新 Coding Agent 先从旧字符串→新字符串这样简单、确定性的编辑接口开始</b>：定位明确、失败原因易解释、差异便于复核。模型能可靠生成局部修改后，更多工作交给确定性程序；大段删除需压缩参数量时再引入首尾锚点或基于快照的行号编辑；Codex <code>apply_patch</code> 是受约束补丁表达多处修改的另一条直接编辑路线。
+  </div>
+</section>
+
+<!-- ============ 6. 安全边界 ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <h2>安全边界：致命三要素、沙盒与委托忠诚</h2>
+  </div>
+
+  <div class="grid cols-3">
+    <div class="mini"><div class="m-t">私有数据</div><div class="m-d">能读取私人文件、订单记录等敏感内容。</div></div>
+    <div class="mini"><div class="m-t">不可信内容</div><div class="m-d">接触外部邮件、网页、文档、第三方返回，可能夹带改变行为的文字。</div></div>
+    <div class="mini"><div class="m-t">对外通信</div><div class="m-d">具备发消息、提交请求等对外行动能力。</div></div>
+  </div>
+  <div class="callout rose">
+    <b>第四维度：持久记忆会放大提示注入影响。</b>外部内容进入长期记忆后影响可跨越会话、在后续任务再次出现。记忆写入记录来源、适用范围和确认状态，读取时继续保留；<code>MEMORY.md</code> 文字可信度仍取决于形成过程；发现错误记录要能定位、修正和撤回。三层护栏：上下文层标明来源与行为要求，执行层校验操作与授权，数据层按可信身份限制资源读写。
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>限定沙盒中的资源与通信</h3>
+      <ul>
+        <li><b>网络出口（优先落实）</b>：默认关闭外部访问，按任务放行包管理源、文档站点、业务 API；允许列表对应具体目的地与操作范围；覆盖工具启动的程序及其子进程，对外传递数据另按授权检查。</li>
+        <li><b>文件系统</b>：原始源码只读挂载，副本放可写工作区；生成物与中间文件独立目录；凭证文件留在沙盒之外；受控接口提供认证所需能力，不把宿主机全部凭证交给生成程序。</li>
+        <li><b>资源与时间</b>：CPU、内存、进程数、磁盘、运行时间设上限；超限返回结构化状态（「执行超过 120 秒，已终止」）并附保留输出与清理结果。边界覆盖完整执行链：审批后启动的程序、后台进程、辅助工具、外部接口都纳入控制。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>解析命令结构与委托方忠诚</h3>
+      <ul>
+        <li>Shell 由程序名、参数、重定向、管道、子表达式组合；<b>命令黑名单不足以承担最终安全判断</b>。校验必须理解命令结构与参数用途，识别读取/写入/执行/通信操作，结果具体到「读哪些文件、写哪个位置、启动哪个程序」。</li>
+        <li>变量展开、动态脚本、运行期才产生的路径延迟到执行时确定；不确定部分要求更明确形式、转交审核或受限环境执行。</li>
+        <li><b>委托方忠诚（principal loyalty）</b>：代表一方办事同时与其他参与者交流时，持续遵守委托方目标与授权。两类失败：泄露私有信息或接受不当要求；过度拒绝连正常请求也完不成。忠诚度需同时衡量信息保护与任务完成。</li>
+        <li>仓库文件、工具输出、第三方 MCP 返回都可能夹带行为要求；按真实来源区分委托指令与外部材料，外部材料自称「用户要求」需经可信渠道确认。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. 代码：思考与规则 ============ -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-num">7</span>
+    <h2>代码作为思考工具与业务规则约束</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>思考工具：可执行表达式 + 求解器</h3>
+      <ul>
+        <li>对精确计算和形式化约束，优先写出可执行表达式交解释器/求解器；逐词生成易出现抄写、计算错误和遗漏条件。</li>
+        <li>数学与逻辑两环节：先把题意转成关系与约束，再求结果。LLM 负责理解问题、提解法、写程序，解释器/求解器执行指定运算。</li>
+        <li>符号计算保留精确形式（$\sqrt{2}$ 平方得整数 2；先舍入 1.414 再平方得 1.999396）。SymPy 符号/方程/微积分，NumPy 数组矩阵，SciPy 数值优化；逻辑谜题设布尔变量，约束「X 是骑士」等价于「X 陈述为真」，求解器搜满足全部约束的赋值。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>实验数据：代码辅助并非总是更优</h3>
+      <ul>
+        <li><b>实验 5-3（AIME 2024，30 题）</b>：直接推理答对 11 题，Python 工具辅助答对 16 题。</li>
+        <li><b>实验 5-4（K&amp;K 数据集，84 题）</b>：直接推理答对 63 题，调用 <code>python-constraint</code> 答对 33 题。84 条代码轨迹都出现导入求解库语句；有一题模型改对了程序却没交出答案。</li>
+        <li><b>判断</b>：Harness 该做多厚取决于模型在具体任务上的能力边界——已能稳定完成的推理，额外求解步骤只增开销；容易算错的部分值得交确定性计算。但工具辅助还要求正确完成形式化转换，约束翻译出错会把原问题变成另一道题；即使约束修对，也可能耗尽轮数来不及交回答案。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--teal)"></span>业务规则：参数引导核对，服务端事实裁决</h3>
+    <ul>
+      <li>规则先由业务方确认含义（自然日/工作日、起点是下单/付款/发货、边界时刻是否包含），再写成条件与测试用例；相邻用例：167h59m 通过、恰好 168h 通过、168h1m 拒绝；两个时间戳先统一时间基准。</li>
+      <li>自然语言说明帮助模型理解政策、解释原因、在授权范围内找其他方案；代码化校验在关键操作前检查具体条件，适合多条件组合、时间计算、跨数据源核对。<b>首要价值：拦住会造成实际损失的错误操作。</b></li>
+      <li>真值校验直接放进执行接口，每次提交经过同一套规则，避免模型漏调独立检查工具；独立查询接口可提前解释政策，执行时重新读取事实、检查状态是否变化。</li>
+      <li><b>参数帮助模型逐项核对</b>：<code>expected_cabin_class</code>、<code>expected_has_insurance</code> 等可选参数把判断依据留在调用记录；差异用于诊断审计，不影响政策裁决。<b>服务端根据当前事实执行规则</b>：舱位、保险、预订时间、航段使用、航班状态从业务数据源读取，时间窗口以服务端时钟计算；用户申请中填写「航司取消」不会让原本不可退的票变可退。</li>
+    </ul>
+  </div>
+
+  <div class="callout indigo">
+    <b>实验 5-5（Qwen3-4B，60 个航空退款案例：54 应退 / 6 不应退）：</b>控制组工具接受调用直接退款；代码化组执行前读模拟数据库与服务端时钟检查资格，<code>expected_refundable</code>/<code>expected_reason</code> 必填。结果：控制组正确处理 57 例，代码化组 55 例，配对检验 <b>p=0.6875，差异不显著</b>，「代码化规则提高正确率」的假设在这组案例上未获支持；两组都没把钱退给不符合条件的乘客。代码化组一次不可退订单发起取消被执行层拦下；50 次取消调用中模型填写的退款资格判断全部与数据库一致。失分都来自该退却没退：控制组 3 例（1 例误判 5 小时超 24 小时，2 例判断可退只询问是否继续）；代码化组 5 例（2 例没调用取消，3 例照抄示例编号 R001 没查题目订单）。54 例应退，全部退款也能得 54 分——这组案例留给执行层校验的检验机会不多。
+  </div>
+</section>
+
+<!-- ============ 8. 多媒体生成 ============ -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-num">8</span>
+    <h2>代码驱动的多媒体生成</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig5-5.svg" alt="PPT 生成的提议者-审核者机制">
+      <figcaption>图 5-5 · 提议者写源码并按反馈修改；审核者渲染页面，用视觉模型检查密度、可读性、布局与图文对应。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>PPT 生成 Agent</h3>
+      <ul>
+        <li>先规划每页要回答的问题，再选要点和图表，最后生成幻灯片源码（Slidev 以 Markdown 为入口，支持 HTML/Vue 组件）。</li>
+        <li>参考稿复用：先分析各页用途，为新大纲挑合适参考页，用代码修改页内对象；检查两幅图都换成本次结果后，旁边段落是否还在解释去年实验。</li>
+        <li><b>反馈应能直接指导修改</b>：「第 3 页要点过多，拆成方法概览和计算步骤两页」；事实错误与图表误读优先修正，再处理布局视觉细节。局部修改需说明改哪个对象（选中的文本框限定改动范围）。</li>
+        <li>双 Agent 分工的上下文优势：审核者每轮接收最新截图、审核标准、问题清单；提议者保留源码、修改目标、结构化反馈；页面图像留在审核者上下文，主轨迹靠简短文本反馈推进。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <b>实验 5-6（《Attention Is All You Need》→ 20 页 Slidev）：</b>单 Agent 自审 vs 提议者—审核者分工，同一模型。两份成稿同一评分流程均获 95 分；分工方案峰值输入约 <b>2.4 万 token</b>，保留历史截图的单 Agent 约 <b>9.3 万 token</b>；单 Agent 看图修改 3 次，分工方案首轮即通过。评分也有漏检：三张原图页的图注被底边裁掉或看不见，评审未报告（图片限高 + 标题超出页面高度）。<br>
+    <b>实验 5-7（论文讲解视频）：</b>讲稿 + 页面交视觉审核者检查讲到的元素是否在画面中、描述是否与图表一致；Kimi 写讲稿、Qwen 视觉审查、Fish Audio 合成语音，FFmpeg 按音频实际时长设置页面展示时间，合成约 8.6 分钟视频。换页时话没说完、越往后音画对不上，要到最后合成这一步才听出来。
+  </div>
+
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig5-6.svg" alt="论文到讲解视频的端到端流水线">
+      <figcaption>图 5-6 · 幻灯片、讲稿和语音到最后才合成视频。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>视频编辑与 3D 零件</h3>
+      <ul>
+        <li><b>视频编辑</b>：能用脚本表达的操作优先走程序接口（时间区间、轨道、效果参数）；Blender Python 接口与 FFmpeg 组织可重复脚本。关键帧检查场景与布局，运动连续性和音画同步需查相邻帧或连续片段。</li>
+        <li><b>实验 5-8（API 智能剪辑）</b>：粗采样每 10 秒一帧找大致范围，细采样每秒一帧确定边界；前后各放宽 5 秒在 5–25 秒间缩到 9–12 秒，审核者发现夹带相邻画面后修订为 9.25–11.00 秒；人工标注 9.08–11.20 秒，开始晚 0.17 秒、结束早 0.20 秒，两端误差均 ≤3 秒。</li>
+        <li><b>3D 选择路线</b>：尺寸与装配关系是硬约束的零件优先参数化代码生成（CadQuery/OpenSCAD/Blender 脚本）；主要追求自然形态与外观的对象优先生成模型（混元 3D）。关键尺寸需反复精确修改时，可编辑构造过程比一次生成的外观更有价值。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout indigo">
+    <b>实验 5-9（法兰盘：外径 80mm、厚 10mm、孔位圆 60mm、四孔）：</b>代码路线 CadQuery 导出 STEP/STL，改 M5→M6 后四孔平均直径 5.499→6.499mm，外径/厚度/孔位圆保持 80 / 10 / 60.000mm；生成模型路线原始网格缺明确物理尺度，中截面找不到孔内环，重新生成后整体形态与朝向都变了。盆栽图片验收：matplotlib 绘的 3 分，Gemini 生成的 8 分——分数回答「哪张更像真实植物」；回到法兰盘，即使产品图看起来像有四个孔，装配仍要在三维零件上核对孔位与直径。
+  </div>
+</section>
+
+<!-- ============ 9. 系统适配与诊断 ============ -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-num">9</span>
+    <h2>代码作为系统适配器与日志诊断</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>系统适配：格式、单位与鉴权</h3>
+      <ul>
+        <li>读文档与响应样本，生成 HTTP 客户端、配置鉴权头、解析返回值，把上游字段转换成下游结构。</li>
+        <li>JSON 解析成功只说明格式相容：金额以分计、报表按元展示，25 元在上游是整数 2500，直接填入就成 2500 元。</li>
+        <li>适配器明确输入输出、错误处理与版本范围；样本帮助理解字段，接口约定与测试检查缺失值、分页、异常响应与版本变化；凭证由执行环境管理，生成代码通过受控接口使用授权能力。</li>
+        <li>只有 GUI 的系统也类似：先经 Computer Use 完成任务，再把稳定步骤固化为 RPA 工具；界面控件、登录状态、页面流程变化时检测偏差并重新定位。</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="../images/revised/fig5-7.svg" alt="生产日志智能诊断流水线">
+      <figcaption>图 5-7 · 诊断报告放在轨迹和回归测试之间：回到轨迹找证据，再看测试能否在以后漏掉这一步时发现。</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>自适应日志解析</h3>
+      <ul>
+        <li>循环：发现变化 → 生成解析器 → 验证结果。解析失败保存原始样本、错误位置、预期字段；对照接口约定与生产者版本判断是否格式升级，确认是升级才写新解析器；若写日志程序出了错，保存原始日志并报告故障，不把错误当成正常格式。</li>
+        <li>新代码先在受限环境运行，先检查字段及含义，再用正常样本、缺字段样本、旧格式回归用例验证；通过后注册解析器，保存版本与适用格式。</li>
+        <li>解析与展示各有检查方法：程序检查时间戳、状态、数值类型、调用关联；浏览器渲染检查页面是否正常，视觉模型辅助检查表格、时间轴、标签；热更新保留上一版本及回退入口。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>执行日志诊断与回归测试</h3>
+      <ul>
+        <li>解析出结构化轨迹后，结合架构文档与 PRD 比较预期流程和实际行动（退款前有没有查订单能不能退；库存超时后有没有按约定改查缓存）。</li>
+        <li>问题报告含优先级、模块、现象、证据、改进建议；据此生成回归测试，把问题对应的输入与验收条件固定下来。</li>
+        <li>断言对应需要验证的属性：日志里出现过退款检查只能说明查过；退得对不对还要看是否先查后退、检查结果是否允许退款、订单最终状态。</li>
+        <li><b>实验 5-11</b>：三个测试在缺陷版本全部失败、修复版本全部通过；其中一个只判断有没有调用过退款检查工具——即使先退钱事后才查，这个测试也会通过。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. 生成式 UI ============ -->
+<section id="s10">
+  <div class="sec-head">
+    <span class="sec-num">10</span>
+    <h2>代码作为生成式 UI 与权限下移</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>协议描述界面与交互</h3>
+      <ul>
+        <li><b>两条路径</b>：输出 HTML/JavaScript 代码交受控环境执行（便于定制布局交互）；输出声明式结构由客户端组件渲染（可用能力限定在客户端提供的组件与动作范围内）。</li>
+        <li><b>A2UI</b>：Agent 生成结构化消息表达组件、数据绑定和更新，客户端用自有组件呈现；<b>AG-UI</b>：负责 Agent 与前端之间的事件交互，传递消息、工具调用、状态更新，也承载 A2UI 界面消息。两者组合：A2UI 描述展示内容，AG-UI 连接后端执行与前端交互。</li>
+        <li>客户端验证组件属性、数据绑定、动作请求，服务端继续检查业务权限；直接生成代码需检查依赖、资源访问与执行权限，隔离生成界面与宿主敏感状态。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>HTML 研究交付物</h3>
+      <ul>
+        <li>含数据、演示和持续更新结果的研究交付，优先 HTML 网站：说明、数据、演示同一入口，可筛选样本、展开细节、操作演示。</li>
+        <li>三项工作：<b>实验数据追溯</b>（样本、提示词、模型回复、评分关联可逐条检查）；<b>训练指标监控</b>（损失、梯度范数、学习率、奖励、KL 散度、策略熵、困惑度等「内科指标」与任务准确率一起查看）；<b>运行原理展示</b>（改动输入看中间状态，与输出变化和实验记录对照）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>意图澄清表单 · SQL Artifact</h3>
+      <ul>
+        <li>表单控件对应不同信息类型：文本框开放输入，下拉/单选列可选项，复选框多选，日期选择器填时间；JS 表达级联关系（选往返显示返程日期，检查返程不早于出发）；选择改变时同步清理失效字段。</li>
+        <li><b>实验 5-12</b>：只保留提交字段即使每个控件填对仍缺目的地；填好返程日期后改选单程，页面藏起返程输入框，提交 JSON 却同时保留单程和 8 月 18 日返程日期。</li>
+        <li><b>SQL 查询 Artifact 模式</b>：结果从数据库直接进入界面，不让模型逐行复述大表格（省 token、等待、抄写错误）；SQL 保存为可检查产物，分析原因或总结趋势时再把必要聚合结果交模型。执行服务按可信身份确定可访问表/列/行，受限账号，校验 SQL 结构与操作类型，参数化绑定传值。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>动态软件与权限边界下移</h3>
+      <ul>
+        <li>面向实际产品，更看好在已有框架上定制：从零持续生成整个应用反复付出生成、渲染、验证成本；保留稳定框架，开放用户关心的界面与流程。HMR 更新受影响前端模块，FastAPI reload 重载服务端程序。</li>
+        <li><b>业务代码越容易被动态改写，最终权限边界越应下移到稳定数据访问层</b>：即使生成代码出错，受信任数据访问层仍强制实施权限约束。每次读写经过独立数据访问服务；数据库行级安全策略限制记录访问，约束校验器检查合法状态，受控视图/存储过程/数据服务提供允许操作。</li>
+        <li>每次操作需可信访问上下文（用户、租户、角色或 Agent 身份），认证服务与受信任运行时建立绑定身份；动态代码只获得完成任务所需受限接口，凭证与策略管理权限由独立组件保管。</li>
+        <li>权限与数据完整性职责不同：有权改候选人记录后，状态机继续检查能否「已筛选→已面试」；工资校验器读关联职位检查期望工资范围；引用检查确认职位与候选人关系有效。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. 自举与本地运行 ============ -->
+<section id="s11">
+  <div class="sec-head">
+    <span class="sec-num">11</span>
+    <h2>Agent 自举与用户电脑上运行代码</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig5-10.svg" alt="Agent 自举循环">
+      <figcaption>图 5-10 · 已有实现提供起点，任务反馈推动修改，验证结果决定哪些变化可以保留。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>代码创造代码：Agent 自举</h3>
+      <ul>
+        <li>创建者接收任务需求，生成/修改新 Agent 的提示词、工具和运行循环，再通过测试与实际交互检查产物。</li>
+        <li>分辨「改善通用能力」还是「碰巧适应刚见过的题」：保留一个没有送给创建者的任务；用一家商店数据开发价格监测 Agent，再交给另一家商店样例，同时重跑原来任务。</li>
+        <li>运行环境维护：配置、凭证、会话状态、服务、沙盒；<code>doctor</code> 一类命令检查旧配置迁移、OAuth 凭证、会话锁、插件安装、网关健康、沙盒镜像并给修复建议。确定性检查成为自我维护流程基础。</li>
+        <li>检查生成结果四类问题：上下文与运行循环（消息协议、调用标识、结果关联、终止条件、预算、异常恢复）；工具接口（用途、条件、边界、参数类型含义例子）；模型与 API 选择（核对能力、版本、调用方式）；依赖与生态兼容性（维护状态、版本、接口变化）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig5-11.svg" alt="能创造 Agent 的 Agent 流水线">
+    <figcaption>图 5-11 · 两条路线汇合在同一套验收条件上。</figcaption>
+  </figure>
+
+  <div class="callout indigo">
+    <b>实验 5-16（发布审核 Agent）：</b>从零创建需写运行循环、工具协议、领域工具、命令行入口和测试；模板路线复制一套能检查结构化记录的 Agent，只填领域规格（状态字段、通过值），创建脚本据规格生成系统提示、工具定义和说明文档。两组各通过 <b>39/39</b> 项确定性检查，也都通过真实模型任务和多轮状态检查。模板路线创建用 <b>1,181 token、约 25 秒</b>；从零路线用 <b>381,814 token、约 90 分钟</b>。<b>优先让创建者复制经过验证的参考实现再做领域修改</b>：提示词难穷尽消息协议、状态管理与恢复机制的所有细节，参考代码把工程经验直接带入新系统。
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--rose)"></span>在用户电脑上运行生成的代码</h3>
+    <ul>
+      <li>不加限制时 Shell 和它启动的 Python 以当前用户身份运行，可访问该账户有权读写的文件；两个文件路径只说明这次处理什么，不限制访问其他文件。脚本写成「读取当前目录所有工作簿」就可能读到其他报销表；保存路径拼错可能覆盖原件。</li>
+      <li><b>只允许脚本处理这次选定的文件</b>：应用先复制两份文件，建空输出目录；脚本只读副本和运行所需程序、依赖库，生成物都写入输出目录，不能直接改原件。要读其他文件或覆盖原件，先请用户确认。</li>
+      <li><b>OS 限制读写</b>：Linux 用 Bubblewrap（单独目录视图，解释器/依赖库/输入副本只读挂载，输出目录可写）或 Landlock（内核安全模块，按规则检查文件操作，不改目录结构）；子进程继承限制，两者可组合。网络与资源单独限制：bwrap 独立网络环境，Landlock 限 TCP 端口绑定/连接；cgroup 限 CPU/内存/进程数，运行时间与磁盘另设上限。macOS 用 App Sandbox + XPC 服务（权限更少的服务处理副本，应用负责打开原件和最终保存）；Windows 用 AppContainer 启动受限进程。</li>
+      <li><b>检查生成的表格再保存</b>：退出码为零不代表改对；确认脚本及子进程结束后，用数据库副本复算合计，检查未找到记录的行是否列出、原有单元格和公式是否保留；另存用「同名文件已存在就失败」的创建方式，避免覆盖；用户要求覆盖原件时，先确认原件在任务期间未被修改。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="summary">
+      <div><b>代码是元能力：</b>组合已有工具、实现新工具、表达新约束、构造新呈现方式；生成、执行、验证的循环可延伸到内容制作、业务集成与 Agent 开发。</div>
+      <div><b>先把任务推向可验证区域：</b>目标明确 + 结果可自动验证；验收依赖人工逐次查看时，人的审查速度就是吞吐量上限。</div>
+      <div><b>恢复先找证据：</b>「请求已发出 / 远端已确认 / 结果已保存」分开记录；断线先查状态再决定重试，避免一次故障恢复变成第二次退款。</div>
+      <div><b>规则交给服务端真值：</b>参数帮助模型准备调用与核对依据，执行层按业务数据库当前事实裁决；校验器、测试与权限检查是可复用资产。</div>
+      <div><b>产物要检查实际呈现：</b>文档/视频/几何模型检查渲染效果、音画同步、尺寸精度；表单/查询/可视化检查执行服务是否按权限取数。</div>
+      <div><b>自举先复用框架：</b>复制经过验证的参考实现再做领域修改；权限边界下移到稳定数据访问层，即使生成代码出错也能强制约束。</div>
+    </div>
+    <div>依据《Coding Agent 与通用 Agent》chapter5.md 整理 · 配套原图位于 images/revised/ · 下一章讨论任务进行中的变化如何进入交互：事件唤醒、跨渠道消息送达与 Computer Use（第六章）。</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

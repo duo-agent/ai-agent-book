@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 3 章 · 用户记忆和知识库 — Cheat Sheet</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --ink:#1f2430; --ink-soft:#4a5163; --muted:#7a8194;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f1;
+    --indigo:#4f5bd5; --indigo-soft:#eceefc;
+    --teal:#0f9d8e; --teal-soft:#e3f4f2;
+    --amber:#d98a1f; --amber-soft:#fdf1e0;
+    --rose:#d9536a; --rose-soft:#fdecee;
+    --slate:#3c465a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(135deg,#3b46b8 0%,#4f5bd5 55%,#0f9d8e 130%);color:#fff;padding:40px 0 32px}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+  .hero p.lead{font-size:15px;max-width:760px;opacity:.92}
+  .formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .formula-strip .f{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:16px 18px}
+  .f .f-title{font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:6px}
+  .f .f-body{font-size:17px;font-weight:700}
+  .f .f-body small{font-weight:400;opacity:.85;font-size:13px}
+  nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(31,36,48,.06)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px}
+  nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-num{font-size:13px;font-weight:700;color:#fff;background:var(--indigo);width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .sec-head .sec-sub{color:var(--muted);font-size:13px}
+  .grid{display:grid;gap:16px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px rgba(31,36,48,.05)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .card p{color:var(--ink-soft);font-size:14px}
+  .card ul{margin:8px 0 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .card ul li{margin:6px 0}
+  .card ul li b{color:var(--ink)}
+  .tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;margin-right:6px}
+  .tag.indigo{background:var(--indigo-soft);color:var(--indigo)}
+  .tag.teal{background:var(--teal-soft);color:var(--teal)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.rose{background:var(--rose-soft);color:var(--rose)}
+  figure{margin:14px 0}
+  figure img,figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:700;color:var(--slate);font-size:12.5px}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink)}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .table-card table{border-radius:0}
+  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft)}
+  .callout.indigo{border-color:var(--indigo);background:var(--indigo-soft)}
+  .callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .callout b{color:var(--ink)}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .mini{flex:1 1 160px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini .m-t{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mini .m-d{font-size:13px;color:var(--muted)}
+  pre{background:#1f2430;color:#e8ecf5;border-radius:12px;padding:16px 18px;font-size:12.5px;font-family:"JetBrains Mono",Consolas,monospace;overflow-x:auto;line-height:1.7}
+  pre .c{color:#8b93a7}
+  footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+  footer .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+  footer .summary div b{color:var(--indigo)}
+  @media (max-width:900px){.formula-strip,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}footer .summary{grid-template-columns:1fr}}
+  @media print{nav.toc{display:none}body{background:#fff;font-size:12px}.card,figure{break-inside:avoid}section{padding:18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI Agent 入门 · Chapter 3 Cheat Sheet</div>
+    <h1>用户记忆和知识库：从哪里找回信息</h1>
+    <p class="lead">用户记忆围绕特定用户组织偏好、习惯、需求与经历；知识库在权限范围内供多用户共享。两者都要解决怎样保存信息、需要时怎样找到信息，并面对事实冲突、内容过期与检索遗漏。</p>
+    <div class="formula-strip">
+      <div class="f"><div class="f-title">两类资料</div><div class="f-body">用户记忆 <small>个性化</small> · 知识库 <small>共享</small></div></div>
+      <div class="f"><div class="f-title">检索三法</div><div class="f-body">稠密向量 · 稀疏关键词 · 结构化索引</div></div>
+      <div class="f"><div class="f-title">更新路径</div><div class="f-body">增量更新 <small>PR 流程</small> · 定期整理</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 两类信息</a>
+    <a href="#s2">② 提取与评估</a>
+    <a href="#s3">③ 记忆层次与格式</a>
+    <a href="#s4">④ 记忆框架案例</a>
+    <a href="#s5">⑤ RAG 管道与分块</a>
+    <a href="#s6">⑥ 稠密嵌入与 ANN</a>
+    <a href="#s7">⑦ 稀疏检索 BM25</a>
+    <a href="#s8">⑧ 混合检索与重排</a>
+    <a href="#s9">⑨ 知识组织索引</a>
+    <a href="#s10">⑩ 更新 · 权限 · Agentic RAG</a>
+    <a href="#s11">⑪ 上下文感知与案例提取</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1. 两类信息 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <h2>用户记忆 vs 知识库</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>用户记忆</h3>
+      <p>围绕<b>特定用户</b>组织信息：偏好、习惯、需求、经历，让 Agent 在后续会话中继续按用户情况服务。回答「这位用户是谁、喜欢什么、经历过什么」。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>知识库</h3>
+      <p>在一定权限范围内供<b>多个用户共享</b>：行业法规、企业操作流程、技术文档。提供完成任务所需的领域知识。</p>
+    </div>
+  </div>
+  <figure>
+    <img src="../images/revised/fig3-1.svg" alt="本章知识脉络">
+    <figcaption>图 3-1 · 先讲用户记忆的表示与管理，再介绍 RAG，最后把检索方法用于跨会话记忆与复杂知识组织。</figcaption>
+  </figure>
+  <div class="callout indigo">
+    保存时必须留下<b>来源、时间和适用条件</b>。「下周在国外，银行文件发邮件」是有期限的行程内指定收件方式；只存「用户不喜欢纸信」，日后会用错范围。记忆要区分：用户实际说过什么、当时处在什么条件下、模型从经历推断出了什么。
+  </div>
+</section>
+
+<!-- ============ 2. 提取与评估 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <h2>记忆提取与三层次评估框架</h2>
+  </div>
+
+  <div class="grid cols-3">
+    <div class="mini"><div class="m-t">选择性提取</div><div class="m-d">保留座位偏好、饮食要求、会员号；过滤「搜索返回三个选项」这类临时细节。</div></div>
+    <div class="mini"><div class="m-t">抽象化</div><div class="m-d">把明确表达的偏好整理为以后订票可用的规则。</div></div>
+    <div class="mini"><div class="m-t">结构化</div><div class="m-d">为事实标注类别，便于检索与更新；相对时间结合会话日期转换，行程结束后更新状态。</div></div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>三层次评估框架</h3>
+      <ul>
+        <li><b>第一层 · 基础回忆</b>：准确保存并取回用户直接提供、含义明确的信息；检查事实是否丢失、混淆或被改写。</li>
+        <li><b>第二层 · 多会话检索</b>：从不同时期、不同对象的会话找齐相关信息，判断当前请求涉及谁、需要哪些记录（两辆车、生效合同 vs 过去报价、同一旅行的机票酒店）。</li>
+        <li><b>第三层 · 主动服务</b>：根据当前任务发现用户没逐项点明的事项（护照有效期、保修与保险汇总、报税材料找齐）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>八项记忆能力</h3>
+      <ul>
+        <li><b>个人信息保留</b>：准确保存取回身份等长期信息。</li>
+        <li><b>偏好追踪</b>：记录偏好并随新的明确表达更新。</li>
+        <li><b>上下文切换</b>：切换话题后仍能接续相关背景。</li>
+        <li><b>记忆更新</b>：处理对既有事实的补充和更正。</li>
+        <li><b>多会话连续性</b>：新会话使用先前保存的信息。</li>
+        <li><b>复杂思考</b>：关联多个记忆片段（花生过敏 × 泰国菜）。</li>
+        <li><b>时间感知</b>：保存日期、解析相对时间、计算间隔。</li>
+        <li><b>冲突解决</b>：结合来源、时间、适用对象判断不一致。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <b>LoCoMo 基准</b>：平均约 300 轮、最多 35 个会话；问答分五类——单跳、多跳、时间推理、开放域知识（用户说过的话 + 外部知识）、对抗性题目（用户从没说过的航班号，应指出信息不足）。实验 3-1 用 LLM-as-a-judge 评审：通过条件为准确性、召回、推理各 ≥3 分（满分 4），且无缺乏依据或与原话矛盾的重要事实。
+  </div>
+</section>
+
+<!-- ============ 3. 记忆层次与格式 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <h2>记忆层次结构与四种存储格式</h2>
+  </div>
+
+  <div class="grid cols-3">
+    <div class="mini"><div class="m-t">轨迹 trajectory</div><div class="m-t" style="margin-top:2px"></div><div class="m-d">按时间记录一次运行的事件：用户消息、模型响应、工具调用与结果；只增不改事件日志，提供执行依据。</div></div>
+    <div class="mini"><div class="m-t">用户长期记忆</div><div class="m-d">跨会话有用的偏好、人物关系、活动摘要、已确认事实，按用户 ID 划定归属；需要合并与更新。</div></div>
+    <div class="mini"><div class="m-t">业务状态</div><div class="m-d">任务逻辑阶段：需澄清 / 处理中 / 等待付款 / 已完成；程序据此决定等待什么事件、执行什么操作。</div></div>
+  </div>
+
+  <figure style="margin-top:16px">
+    <img src="../images/revised/fig3-2.svg" alt="四种记忆策略对比">
+    <figcaption>图 3-2 · 左上分条、右上成段、左下键值卡片、右下带来源背景的高级卡片。</figcaption>
+  </figure>
+
+  <div class="table-card">
+    <table>
+      <thead><tr><th>格式</th><th>结构</th><th>优势</th><th>代价 / 风险</th></tr></thead>
+      <tbody>
+        <tr><td><b>Simple Notes</b></td><td>每条一个简短事实，哈希表按键定位</td><td>单条易读写，平均 O(1) 查找更新</td><td>拆分过细丢失关系；语义搜索还要另建索引</td></tr>
+        <tr><td><b>Enhanced Notes</b></td><td>完整段落保存事实及背景</td><td>公司、职位、经历、团队关系在同段保留</td><td>事实可能多段重复；变更需找齐相关段落更新</td></tr>
+        <tr><td><b>JSON Cards</b></td><td>类别—子类别—键值对，如 <code>work.position.title</code></td><td>局部更新可保留其他字段</td><td>交叉信息需多标签或引用连接类别</td></tr>
+        <tr><td><b>Advanced JSON Cards</b></td><td>事实 + <code>backstory</code> 来源 + <code>person</code> 主体 + <code>relationship</code> + 时间戳</td><td>识别信息属于谁、何时获知、适用场景，减少同名混淆</td><td>字段越多，提取与更新要处理的关系越多</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>实验 3-2 · 四格式对比（60 用例）</h3>
+      <ul>
+        <li>通过数：Simple 48 · Enhanced 52 · JSON 51 · Advanced JSON 49。</li>
+        <li>第二层：Enhanced 通过 16，Advanced JSON 通过 12；第三层两者均通过 19。</li>
+        <li>成本：Enhanced 约 99 万 token，Advanced JSON 约 155 万 token，后者模型调用平均耗时更长。</li>
+        <li>混合存储建议：关键人物、合同、长期偏好用 Advanced Cards；数量多、关联少的简单事实用 Simple Notes；两类经标识或引用连接。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>User as Code（UaC）：可执行记忆</h3>
+      <ul>
+        <li>把用户信息组织为带类型的 Python 对象，汇总统计、冲突检查、业务约束写成函数；模型集中处理语义理解，程序给出可复现、可测试的结果。</li>
+        <li>两阶段：事实先追加到日志，再定期生成检查点，从日志重建带类型状态；日志保留来源与变化过程，状态对象提供当前可查询字段。</li>
+        <li>三类计算：聚合统计遍历记录；冲突检查按规则比对字段集合；约束检查随状态更新自动运行（如护照出发时至少 180 天有效）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--rose)"></span>认知科学基础：三类记忆内容</h3>
+    <table>
+      <thead><tr><th>类型</th><th>保存内容</th><th>Agent 对应</th></tr></thead>
+      <tbody>
+        <tr><td><b>情景记忆</b> episodic</td><td>具体事件及其时间、参与者、经过</td><td>「下周五乘 ANA 飞东京」，并记录是否预订成功、是否改签</td></tr>
+        <tr><td><b>语义记忆</b> semantic</td><td>事实和概念；可来自明确表达或多次归纳</td><td>「用户是素食者」「偏好靠窗」；记录来源区分两者</td></tr>
+        <tr><td><b>程序记忆</b> procedural</td><td>技能和行为流程</td><td>「搜索直飞 → 确认座位偏好 → 用常旅客号 → 预订餐食」</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px">「看过十件买了一件」只支持记下一次购买事件，很难据此判断今后喜欢什么；后续明确说出「以后这类都先看能不能当天送到」，才是一条有适用范围的长期偏好。</p>
+  </div>
+</section>
+
+<!-- ============ 4. 记忆框架案例 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <h2>记忆框架案例：冲突处理、画像与事件</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>Mem0：冲突判断放在哪个环节</h3>
+      <ul>
+        <li><b>早期 / v2（写入时处理）</b>：LLM 提取候选事实 → 检索相近已有记忆 → 决定 ADD / UPDATE / DELETE / NOOP。查询时易取整理后事实；维护时要正确识别更正、时间变化与不同对象，保存更新依据以便回查。</li>
+        <li><b>v3（追加 + 混合检索）</b>：一次 LLM 调用只追加 ADD 记录；新旧事实连同时间背景保留，查询时结合上下文判断当前状态。检索同时用语义相似度、BM25 关键词与实体匹配。</li>
+        <li>演进：LoCoMo 71.4 → 91.6；LongMemEval 67.8 → 93.4。</li>
+        <li>立场：变化频繁、当下难判冲突的记忆，先保存事实及时间来源，回答具体问题时再整理有效状态。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>Memobase：画像 + 事件记忆</h3>
+      <ul>
+        <li><b>用户画像 profile</b>：按主题/子主题保存较稳定属性（basic_info、interest、work）；可配置提取槽位控制范围与粒度。</li>
+        <li><b>事件记忆 event memory</b>：记录经历及时间，回答「上次讨论预算是什么时候」。</li>
+        <li>新对话先入缓冲区，积累到规模或空闲达时长后批量处理，也可会话结束显式触发；异步更新减少当前交互等待，需立即使用最新事实时可等待本次处理完成。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>工作记忆与候选筛选</h3>
+      <ul>
+        <li><b>工作记忆</b>组织当前目标、任务状态和已取回的相关信息；Harness 从轨迹和长期存储选择内容加载到上下文，新事实整理后再写回长期记忆。</li>
+        <li>检索召回的候选要判断适用性：「出差喜欢靠窗」与「上次膝伤回程选过道」都相关，但后者只对当时那趟回程有效；按相关性重排不能回答今天是否适用。</li>
+        <li>用判断模型（Jev 一类）逐条标注「本次适用 / 仅供参考 / 依据不足」，把本次行程、当前要求、每条记忆原话、日期、适用条件一并交给它。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>记忆压缩整理三步</h3>
+      <ul>
+        <li><b>筛选整理对象</b>：按访问频率、记录时间、情感标记、信息独特性排序；长期约束与有效合同即使访问少也保留到有效期结束。</li>
+        <li><b>聚类并生成摘要</b>：相似记录分组，一段摘要保留共同内容；具体日期与原始询问归档，摘要关联原记录便于回查。</li>
+        <li><b>提取规律与流程</b>：从多次购物归纳「偏好性价比、重视评价」，或提炼选品步骤。先辨认来源事件、合并重复、检查更晚更正，再决定哪些规律可用于未来。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout indigo">
+    <b>隐私 · 日志脱敏（实验 3-3）：</b>日志写入前把敏感片段替换为类型标签或稳定占位符，保留排查所需结构。本地 Qwen3-0.6B 识别敏感片段并按 JSON Schema 返回类型、位置、置信度，程序据此替换。12 条样例平均召回：正则 50% / 模型 69% / 混合 78%；替换后残留敏感值 9 / 3 / 2 个。代价：正则约 0.1ms/条，模型与混合接近 3s；日志量大时先用正则处理格式稳定字段，模型补查需结合上下文判断的片段。
+  </div>
+</section>
+
+<!-- ============ 5. RAG 管道与分块 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <h2>RAG 基础：知识获取管道与文档分块</h2>
+  </div>
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig3-5.svg" alt="RAG 查询流程：检索、增强与生成">
+      <figcaption>图 3-5 · 先检索适用条款，再把条件与步骤交给模型生成回答。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>管道三步</h3>
+      <ul>
+        <li><b>检索</b>：按查询取回一批可能相关的文档片段。</li>
+        <li><b>增强</b>：把片段连同出处放进本次请求上下文。</li>
+        <li><b>生成</b>：模型依据材料回答，回答含申请期限、所需信息、操作步骤与到账时间。</li>
+      </ul>
+      <p style="margin-top:8px">RAG 让模型可用内部资料，也能用上训练结束后才公布的政策。检索结果缺一段，模型就缺一条依据——手册该怎样分块直接决定能否取回完整条件。</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--teal)"></span>三种分块（Chunking）方法</h3>
+    <table>
+      <thead><tr><th>方法</th><th>做法</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td><b>固定大小切分</b></td><td>按 token 数划分，相邻块重叠 50–100 token</td><td>长度易控；切点可能落在段落、代码、表格内部</td></tr>
+        <tr><td><b>递归 / 结构感知切分</b></td><td>优先沿章节、段落自然边界，过长再按句子细分；Markdown 标题、HTML 元素提供结构线索</td><td>结构清楚的技术文档建议从这里开始，更易保住完整含义</td></tr>
+        <tr><td><b>语义切分</b></td><td>计算相邻句群嵌入相似度，主题明显变化处切开</td><td>增加嵌入计算，但有机会把同一主题留在一块</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px">起步参考：每块 256–1024 token，相邻块重叠 10%–20%；块长度还要满足嵌入模型输入预算，并为生成预留上下文空间。标题、来源、时间等元数据随片段保存。</p>
+  </div>
+</section>
+
+<!-- ============ 6. 稠密嵌入与 ANN ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <h2>稠密嵌入与近似最近邻索引</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>嵌入（Embedding）与相似度</h3>
+      <ul>
+        <li>把词、句子、文本块映射为数值向量；训练让相关查询与文档在向量空间更接近。「稠密」表示大多数维度非零。</li>
+        <li>常用余弦相似度：<code>cos(A,B) = A·B / (‖A‖‖B‖)</code>，结果 ∈ [-1,1]，越接近 1 方向越一致；两向量归一化到单位长度时，点积等于余弦。</li>
+        <li>手算示例：养猫 A=(0.9,0.5,0.1) 与饲养指南 B=(0.8,0.6,0.1) 相似度约 0.991；与股票 C=(0.1,0.1,0.9) 约 0.244。</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="../images/revised/fig3-6.svg" alt="稠密嵌入技术演进">
+      <figcaption>图 3-6 · 从固定词向量到上下文感知句向量。</figcaption>
+    </figure>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--slate)"></span>嵌入技术演进</h3>
+    <div class="pill-row">
+      <div class="mini"><div class="m-t">Word2Vec</div><div class="m-d">按词汇共现学习固定词向量；「国王−男性+女性≈女王」；多义词（river bank / investment bank）共用同一向量。</div></div>
+      <div class="mini"><div class="m-t">GloVe</div><div class="m-d">从整份语料统计共现次数，加权最小二乘学习；把全局共现统计纳入训练。</div></div>
+      <div class="mini"><div class="m-t">BERT</div><div class="m-d">上下文模型：同一词元表示随句子改变，自注意力按上下文消歧。</div></div>
+      <div class="mini"><div class="m-t">Sentence-BERT</div><div class="m-d">BERT + 池化/孪生/三元组网络，训练可直接比较的句向量；文档预编码入库，查询时只编码查询。</div></div>
+      <div class="mini"><div class="m-t">BGE-M3</div><div class="m-d">同时提供稠密、稀疏、多向量表示，支持多语言与长输入（8192 token）。</div></div>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <figure>
+      <img src="../images/revised/fig3-7.svg" alt="HNSW 索引结构">
+      <figcaption>图 3-7 · HNSW 分层近邻图：高层稀疏快速接近目标区域，低层密集精搜。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>ANN 索引：ANNOY vs HNSW</h3>
+      <table>
+        <thead><tr><th>方面</th><th>ANNOY</th><th>HNSW</th></tr></thead>
+        <tbody>
+          <tr><td>结构</td><td>多棵随机投影树</td><td>分层近邻图</td></tr>
+          <tr><td>增量更新</td><td>新增条目需重建索引</td><td>支持新增、更新、删除标记</td></tr>
+          <tr><td>适用场景</td><td>便于分发共享的静态索引</td><td>持续写入并查询的动态索引</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:8px">实验 3-4：240 段建库，两种索引 Recall@10 均找齐精确近邻；ANNOY 构建约 13ms / 1.40MB，HNSW 约 78ms / 1.02MB。再加 60 段共 300 条，HNSW 直接插入，重做精确搜索后平均召回率仍 100%。索引按知识更新方式选择：批量发布、多进程共享只读选 ANNOY；在线持续写入选 HNSW。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. 稀疏检索 BM25 ============ -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-num">7</span>
+    <h2>稀疏表示：从关键词到 BM25 评分</h2>
+  </div>
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig3-8.svg" alt="BM25 评分机制">
+      <figcaption>图 3-8 · 词频饱和、长度归一化与逆文档频率三项分开计算。</figcaption>
+    </figure>
+    <div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--indigo)"></span>词袋 → TF-IDF → BM25</h3>
+        <ul>
+          <li><b>BoW 词袋</b>：以词项为维度、保存出现次数，忽略顺序；「猫追狗」与「狗追猫」表示相同。适合匹配名称、编号、技术术语。</li>
+          <li><b>TF-IDF</b>：词在当前文档出现多少次 × 该词在语料多常见；「蒸馏」比「模型」更有区分作用。原写法下出现十次得分是五次的两倍，长文档也可能仅因词多而得分高。</li>
+          <li><b>BM25</b>：用词频饱和（$k_1$）与长度归一化（$b$，取 0 关闭校正）处理这两类影响；IDF 加 0.5 平滑，稀有词权重更高，超半数文档含该词时得分可为负（实现下限 $10^{-6}$ 并保留原始值备查）。</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3><span class="dot" style="background:var(--slate)"></span>倒排索引与实验 3-5</h3>
+        <p>倒排索引记录每个词出现在哪些文档及词频，类似书末术语索引。手算「模型蒸馏」：doc_1 两词命中合计 3.67，排序 <b>doc_1 &gt; doc_7(1.68) &gt; doc_5(1.22) &gt; doc_3(0.82)</b>；doc_1 中「蒸馏」词频更低但稀有度更高，贡献更大。同义词问题：相关短文用 kitten / feline，倒排查不到 cat，候选列表为空——词频权重再高也没有文档可打分。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. 混合检索与重排 ============ -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-num">8</span>
+    <h2>混合检索：并行检索 → 融合 → 重排</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig3-9.svg" alt="混合检索与重排序流水线">
+    <figcaption>图 3-9 · 稠密与稀疏两路并行取回，融合排名后再由跨编码器精排。</figcaption>
+  </figure>
+
+  <div class="grid cols-3">
+    <div class="mini"><div class="m-t">① 并行检索</div><div class="m-d">查询同时发给稠密与稀疏引擎，各自取回一批候选；两路可使用相同原始文本，也可按各自模型预处理。</div></div>
+    <div class="mini"><div class="m-t">② 结果融合</div><div class="m-d">同一文档合并统一排名。分数尺度不同，先校准/归一化再加权；或用 RRF 倒数排名融合，只保留名次。</div></div>
+    <div class="mini"><div class="m-t">③ 神经重排</div><div class="m-d">取融合后前 50 篇，跨编码器给查询—文档相关性打分；真正有用的文档若没入选，要回上游改进检索。</div></div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>RRF 倒数排名融合</h3>
+      <pre>RRF(d) = Σ 1 / (k + rank_j(d)),  k 常取 60</pre>
+      <ul style="margin-top:8px">
+        <li>文档未出现在某一路，该路贡献为零；$k$ 越大，前几个名次分差越小。</li>
+        <li>示例：甲关键词排第 1、向量路未出现 → 1/61≈0.0164；乙两路都第 2 → 2/62≈0.0323，融合后乙在前。</li>
+        <li>RRF 便于组合不同打分方式，但只保留名次，原始分数的强弱差异需其他方法利用。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>双编码器 vs 跨编码器</h3>
+      <ul>
+        <li><b>Bi-encoder 双编码器</b>：分别编码查询和文档，文档向量可提前计算，查询时只做向量搜索；适合大量文档初筛。</li>
+        <li><b>Cross-encoder 跨编码器</b>：查询与候选文档一起输入，内部交互后输出相关性分数；适合细排少量文档。类比简历筛选后再面试。</li>
+        <li>相关材料已进候选池却常排在无关材料后面时，优先评估跨编码器重排。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-card" style="margin-top:16px">
+    <table>
+      <thead><tr><th>指标</th><th>计算与含义</th></tr></thead>
+      <tbody>
+        <tr><td><b>recall@k 召回率</b></td><td>前 k 个结果中的相关文档数 ÷ 该查询全部相关文档数，衡量找回多少相关内容；测试集再对各查询取平均。</td></tr>
+        <tr><td><b>MRR 平均倒数排名</b></td><td>每个查询取首个相关文档名次的倒数再平均；首位 1，第十位 0.1，未找到 0。</td></tr>
+        <tr><td><b>nDCG@k</b></td><td>按相关程度给结果赋分，对靠后名次折损，再除以理想排序得分，衡量前 k 名整体排序质量。</td></tr>
+        <tr><td><b>命中率</b></td><td>多少查询在前 k 个结果里至少找回一篇相关文档；一题需三篇只找回两篇，已命中但 recall@20=2/3。每题仅一篇目标时，平均命中率等于平均召回率。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout indigo">
+    <b>实验 3-6（12 个标注查询）：</b>稀疏 / 稠密 / RRF / 加权融合 / 融合重排五种配置。重排后除中文光合作用题外，堆内存回收题目标文档从第 1 退到第 2，其余十题保住首位，MRR≈0.903（稠密与 RRF 均为 1），nDCG@3 由 1 降到约 0.928；稀疏 recall@3 为 0.833，其余四组为 1。CPU 上 RRF 平均每题约 194ms，加重排约 237ms——多花约 43ms 没多找回目标文档，还把两道题的正确答案推后了。
+  </div>
+</section>
+
+<!-- ============ 9. 知识组织索引 ============ -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-num">9</span>
+    <h2>知识组织：层次索引、关系图谱与文件系统</h2>
+  </div>
+
+  <div class="callout">
+    <b>两个先于检索的教训：</b>① <b>黑猫白猫计数</b>——检索器按相关性挑出前 20 条，不能代表全店比例；经常被问到的统计应在建库阶段预先汇总，标明范围与更新时间。② <b>护士能否享受医生折扣</b>——职业相近 ≠ 同项优惠；个别工单列不全适用条件，资料范围不清楚。应把同一活动工单关联起来，对照正式条款整理规则卡（适用对象、例外、生效时间、出处）。
+  </div>
+
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig3-10.svg" alt="RAPTOR 树状层次索引">
+      <figcaption>图 3-10 · RAPTOR：块 → 聚类 → 摘要 → 再聚类，递归形成树状层次。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>RAPTOR：递归摘要层次</h3>
+      <ul>
+        <li>文本块编码向量 → 按相似度聚组 → 每组生成摘要；摘要作为新块重复，得到树。</li>
+        <li>细节问题匹配底层块，概览问题匹配高层摘要；查询可沿层次深入，也可各层节点一起检索选最相关一组。</li>
+        <li>例：SSE2 整数 SIMD 与 SSE4.2 字符串比较指令，共同纳入「x86 SIMD 指令集演进」摘要。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>GraphRAG：实体—关系—社区</h3>
+      <ul>
+        <li>「主体—关系—对象」三元组记录关系（中国，首都是，北京）；提到同一实体即可连边。</li>
+        <li><b>建图区分同名实体</b>：两位张医生（仁爱口腔看牙 / 华山医院给父亲看心脏病）分配不同标识；bank 消歧是词义消歧，张医生消歧是实体消歧。</li>
+        <li><b>查询沿关系链检索</b>：用户 → 医生 → 医院 → 地址，把分散记录连成答案。</li>
+        <li>社区发现识别紧密实体群，生成社区层次与摘要；局部搜索结合关联信息与原文，全局搜索用社区摘要组织回答。</li>
+        <li>关系还要容纳条件与时间：「下周下雨就取消海边改博物馆」需保留条件节点、事件节点或结构化字段，让关系回指原文。</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="../images/revised/fig3-11.svg" alt="GraphRAG 实体—关系知识图谱">
+      <figcaption>图 3-11 · 同名实体需按亲属关系、专科等线索区分标识。</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>OpenViking：文件系统范式</h3>
+      <ul>
+        <li>虚拟文件系统组织记忆、资源与技能，条目经 <code>viking://</code> URI 引用；Agent 浏览目录、读概览、再访问内容。</li>
+        <li>三组内容：Resources 外部资料 · User memories 用户偏好经历 · Skills 与 Agent memories 流程与待验证经验。</li>
+        <li><b>L0 简短摘要</b>（256 字符）判断目录是否相关；<b>L1 目录概览</b>（4000 字符）说明主要内容与导航入口；<b>L2 正文</b>详细阅读。与 Skills 渐进式披露相通。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>文件系统组织要点</h3>
+      <ul>
+        <li>人 Agent 共同维护的知识，倾向 Markdown 纯文本 + 版本控制；Agent 在工作分支提更新，审核后发布，错误更新可撤回。</li>
+        <li>必须为相关条目建链接与索引：入口页说明主题，索引页提供导航，条目交叉引用支持横向查找。</li>
+        <li>标明哪些条目可一起用、哪些预案只能二选一；链接维护写入更新流程（新增前检索已有记录，写入后补引用、更新索引）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <b>实验 3-7：</b>Intel 架构手册 14 页，层次摘要与关系索引两种实现，相同 8 个问题，平均来源页覆盖率都约 95.8%。建议先把分块与混合检索做好，遇到反复出现的跨文档综合与关系查询需求时，再构建结构化索引。
+  </div>
+</section>
+
+<!-- ============ 10. 更新 · 权限 · Agentic RAG ============ -->
+<section id="s10">
+  <div class="sec-head">
+    <span class="sec-num">10</span>
+    <h2>知识更新、权限隔离与智能体化 RAG</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>增量更新：把知识当代码库（PR 流程）</h3>
+      <ul>
+        <li><b>提议者生成变更</b>：读新证据、检索已有知识，在工作分支提出范围明确的修改，维护关联链接、目录索引、时间信息与证据引用。</li>
+        <li><b>审核者独立核查</b>：对照修改前后内容与原始证据，核对出处、适用条件、跨文件一致性、被删段落是否还有用。</li>
+        <li><b>迭代并决定</b>：按意见修改、重新核查；达标合并，超轮次/成本仍有争议则留工作分支请人审阅。</li>
+        <li><b>检查并发布</b>：格式、链接、元数据、权限标签自动检查；可执行知识过类型检查与测试；合入后从确定版本重建分块、摘要与向量索引。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>三层数据与定期整理</h3>
+      <ul>
+        <li><b>原始证据层</b>：对话、轨迹、业务文档、工具结果。<b>知识层</b>：提炼后可修订的文本或代码。<b>服务层</b>：特定知识版本生成的索引。</li>
+        <li>定期整理：去重归并与结构调整；回查原始材料防止误解逐轮传递；处理冲突与适用范围（补范围 / 存版本关系 / 记待确认项）。</li>
+        <li>失效内容下线：分块与摘要保留版本、生效与失效时间；当前业务过滤失效版本，历史查询按目标时间读取规则。</li>
+        <li>审核者与提议者优先选能力相近、不同家族的模型；权限由运行系统执行：提议者写工作分支，审核者读证据提交结论，合并与发布掌握主库和线上索引权限。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout rose">
+    <b>权限与租户隔离：</b>权限过滤在检索层完成——先按调用者身份划定可查文档范围，再从中查找。原文、摘要、关系边、缓存结果都要继承访问范围，避免派生内容带出其他用户/租户信息；可采用独立索引或具备强制过滤能力的共享索引。一旦把他人私密资料送进上下文，模型就可能在回答或调用工具时泄露。
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <figure>
+      <img src="../images/revised/fig3-12.svg" alt="智能体化 RAG 与非智能体化 RAG 对比">
+      <figcaption>图 3-12 · 单次检索直接生成；Agentic RAG 用上一次返回的线索构造下一次查询。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>Agentic RAG：由 Agent 控制检索过程</h3>
+      <ul>
+        <li>先判断检索是否足够：「售后电话是多少」沿用单次检索再生成；「我这型号能否按上月保修条款换货」第一次只查到产品系列，就把检索开放成工具。</li>
+        <li>ReAct 循环：分析问题选查询 → 调 <code>knowledge_base_search</code> → 判断证据是否足够 → 缺条件则改写查询继续检索，充分则结合来源生成回答；Harness 维护历史、调用与预算。</li>
+        <li><b>信任边界</b>：外部文档可能夹带改变行为的文本（间接提示注入），也可能入库前被加入错误事实（知识库投毒）。检索结果带来源、版本、引用位置作为证据；转账、删除、对外发信等行动由 Harness 和执行环境按授权校验。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>实验 3-8 · 单次 vs 多轮检索</h3>
+      <p>同一份中文法律材料、同一 BM25 检索器、相同模型，7 个问题。复杂问题（醉酒过失致人重伤 + 盗窃前科量刑）需分别定位材料再检查适用条件：目标法条覆盖率从约 <b>8% 提高到 92%</b>，平均搜索 1 → 3.5 次，回答阶段平均耗时约 8s → 66s；三个简单问题证据覆盖均 100%，两组都只搜一次。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>实验 3-9 · 用 Agentic 检索读用户记忆</h3>
+      <p>完整对话历史按窗口切分建索引（每块 8 轮、重叠 2 轮，保存会话标识、时间与业务元数据），查询最多 3 次、每次 4 片段。60 用例中 18 次搜一次、6 次两次、36 次用满三次；普通分块检索通过 47 个（基础回忆 19 / 多会话 15 / 主动服务 13）。连续修改的转账案例需按时间、对象、确认状态还原变化，找到最终生效指令。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. 上下文感知与案例提取 ============ -->
+<section id="s11">
+  <div class="sec-head">
+    <span class="sec-num">11</span>
+    <h2>上下文感知检索、案例知识提取与前沿路线</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig3-14.svg" alt="上下文感知检索">
+      <figcaption>图 3-14 · 建索引时为片段生成简短背景前缀，前缀与原文一起用于检索。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>上下文感知检索（Contextual Retrieval）</h3>
+      <ul>
+        <li>片段缺公司名、季度等背景时，索引期生成简短前缀补在前面：「本段来自 ACME 公司 2025 年第二季度报告关键业绩指标部分」。</li>
+        <li>BM25 获得公司名、季度等可匹配词项；稠密嵌入结合背景表示片段。生成时同时给原文与目标块，只补确有依据的指代、时间、章节信息。</li>
+        <li>与上下文感知压缩配合：索引期补背景提高可检索性，运行期按当前任务整理已取回历史、控制预算。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>实验 3-10 / 3-11 关键数据</h3>
+      <ul>
+        <li><b>3-10（15 查询）</b>：加前缀后 BM25 recall@1 0.60→0.80，稠密 0.867→0.933；混合 recall@5 14/15→15/15。top-20 失败率：上下文嵌入 + BM25 5.7%→2.9%（相对 -49%），再加重排 →1.9%（-67%）。索引成本约 $1.02/百万文档 token。</li>
+        <li><b>3-11（60 用例）</b>：普通检索 / 上下文前缀 / 双层记忆分别通过 <b>47 / 52 / 57</b>；前缀组主动服务 13→18；双层组多会话层通过全部 20 个、主动服务 18 个。前缀组也丢了原先答对的 3 题。</li>
+        <li>主动服务优先采用<b>关键事实常驻、详细记录按需检索</b>的双层架构：少量关键事实先进上下文，帮助模型发现关联、提出查询，再取回原始细节。</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="../images/revised/fig3-15.svg" alt="结构化知识提取流水线">
+      <figcaption>图 3-15 · 从案例提取、特征编码到原型检索的流程。</figcaption>
+    </figure>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--slate)"></span>从数据集提取知识：因素发现 → 字段提取 → 聚类 → 原型解释</h3>
+    <ul>
+      <li><b>知识提取</b>：原始描述转结构化记录，明确字段含义、取值与来源；<b>模式分析</b>：统计与聚类寻找相似案例及共同特征。</li>
+      <li>编码：类别字段独热编码（不用 1/2/3 引入伪顺序）；是否类字段用 1/0，未提及单独处理，不把缺失当成否定；多类别用多热编码；大额非负数值先 $\ln(1+x)$ 压缩尺度再标准化。</li>
+      <li>实验 3-12（CAIL2018）：三类各 120 建模 + 20 留出（360 建模 / 60 留出）；16 个通用字段 + 12/12/11 个扩展字段；轮廓系数选簇，最终 11 个原型，保存样本数、主要特征与刑期中位数、四分位数、范围。</li>
+      <li>原文提供证据，字段支持计算，原型概括共同特征；三者保留对应关系，发现提取错误或样本偏差时可回查修正。</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--rose)"></span>前沿探索：多模态与参数化记忆（三条路线）</h3>
+    <div class="pill-row">
+      <div class="mini"><div class="m-t">① 原始材料 + 文本索引</div><div class="m-d">裁剪保存面部等局部区域，Markdown 条目引用图片并记录时间、场景、人物标签；声音片段关联时间、来源、转写。文本提供入口，原始材料保留难以文字概括的细节。</div></div>
+      <div class="mini"><div class="m-t">② 存储嵌入按需加载</div><div class="m-d">视觉/音频编码器把材料转向量入库做相似检索；模型支持投影层与记忆接口时，可在上下文预留槽位装入连续向量，经注意力访问；需解决编码器与语言模型内部表示的对齐。</div></div>
+      <div class="mini"><div class="m-t">③ 模型内部持久记忆</div><div class="m-d">为每位用户训练 LoRA 写入个性化事实；训练样本要同时包含直接提问和依赖事实的任务。User as Engram 把文本事实写入局部记忆表，共享适配器学习如何利用事实推理。</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="summary">
+      <div><b>先分清归属与时效：</b>用户记忆回答「这位用户是谁」，知识库提供共享领域知识；保存时留下来源、时间与适用条件，取出后才有依据判断本次能否用。</div>
+      <div><b>记忆表示按需选格式：</b>简短事实用 Simple Notes，关系与来龙去脉用段落或卡片，日期数量存成有类型字段交程序计算；关键人物/合同/长期偏好保留来源与关系。</div>
+      <div><b>检索多路互补：</b>稠密向量抓语义相似，稀疏关键词抓名称编号术语，结构化索引支撑跨文档综合与多跳关联；融合后再用跨编码器精排。</div>
+      <div><b>统计与规则前移到建库：</b>仅增加取回片段，模型仍可能看不到完整统计范围或决定能否获准的条款；围绕任务建统计摘要、规则卡与来源关系。</div>
+      <div><b>知识变更走审核流程：</b>提议者提变更、审核者独立核查证据，批准后重建服务索引；原始证据、知识版本、派生索引分层保存，支持回查与撤回。</div>
+      <div><b>主动服务靠双层架构：</b>少量关键事实常驻上下文帮助发现关联，详细记录按需检索；检索结果带来源版本，高风险行动由执行层按授权校验。</div>
+    </div>
+    <div>依据《用户记忆和知识库》chapter3.md 整理 · 配套原图位于 images/revised/ · 下一章讨论工具接口、权限控制与 MCP（第四章）。</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

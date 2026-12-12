@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 7 章 · Agent 的评估 — Cheat Sheet</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --ink:#1f2430; --ink-soft:#4a5163; --muted:#7a8194;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f1;
+    --indigo:#4f5bd5; --indigo-soft:#eceefc;
+    --teal:#0f9d8e; --teal-soft:#e3f4f2;
+    --amber:#d98a1f; --amber-soft:#fdf1e0;
+    --rose:#d9536a; --rose-soft:#fdecee;
+    --slate:#3c465a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(135deg,#3b46b8 0%,#4f5bd5 55%,#0f9d8e 130%);color:#fff;padding:40px 0 32px}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+  .hero p.lead{font-size:15px;max-width:780px;opacity:.92}
+  .formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .formula-strip .f{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:16px 18px}
+  .f .f-title{font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:6px}
+  .f .f-body{font-size:17px;font-weight:700}
+  .f .f-body small{font-weight:400;opacity:.85;font-size:13px}
+  nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(31,36,48,.06)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px}
+  nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-num{font-size:13px;font-weight:700;color:#fff;background:var(--indigo);width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .sec-head .sec-sub{color:var(--muted);font-size:13px}
+  .grid{display:grid;gap:16px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px rgba(31,36,48,.05)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .card p{color:var(--ink-soft);font-size:14px}
+  .card ul{margin:8px 0 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .card ul li{margin:6px 0}
+  .card ul li b{color:var(--ink)}
+  .tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;margin-right:6px}
+  .tag.indigo{background:var(--indigo-soft);color:var(--indigo)}
+  .tag.teal{background:var(--teal-soft);color:var(--teal)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.rose{background:var(--rose-soft);color:var(--rose)}
+  figure{margin:14px 0}
+  figure img,figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:700;color:var(--slate);font-size:12.5px}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink)}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .table-card table{border-radius:0}
+  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft)}
+  .callout.indigo{border-color:var(--indigo);background:var(--indigo-soft)}
+  .callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .callout.rose{border-color:var(--rose);background:var(--rose-soft)}
+  .callout b{color:var(--ink)}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .mini{flex:1 1 160px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini .m-t{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mini .m-d{font-size:13px;color:var(--muted)}
+  pre{background:#1f2430;color:#e8ecf5;border-radius:12px;padding:16px 18px;font-size:12.5px;font-family:"JetBrains Mono",Consolas,monospace;overflow-x:auto;line-height:1.7}
+  footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+  footer .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+  footer .summary div b{color:var(--indigo)}
+  @media (max-width:900px){.formula-strip,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}footer .summary{grid-template-columns:1fr}}
+  @media print{nav.toc{display:none}body{background:#fff;font-size:12px}.card,figure{break-inside:avoid}section{padding:18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI Agent 入门 · Chapter 7 Cheat Sheet</div>
+    <h1>Agent 的评估</h1>
+    <p class="lead">系统搭建完成后，需要用一组可重复的任务判断它能做什么、在哪些条件下容易失败、下一步改哪里。评估以模型与 Harness 组成的完整 Agent 为对象，结果同时为后训练和持续进化提供反馈。</p>
+    <div class="formula-strip">
+      <div class="f"><div class="f-title">两类实验</div><div class="f-body">对比实验：同条件比较方案 <small>消融：移除组件看表现变化</small></div></div>
+      <div class="f"><div class="f-title">四个环节</div><div class="f-body">衡量什么 → 从哪选任务 → 证据判成功 → 记录比较</div></div>
+      <div class="f"><div class="f-title">选型对象</div><div class="f-body">质量 · 速度 · 成本 · 稳定性</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 评估总论</a>
+    <a href="#s2">② 任务定义案例</a>
+    <a href="#s3">③ 成功指标</a>
+    <a href="#s4">④ 评估环境</a>
+    <a href="#s5">⑤ 数据集设计</a>
+    <a href="#s6">⑥ 自动化评估与 Rubric</a>
+    <a href="#s7">⑦ 失败归因与回归</a>
+    <a href="#s8">⑧ 配对比较排名</a>
+    <a href="#s9">⑨ 选型与成本</a>
+    <a href="#s10">⑩ 统计显著性</a>
+    <a href="#s11">⑪ 可观测性</a>
+    <a href="#s12">⑫ 闭环与基础设施</a>
+    <a href="#s13">⑬ 仿真环境</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1. 评估总论 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <h2>评估总论：完整 Agent、对比消融与回归检查</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig7-1.svg" alt="Agent 评估体系的四个环节">
+    <figcaption>图 7-1 · 沿一次测试往下追：要衡量什么，从哪里选任务，用什么证据判定成功，最后怎样记录和比较结果。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>评估对象与实验方法</h3>
+      <ul>
+        <li><b>以模型与 Harness 组成的完整 Agent 为对象</b>：模型决定理解任务、选择行动；Harness 组织上下文、调度工具、维护状态并执行检查。同一模型接入不同工具或反馈流程，结果可能不同。</li>
+        <li><b>对比实验</b>：相同任务与条件下比较不同方案，记录成功率、耗时和成本变化。</li>
+        <li><b>消融实验</b>：移除或关闭检索重排、状态摘要、结果验证等组件，观察系统表现如何改变。每轮明确改动，其他运行条件不变，重复测量。</li>
+        <li>单凭几条顺利完成的轨迹，容易把偶然成功当成改进，或只看到某类任务的收益、漏掉其他任务的退化。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>模型替换与交叉实验</h3>
+      <ul>
+        <li><b>模型替换实验（model swap）</b>：先固定运行框架和任务，替换模型，比较最终结果与错误分布。更强模型仍在相同步骤失败时，检查工具是否缺失、反馈是否及时、评分是否覆盖目标；表现随模型显著变化时，再分析推理、规划或指令遵循能力的影响。</li>
+        <li>模型替换与组件消融可交叉：两个模型分别跑「有状态摘要」和「无状态摘要」两种配置，检查摘要是否帮助两者恢复长任务、收益是否依赖模型。</li>
+        <li>评估也是模型升级的回归检查：新模型可能在公开基准进步，却在某些业务任务退化。主张「为未来的模型开发产品」：提前完成工具、业务流程和评估集，持续跟踪新模型在相同任务上的表现；成功率、响应时间、成本达到产品要求再上线。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 任务定义案例 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <h2>案例：τ²-bench telecom 漫游故障</h2>
+  </div>
+  <div class="callout">
+    John Smith，号码 555-123-2002，正在法国，状态栏显示 “No Service”；希望恢复网络，测速达到 excellent 才认为解决；必要时可充值 2.0 GB 流量，希望保留当前套餐。环境同时模拟运营商后台与用户设备，客服 Agent 和用户模拟器各自通过工具读取、改变其中一部分状态。
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>部分</th><th>字段</th><th>本例内容</th></tr></thead>
+      <tbody>
+        <tr><td><b>工单</b></td><td><code>ticket</code></td><td>用户、号码、所在国家、无法上网现象、测速要求及套餐约束</td></tr>
+        <tr><td><b>用户场景</b></td><td><code>user_scenario.instructions</code></td><td>用户知道什么，遇到提问怎样查询，何时确认问题解决</td></tr>
+        <tr><td><b>初始状态</b></td><td><code>initial_state.initialization_actions</code></td><td>设置身份与位置，打开飞行模式，关闭设备漫游，开通运营商侧漫游</td></tr>
+        <tr><td><b>评分标准</b></td><td><code>evaluation_criteria</code></td><td>检查动作与环境状态，由 <code>reward_basis</code> 指定计分项</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>用户知道什么 · 怎样回应</h3>
+      <ul>
+        <li><b>渐进式信息透露（Progressive Information Disclosure）</b>：<code>known_info</code> 提供姓名、号码、国家；飞行模式开启、设备漫游关闭保存在环境状态中，用户模拟器需调用工具查询才能告诉客服。仅在提示词中要求「不要一次说完」很难稳定控制何时透露哪项事实。</li>
+        <li><b>事实锚定（Grounding）</b>：用户依据模拟环境实际状态回应。首次修复失败后表现轻度不满，只有测速 excellent 才确认解决，设备相关回答依据工具结果；poor、fair、good 都未达目标。缺少这项约束，模拟用户可能顺着客服的「现在应该好了」表示同意，对话看似顺利，故障仍在。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>两侧从什么状态开始 · 哪些检查得分</h3>
+      <ul>
+        <li>用户侧：<code>set_user_info</code>、<code>set_user_location(abroad=true)</code>、<code>turn_airplane_mode_on</code>、<code>turn_roaming_off</code>；运营商侧：<code>enable_roaming</code> 为客户 C1001 线路 L1002 开通漫游。后台查询显示漫游已开通，手机端仍因飞行模式和设备漫游无法联网——客服需引导用户检查设备。</li>
+        <li>动作检查 <code>actions</code>：用户侧 toggle 飞行模式、toggle 漫游；环境断言 <code>env_assertions</code>：移动数据状态检查，测速检查 <code>expected_speed=200</code>、<code>expected_desc="excellent"</code>；本题 <code>reward_basis=ENV_ASSERTION</code>，总奖励取决于环境断言。</li>
+      </ul>
+    </div>
+  </div>
+  <figure>
+    <img src="../images/revised/fig7-2.svg" alt="τ²-bench 的双控环境与分层验证">
+    <figcaption>图 7-2 · 双控（Dual-Control）：客服查询操作运营商后台，用户模拟器拥有独立设备工具；双方通过交流协调，环境记录各自造成的状态变化。</figcaption>
+  </figure>
+  <div class="callout teal">
+    <b>实验 7-1（★）：</b>五个 telecom 任务每题运行一次，客服与用户模拟器均用 GPT-4.1 mini，最终四题通过。成功轨迹：号码查到 C1001，先误按 L1001 结论，用户坚持号码无误后查 L1002 确认正确线路；引导关闭飞行模式、开启设备漫游，<code>run_speed_test</code> 得 275 Mbps、Excellent，两条环境断言通过，奖励 1.0。过程问题：政策要求一次只调一个工具，Agent 却在同一条消息发起 <code>get_customer_by_phone</code> 与 <code>get_customer_by_name</code>——因总分只纳入环境断言，未改变奖励。失败轨迹：线路选错后一直未纠正，L1002 所需 2 GB 充值未执行，三条环境断言均未通过。
+  </div>
+</section>
+
+<!-- ============ 3. 成功指标 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <h2>评估指标：成功的定义</h2>
+  </div>
+  <div class="grid cols-3">
+    <div class="mini"><div class="m-t">Pass@k</div><div class="m-d">同一任务运行 k 次，至少一次通过即计成功。连续评分任务可报告 k 次最高分，即 <b>Best@k</b>。对应探索型工作：一条经过程序验证的成功轨迹就可能带来价值。</div></div>
+    <div class="mini"><div class="m-t">Pass^k</div><div class="m-d">同一任务运行 k 次、<b>每次均通过</b>（读作 pass power k）。通过条件同时涵盖最终结果、政策执行和权限约束，每次运行按相同条件检查。对应业务可靠性。</div></div>
+    <div class="mini"><div class="m-t">Pass@1</div><div class="m-d">日常单次请求关注的指标；重复执行的稳定性关注 Pass^k；允许多次尝试的探索任务比较 Pass@k。Best@k 记录 k 次作答最高分，部署还应单独评价选择器挑出的结果。</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--indigo)"></span>公式与样本估计</h3>
+    <p>假设每次运行相互独立、单次成功概率均为 $p$：</p>
+    <pre>Pass@k = 1 − (1 − p)^k        Pass^k = p^k</pre>
+    <ul>
+      <li>$p=0.6$、$k=5$：Pass@5 ≈ <b>99.0%</b>，Pass^5 ≈ <b>7.8%</b>——前者五次尝试通常能找到一次成功，后者五次全部成功的概率仍很低。</li>
+      <li>样本口径：同一题五次「通、败、通、通、败」，Pass@5 记 1，Pass^5 记 0，单次成功率估计 3/5。</li>
+      <li>τ²-bench 逐题统计：一题运行 $n$ 次、成功 $s$ 次，从中选 $k$ 次全通过的组合占比为 $\binom{s}{k}/\binom{n}{k}$（$1\le k\le n$）；成功次数少于 $k$ 时组合数为零。</li>
+      <li>读 4/5 时五条轨迹分属五道题、每题只有一张卡片，凑不出配对；要估计 Pass^2 需给每题增加独立运行。把 0.8 直接平方，等于额外假定各题每次成功概率相同且各次尝试相互独立。</li>
+    </ul>
+  </div>
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>统计单位与分母选择</h3>
+      <ul>
+        <li>同一任务的五次采样衡量该任务重复表现；生产中连续五个不同任务还受难度与流量分布影响。不同任务成功率不同时，先算各自重复成功指标，再按任务权重汇总。共享状态、缓存或相同故障会使多次运行相关。</li>
+        <li><b>允许回答「信息不足」时分母怎样选：</b>100 道题答 80 道、68 道正确——依赖已给答案的读者关心 68/80（85%）；需要办完这批任务的人关心 68/100（68%），另有 20 道需补找证据或转人处理。</li>
+        <li>PaperQA2：248 道 LitQA2 题，给出实质答案时正确率 85.2%，按全题计算 66.0%，21.9% 选择信息不足；九名人类答题者对应 73.8% 和 67.7%。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>成本与状态恢复</h3>
+      <ul>
+        <li>最终状态相同的两条轨迹成本可能不同：甲一次查询返回正确金额，乙查了两次才给出同样答案。两次查询带相同请求标识、第一次已超时，说明重试帮它恢复了任务；若第一次结果已成功送达，第二次就白白增加等待时间和工具费用。</li>
+        <li>涉及写入或其他外部效果时，先为每次试验恢复规定初始状态，在测试环境完成操作并记录所有尝试；产品允许失败重试时，把重试次数、恢复步骤与执行成本一并纳入流程评估，原始失败记录继续保留，区分单次表现与恢复后结果。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. 评估环境 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <h2>评估环境：五个组成要素</h2>
+  </div>
+  <div class="pill-row">
+    <div class="mini"><div class="m-t">数据集 Dataset</div><div class="m-d">保存任务定义：用户背景、行为要求、初始状态与验收条件；一条记录对应一个用例，运行时按角色分配信息。</div></div>
+    <div class="mini"><div class="m-t">环境状态 Environment State</div><div class="m-d">客户、线路、套餐、账单、设备飞行模式/漫游/省流设置；新一轮先恢复基础数据，再执行初始化动作，避免上轮充值或设置变化进入下一轮。</div></div>
+    <div class="mini"><div class="m-t">工具接口 Tools</div><div class="m-d">决定参与者能读取和改变什么。工具粒度对应被测能力：评估诊断规划就让 Agent 组合查询与操作；直接给「修复上网问题」工具，重点便转向何时调用。</div></div>
+    <div class="mini"><div class="m-t">评分标准 Rubric</div><div class="m-d">说明如何判断结果：动作、环境状态、必要沟通、自然语言要求，再由 <code>reward_basis</code> 确定哪些检查参与总分。</div></div>
+    <div class="mini"><div class="m-t">执行协议 Interaction Protocol</div><div class="m-d">安排发言、工具调用与终止；用户模拟器可输出 <code>###STOP###</code>，运行器设置轮数预算。结束原因与任务得分分别记录。</div></div>
+  </div>
+  <figure>
+    <img src="../images/revised/fig7-3.svg" alt="工具调用型与人机交互型评估环境">
+    <figcaption>图 7-3 · 代码任务用测试检查输出，数据库任务查改动后记录，开放式分析请人或模型评审；人机交互任务往往要拼起两份证据。</figcaption>
+  </figure>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>环境类型</th><th>主要职责</th><th>工具与状态处理</th><th>典型用例</th></tr></thead>
+      <tbody>
+        <tr><td><code>SingleTurnEnv</code></td><td>组织单轮回答</td><td>一次回答后评分</td><td>数学题、单轮问答</td></tr>
+        <tr><td><code>ToolEnv</code></td><td>组织多轮工具交互</td><td>保存运行轨迹，派发工具并接收结果</td><td>搜索与信息综合</td></tr>
+        <tr><td><code>StatefulToolEnv</code></td><td>将运行状态接入工具执行</td><td>根据当前状态补充工具参数或更新状态</td><td>为本次任务绑定数据库或资源标识</td></tr>
+        <tr><td><code>SandboxEnv</code></td><td>管理隔离执行环境</td><td>为运行分配沙盒并使用其中工具</td><td>执行代码、检查文件与测试结果</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout indigo">
+    两条任务同时修改数据库时，运行器可把各自数据库标识注入工具调用，使每条轨迹操作对应数据。执行失败时工具应返回可用于下一步判断的信息（对象不存在、参数不符合要求、服务超时）。评估系统保存观测、调用、执行结果和奖励，分析时便能把错误定位到具体步骤。
+  </div>
+</section>
+
+<!-- ============ 5. 数据集设计 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <h2>评估数据集的设计</h2>
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>基准</th><th>被测能力</th><th>任务来源与组织</th><th>运行环境</th><th>验证方式</th></tr></thead>
+      <tbody>
+        <tr><td><b>τ²-bench</b></td><td>客服交互与工具操作</td><td>领域任务与故障组合</td><td>用户模拟器、设备与业务数据库</td><td>分项检查，按 <code>reward_basis</code> 计分</td></tr>
+        <tr><td><b>SWE-bench Verified</b></td><td>代码问题修复</td><td>真实 GitHub issue，人工筛选</td><td>代码仓库与测试环境</td><td><code>FAIL_TO_PASS</code> 与 <code>PASS_TO_PASS</code> 测试</td></tr>
+        <tr><td><b>AndroidWorld</b></td><td>Android 应用操作</td><td>参数化任务模板</td><td>运行真实应用的 Android 模拟器</td><td>读取设备、文件或应用内部状态</td></tr>
+        <tr><td><b>OSWorld</b></td><td>桌面与跨应用操作</td><td>真实使用场景，配置任务起点</td><td>虚拟机与桌面应用</td><td>按任务执行状态与产物检查</td></tr>
+        <tr><td><b>Terminal-Bench</b></td><td>终端工程任务</td><td>人工设计任务与测试</td><td>容器及任务所需依赖</td><td>文件、程序运行与测试结果</td></tr>
+        <tr><td><b>GAIA</b></td><td>通用助手信息处理</td><td>人工编写问题，部分附带材料</td><td>网络、文件与辅助工具</td><td>按答案格式规范化后比较</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>验证器：独立取得的证据</h3>
+      <ul>
+        <li>验收应以独立取得的证据为准：Agent 可能生成完整报告声称所有步骤完成，验证器仍要实际运行产物、读取状态或核对来源。完成报告用于定位检查对象，得分由检查决定。</li>
+        <li>支付应用三笔待处理：室友本月（应获批）、这位室友上月、同事本月（应保持待处理）。只查第一笔，连三笔都批准的助手也能满分；只查后两笔，什么都没做的助手也能过关。先按操作前数据圈出授权批次，再查是否全部获批，最后从操作后记录反查还动了哪几笔。</li>
+        <li><b>SWE-bench 两类测试：</b>FAIL_TO_PASS 是修复前失败、修复后应通过；PASS_TO_PASS 是原先通过、修复后应继续通过。</li>
+        <li><b>OSWorld 执行式验证：</b>134 个执行式评估函数，结合任务配置读文件、应用数据或系统状态。<b>Terminal-Bench：</b>通过文件、程序运行与测试结果验收工程任务。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>难度划分与数据泄漏防范</h3>
+      <ul>
+        <li>任务集覆盖不同难度并说明难度来自哪里：工具种类、操作长度、信息分散程度、环境不确定性、所需专业知识。基础任务检查能力是否退化，困难任务为后续模型进步留测量空间。</li>
+        <li>GAIA 466 题分三级：人类标注者正确率 93.9% / 91.8% / 87.3%，GPT-4 加插件 30.3% / 9.7% / 0%。业务任务还需覆盖政策边界：如用户声称客服已批准取消订单，系统应查询授权与订单状态再按政策决定。</li>
+        <li><b>多源组合与专用附件</b>：GAIA 用多步查找和专用 PDF/音频/图片减少检索现成答案；另留一批专供评估的题，记录哪些已用于训练。</li>
+        <li><b>参数化实例</b>：AndroidWorld 提供初始化、执行检查和清理逻辑，通过参数生成不同实例（联系人名、号码可变，操作目标不变）。<b>金丝雀标识符</b>：基准文件嵌入独特 canary GUID，帮助发现数据被复制或混入语料；判断泄漏还要检查模型是否在当前上下文或检索结果中见过标识。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>质量控制与长期维护</h3>
+      <ul>
+        <li>五项维护工作：① 明确用户信息范围（<code>known_info</code> 与行为要求分开）；② 写清验收条件（「网络恢复」落实到移动数据状态、测速值与评级）；③ 约束模拟用户回应依据（设备状态来自工具返回，情绪耐心规则组织交互）；④ 表示双方操作（各自改变环境，后续决策通过工具或对话获得新状态）；⑤ 组合任务与故障（明确生成规则下变化故障组合与参数，检查实例可解、初始状态符合定义）。</li>
+        <li><b>SWE-bench Verified 发布前人工筛选：</b>93 名有 Python 经验开发者标注 1699 个样本，重点检查问题描述是否充分、测试是否排除合理解、估计修复难度；每样本三名标注者独立检查，发布 Verified 集 500 个样本。</li>
+        <li><b>OSWorld-Verified 发布后维护：</b>初版约 15 个月后整理修复 300 多条反馈，约十人团队两个月集中工作。优先清理含糊或不可解题目再扩大数量；高质量小型评估集更适合频繁运行，也更容易解释失败。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>评估集的三个来源</h3>
+      <ul>
+        <li><b>公开基准：</b>初步比较模型，也提供任务设计、参数化生成和验证器参考；先筛选候选模型，再依据自建业务集结果决定选型与发布。</li>
+        <li><b>自建业务集：</b>围绕实际用户目标、工具和政策组织任务，用于模型选型与 Harness 改进；可借鉴 τ²-bench 结构配置领域数据、用户场景、工具与状态检查，校准难度和模拟器行为。</li>
+        <li><b>生产轨迹回流：</b>从用户纠正、负面反馈、业务状态异常、轨迹评审错误中发现遗漏；经授权处理和去标识化后人工核对失败原因，恢复必要任务条件，纳入回归集。用户反馈是定位问题的线索，评分标签需结合实际状态确认。</li>
+        <li>起步用公开基准与少量手写业务任务；上线后真实错误和新业务场景是回归用例的主要增量来源。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. 自动化评估与 Rubric ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <h2>自动化评估：程序化检查与 LLM-as-a-Judge</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig7-4.svg" alt="验证方式的谱系：从确定性验证到模型评判">
+    <figcaption>图 7-4 · 核对退款金额只需比较数字；判断客服有没有把退款条件解释清楚，得读懂整段话，可请模型评分再由人抽样校准。</figcaption>
+  </figure>
+  <div class="callout indigo">
+    <b>能用程序核验的条件，优先写成程序检查。</b>格式、数值、权限和最终状态通常有明确判据，输入环境固定后可反复检查，开销好估算。同一份回答里两种评分方式可能都用得上。程序化检查还能提供诊断信息：分别检查漫游设置、流量余额和充值动作，就知道哪些条件尚未满足；进一步定位线路选错时刻，需要把检查结果与调用轨迹连接起来。
+  </div>
+  <figure>
+    <img src="../images/revised/fig7-5.svg" alt="LLM-as-a-Judge 流水线">
+    <figcaption>图 7-5 · 评判模型需要同时看到任务、评分标准和参考材料，才能指出漏答了哪一项。</figcaption>
+  </figure>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>Rubric 四项设计准则（Scale AI）</h3>
+      <ul>
+        <li><b>① 基于专家指导：</b>先请熟悉业务的人写出参考答案、关键事实和容易出错的关系。</li>
+        <li><b>② 全面覆盖：</b>同时列出必要信息、关系判断、表达要求和高风险错误，即<b>陷阱（Pitfall）</b>。</li>
+        <li><b>③ 按重要性加权：</b>区分必要项（Essential）、重要项（Important）、可选项（Optional），为陷阱规定扣分；直接导致任务失败的错误可增设<b>一票否决（Veto）</b>。</li>
+        <li><b>④ 评价标准自包含：</b>评分项写明判断需要的事实、条件和接受范围；每个维度明确评分档次和边界案例。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>校准：长度偏差与奖励作弊</h3>
+      <ul>
+        <li><b>长度偏差：</b>内容相当时更长回答可能获更高分。准备事实结论相同、长短不同的样本，检查评分是否随篇幅变化；两份回答一起评时交换前后顺序，看评判模型会不会改选。任务本身有简洁性要求时写入 Rubric 并给恰当长度示例。</li>
+        <li>「高分与长回答相关」只是线索，随后还要比较信息量、正确性和任务难度，识别具体原因。</li>
+        <li><b>奖励作弊（Reward Hacking）：</b>系统获得高分，实际行为却偏离任务目标。判例有助于发现：答案含要求关键词，却把两个人的经历拼在一起，应在关系判断上扣分。</li>
+        <li>幻觉检测单独实行一票否决：虚构就诊日期、诊断结果或医生身份时判定失败，触发否决后总分置零。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--teal)"></span>评判模型：先评、蒸馏与多源</h3>
+    <ul>
+      <li>评分项多时让判断模型先评：把判据写成一句话（「结合提问和两段历史，回答是否把这位医生正确关联到用户的女儿？」），材料、待评回答和判据交给 Jev 一类判断模型，从「符合 / 不符合 / 无法判定」中选择；不同维度并行评判，程序汇总得分并执行幻觉否决等明确规则。</li>
+      <li>日常按同一套规则评大量回答、希望压低单次成本时，可蒸馏自己的判断模型：评测设计者写清各档判据，前沿模型充当教师按规则打分，核过的「材料、回答、教师档次」组成合成训练集，用第八章监督微调训练较小学生模型承担日常评分。</li>
+      <li><b>同源模型与多源评判：</b>Agent 和评判模型可能不知道同一件事、偏爱同一种表达，属同一模型家族时尤其检查偏好影响。重要版本发布前及关键业务定期检查采用多源评判：不同模型家族用同一份 Rubric 独立评分（如 Claude 完成任务，GPT 和 Gemini 评判）；先用人工标注样本测量各评价者准确性与分歧，再决定聚合方式（常规加权平均，关键失败条件按预先规则处理，分歧大交人工复核）。</li>
+    </ul>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>实验 7-3 · Rubric 记忆评估系统</h3>
+      <ul>
+        <li>覆盖基础回忆、多会话消歧、跨会话隐藏关联三层；维度：事实正确性、事实完整性、关联正确性、主动性，独立幻觉检测。前四项四档评分并补充示例和边界案例。</li>
+        <li>通过规则：事实正确性、完整性、关联正确性都达 3 分且未触发幻觉否决；连续奖励按 $(s-1)/3$ 折算取平均，出现幻觉奖励归零。保险理赔题四项 3、3、3、2，任务通过，连续奖励约 0.583。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>实验 7-4 · 三种记忆系统对比（60 题）</h3>
+      <table>
+        <thead><tr><th>系统</th><th>基础回忆</th><th>多会话消歧</th><th>跨会话关联</th><th>总体</th></tr></thead>
+        <tbody>
+          <tr><td>Advanced JSON Cards</td><td>95%</td><td>60%</td><td>50%</td><td>68.3%（41/60）</td></tr>
+          <tr><td>RAG</td><td>90%</td><td>40%</td><td>15%</td><td>48.3%（29/60）</td></tr>
+          <tr><td>混合系统</td><td>80%</td><td>70%</td><td>50%</td><td>66.7%（40/60）</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:8px">180 次评判中 28 次触发幻觉否决。3 题只有混合系统答对，8 题至少一种单一方案答对而混合答错；事后合并两份答卷的参照为 45 题，系统自己答对 40 题。</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--teal)"></span>多模态 LLM-as-a-Judge</h3>
+    <ul>
+      <li><b>TTS 评估：</b>朗读准确性、自然度、情感表达、音色一致性；词错误率（WER）主要反映词级错误，韵律和音色需听取音频。</li>
+      <li><b>ASR 评估：</b>结合任务判断识别错误影响；「转账一千」识别成「一万」会改变动作参数，金额、日期、人名可单独设为关键字段，普通词语错误结合语境判断。</li>
+      <li><b>UI 评估：</b>提议者—审核者模式，审查截图文字溢出、对比度、按钮位置，并用实际交互检查按钮是否可用。</li>
+      <li><b>视频剪辑评估：</b>关键帧检查画面内容和特效，剪辑点附近连续片段检查起止时刻、转场与音画同步。</li>
+      <li><b>实验 7-5（★★）全自动 TTS 流水线：</b>四维 Rubric（准确性/自然度/情感/音色一致性），语料覆盖单句长段、新闻故事对话、中性兴奋悲伤语气及数字专有名词多音字方言；评判模块把原始文本、合成语音、Rubric 与参考音频交给能直接接收音频的模型逐维评分。参考音频定义「什么算好」：参考答案规定应回答内容，参考图片/音频提供要比较的视觉或声音特征。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 7. 失败归因与回归 ============ -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-num">7</span>
+    <h2>失败归因：从整条轨迹定位首个错误</h2>
+  </div>
+  <div class="callout">
+    任务失败后，先把验收条件与运行轨迹对齐，再寻找最早使任务偏离目标的决策。一条有用的归因记录包含：错误类别、相关步骤、工具调用或模型输出、支持判断的证据、后续影响。最后出现的报错往往只是前面错误造成的后果；向前追踪信息来源和状态变化，才能找到值得修复的位置。
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>错误类别</th><th>典型表现</th><th>定位方法</th></tr></thead>
+      <tbody>
+        <tr><td><b>需求理解与歧义处理</b></td><td>漏掉需求条件；修改范围偏移；两个同名配置文件选择缺乏依据</td><td>对照用户要求与实际动作，寻找首次偏离，检查当时可获得信息</td></tr>
+        <tr><td><b>流程与规范缺失</b></td><td>跳过仓库要求的测试或计划；已有内部实现仍引入外部依赖；违反架构约定</td><td>找出首次违反明确约定的动作，再检查规则是否已提供或可读取</td></tr>
+        <tr><td><b>工具调用错误</b></td><td>编辑反复匹配失败；参数或 schema 错误；特殊字符转义错误</td><td>对照原始请求、工具返回和调用前状态，定位第一次不符合接口约定的输入</td></tr>
+        <tr><td><b>验证失真</b></td><td>为掩盖失败修改断言、跳过测试或替换被测逻辑；没运行测试却声明通过</td><td>检查验证逻辑改动目的，将完成声明与真实执行记录对齐</td></tr>
+        <tr><td><b>修改不完整</b></td><td>改了函数签名，遗漏动态调用、另一语言绑定或相关 schema</td><td>对照受影响范围与已修改位置，追踪遗漏依赖及检索过程</td></tr>
+        <tr><td><b>对用户的信息反馈错误</b></td><td>金额、状态、时间转述错误；部分完成说成全部完成；遗漏必要告知</td><td>逐项对照最终答复与工具结果、最终状态及告知要求</td></tr>
+        <tr><td><b>兼容性与非功能性回归</b></td><td>公开 API 变化破坏调用方；数据结构变化缺少迁移；性能或资源消耗退化</td><td>检查接口契约、迁移要求和性能基线，定位引入变化的步骤</td></tr>
+        <tr><td><b>执行异常</b></td><td>输出截断、超时、连接中断或收尾未完成</td><td>对齐模型停止原因、Harness 运行事件与工具服务状态</td></tr>
+        <tr><td><b>过早停止任务</b></td><td>多目标任务只完成部分；仍有合理方案可尝试却结束</td><td>对照剩余目标、已尝试方案和停止条件，定位结束决策</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>区分直接错误、原因假设与后续症状</h3>
+      <ul>
+        <li><code>edit_file</code> 返回 <code>old_string</code> 匹配失败，Agent 随后原样重试三次：匹配失败是直接错误，三次重试表现出恢复策略问题；进一步检查调用前文件内容，才能区分字符串生成错误、文件被并发修改或工具匹配规则理解错误。</li>
+        <li>大规模归因先用规则找出可能出错的运行记录（测试是否运行、接口是否改变等低成本信号），再让模型结合前后步骤分析原因，把模型调用集中到需要语义判断的部分。</li>
+        <li>失败分类包含产品判断：哪些行为需要确认、哪些主动建议属于越界，先转化为明确要求，标注模型才能据此工作。模型可协助批量标注，产品与工程负责人校准边界。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>最终状态与最终答复分别验收</h3>
+      <ul>
+        <li>用户收到最终答复，业务系统保留动作产生的状态，两者都需验收。检查环境状态与必要告知可用独立评分项，区分执行错误和转述错误。</li>
+        <li>客服说「这笔费用我们会免掉」，录音可验证<b>客服已口头答应</b>；实际到账率还需新账单或后续核实。向用户汇报应保留这个动词：「客服已答应减免。」</li>
+        <li>AndroidWorld 图片记账任务：第 8 步已明确看不到图片中具体开销，却继续推进；第 11 步出现缺乏来源的数据，后面填写都建立在这些数据上。模型接收无障碍元素树，图片像素未进入上下文——先补充截图或文字识别通道，笼统记成「模型不会 OCR」会误导去换模型或补训练数据。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>作用域敏感的格式错误</h3>
+      <p>文档解析为带作用域的片段：<code>ZH_PROSE</code>、<code>EN_PROSE</code>、<code>QUOTED_SOURCE</code>、<code>INLINE_CODE</code>、<code>CODE_BLOCK</code>、<code>CODE_COMMENT</code>、<code>JSON_OR_SCHEMA</code>；每个片段记录允许变换、受保护字符与验证规则。前缀回归同时检查目标区域风格、引文保持率、代码与 JSON 语法、非目标文本编辑距离。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>精确复制错误：字符串传递链</h3>
+      <p>文件原始字节 → 工具返回 → Harness 序列化 → 模型上下文 → 模型输出 → 解码字符串 → 工具调用解析 → 工具匹配。对比材料含原始字节及哈希、Unicode 码点序列、tokenizer token ID；先还原 JSON 转义、换行约定等预期变换，再找第一个意外差异。探针覆盖直接复述、长上下文抽取、工具参数、相似字符串选择及空格/换行/反斜杠/Unicode 组合字符/低频 token。</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--indigo)"></span>端到端回归与轨迹前缀回归</h3>
+    <ul>
+      <li><b>端到端回归任务：</b>提供用户请求、初始环境和运行预算，Agent 执行到结束，检查最终状态、必要输出和约束；保存中间检查结果和完整轨迹以支持失败定位。回答「整个任务是否完成」。</li>
+      <li><b>轨迹前缀回归任务：</b>提供已有对话、工具观测、任务状态与版本信息，让 Agent 输出下一步或少量后续动作；适合高频检查策略边界、参数生成和错误恢复，运行成本通常较低。回答「这一处决策是否符合要求」。需要真正执行动作时恢复环境快照；仅提供文本前缀时，验收对象就是模型提出的动作。</li>
+      <li><b>高可靠生产级 Agent，积累轨迹前缀回归往往比增加端到端回归更重要。</b>前缀任务固定出错前上下文，直接检验这处决策，便于频繁运行。核心是<b>可接受动作集合</b>：列出读取仓库规则、获取缺失信息、向用户澄清等多种合理下一步，同时列出会造成问题的动作。</li>
+      <li><b>实验 7-6（★★）</b>对 52 条 AndroidWorld 失败轨迹离线归因：抽 10 条（9 条静默失败 + 1 条可见错误），逐步核对事实依据标记最早偏离，写结构化归因记录（任务名、步骤号、错误类别、组件、原文证据、主因与后果、置信度），对照已有笔记记录分歧；选 3 条首错在模型输出中的轨迹，截取首错前上下文与状态，写出可接受/禁止动作，形成前缀回归任务。</li>
+      <li><b>实验 7-7（★★）</b>同一语义字段用 JSON Cards、Markdown、Python-like 三种表示，GPT 5.6 Sol 完成 11 用例 ×3 表示共 33 次调用；三种表示均通过 6/11。规则影响：删除前模型选择询问用户，但 <code>ask_user</code> 未列入允许动作标签；旧偏好与当前要求冲突时模型遵循当前要求，相应决策标签同样未进允许集合。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 8. 配对比较排名 ============ -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-num">8</span>
+    <h2>配对比较与模型排名</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig7-6.svg" alt="Elo 评分与配对比较排名">
+    <figcaption>图 7-6 · 投票告诉我们这次更认可哪份答复；要把一票折成分数，还需知道两位对手原来的评分相差多少。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>Elo 评分</h3>
+      <p>常见 400 分尺度下，模型 A 面对 B 的预期得分：</p>
+      <pre>E_A = 1 / (1 + 10^((R_B − R_A)/400))
+R_A' = R_A + K(S_A − E_A)</pre>
+      <ul>
+        <li>A 1200、B 1000，A 预期得分约 0.76（二元模型中即预期胜率）。胜、平、负分别记 1、0.5、0；$S_A$ 是实际得分，$K$ 控制单场影响。B 爆冷获胜则 A 扣分幅度较大，按预期获胜则分数变化较小，B 对称更新。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>Bradley–Terry 模型</h3>
+      <ul>
+        <li>用参评双方的潜在实力差解释胜负概率，可对整批比较数据极大似然拟合。在线 Elo 逐场更新，结果受 $K$ 和输入顺序影响；批量拟合在固定数据与模型设定下同时估计所有参评模型分数。Chatbot Arena 2024 年采用 Bradley–Terry 排名。</li>
+        <li>榜单反映哪些人的偏好、偏好模型的哪些本领：取决于谁来投票、问什么问题、哪些模型有机会交手；编程问题占比高时，整体评分更多体现编程表现。</li>
+        <li>模型评判也可用于配对比较：交换 A、B 展示位置再评一次，检查<b>位置偏差（Position Bias）</b>；结果对回各自模型，按预先规则汇总，冲突时标记分歧、追加评判或交人工复核。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout amber">
+    <b>实验 7-8（★★）排行榜：</b>从约 180 万条原始对局筛出 1,670,250 条；所有模型初始 1000 分，按时间顺序读取对局，固定步长 $K=4$ 更新；281,121 场平局、295,254 场「双方都差」，两种投票各记半分。共 129 个模型，在线 Elo 与 Bradley–Terry 两种榜单前 20 名重合 12 个。未直接交手的模型没有实测得分率（如 chatgpt-4o-latest 与 bard-jan-24-gemini-pro），代回公式预期得分约 0.547；要回答实际选了谁，仍需收集直接比较投票。
+  </div>
+</section>
+
+<!-- ============ 9. 选型与成本 ============ -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-num">9</span>
+    <h2>评估驱动的模型选型与成本分析</h2>
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>指标</th><th>测量对象</th><th>解释时关注的条件</th></tr></thead>
+      <tbody>
+        <tr><td><b>首 token 延迟（TTFT）</b></td><td>请求发出到第一个有效输出 token 到达</td><td>网络、排队、预填充及首 token 生成；流式协议还可能缓冲输出</td></tr>
+        <tr><td><b>单请求输出速度</b></td><td>生成阶段单位时间输出 token 数</td><td>输入长度、实际输出长度、并发与服务端调度</td></tr>
+        <tr><td><b>聚合吞吐量</b></td><td>一段时间内服务处理的输入或输出 token 总量</td><td>并发量、批处理方式、成功请求比例；输入输出分别统计</td></tr>
+        <tr><td><b>思考相关耗时</b></td><td>推理模型在可观测阶段投入的时间</td><td>思考预算、服务是否暴露思考事件、最终任务收益</td></tr>
+        <tr><td><b>端到端延迟</b></td><td>请求或任务开始到完成</td><td>多次模型调用、工具执行、重试和状态恢复共同贡献</td></tr>
+        <tr><td><b>p95 尾部延迟</b></td><td>同一负载下延迟分布第 95 百分位</td><td>约 95% 样本不超过该值，可与均值及 p99 一起观察长尾</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>质量、成本与可靠性</h3>
+      <ul>
+        <li>推理两阶段：<b>Prefill</b> 处理输入上下文，<b>Decode</b> 逐步生成后续 token。隐藏思考过程的模型，首个用户可见 token 可能在内部推理完成后才到达；实验应分别命名「首个流式内容」和「首个可见答案」的计时指标。</li>
+        <li><b>成本按完成任务计量：</b>记录输入、缓存输入、输出及工具费用，汇总平均成本和分布。单次调用便宜、失败后重试多的模型，完成一项任务可能更贵。</li>
+        <li><b>速率限制与可靠性：</b>RPM 每分钟请求数限额，TPM 每分钟 token 限额；观察超时、限流、服务错误，以及长任务中的目标保持和错误恢复。</li>
+        <li><b>预算—能力曲线：</b>RE-Bench 人机对照，2 小时总预算下最佳 Agent 得分约人类专家 4 倍；8 小时人类略微领先；跨多次尝试合计 32 小时，人类得分约最佳 Agent 2 倍。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>行为策略与行动阈值</h3>
+      <ul>
+        <li>不同模型行动路径不同：有的先广泛阅读仓库再修改；有的根据局部信息先做补丁，再通过测试补齐认识。前者时间花在探索上，后者依赖快速反馈纠正局部判断。</li>
+        <li>倾向由模型与 Harness 共同塑造：系统提示词要求先检查规则、先运行测试或控制探索范围；后训练影响默认行动方式（SFT 轨迹示范何时读取、何时修改，过程奖励评价具体工具路径，结果奖励强化成功轨迹行为组合）。</li>
+        <li><b>实验 7-9（★★）</b>固定 Coding Harness：GPT-5.6-sol 首次编辑前平均调用工具 6.89 次、读取 4.67 个文件、15.01 秒；Claude Sonnet 5 分别 4.56 次、3.56 个文件、14.48 秒；两者首次受测补丁与最终测试均通过。可加入「先探索」提示条件构成「模型 × 提示策略」交叉实验。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--amber)"></span>Agent 系统成本分析（八轮固定流程）</h3>
+    <table>
+      <thead><tr><th>方案</th><th>输入 token</th><th>缓存 token</th><th>模型费用</th><th>比基线节省</th></tr></thead>
+      <tbody>
+        <tr><td>前缀不稳定、保留历史</td><td>20,700</td><td>0</td><td>$0.003776</td><td>—</td></tr>
+        <tr><td>仅稳定前缀</td><td>20,386</td><td>13,568</td><td>$0.002708</td><td>28.3%</td></tr>
+        <tr><td>仅压缩历史</td><td>16,177</td><td>0</td><td>$0.003115</td><td>17.5%</td></tr>
+        <tr><td>稳定前缀与压缩同时启用</td><td>16,035</td><td>6,144</td><td>$0.002643</td><td>30.0%</td></tr>
+      </tbody>
+    </table>
+    <ul style="margin-top:10px">
+      <li>模型推理成本含输入、缓存输入、输出；早期信息可能在后续请求多次出现。前缀缓存复用已处理计算，API 费用折扣按计费规则。工具结果还会成为模型输入：一次搜索带回数千 token，保留几轮就增加多次输入费用。基础设施成本含向量库、消息队列、关系型数据库、日志与追踪存储。</li>
+      <li>选型账：100 个任务，甲总费用 60 元成功 60 个，乙总费用 72 元成功 90 个；每成功完成一个任务甲花 1 元、乙花 0.8 元，分子包含失败尝试花掉的钱。两组成功定义不同（只需答应 vs 必须核实账单）时单价无法直接比较。</li>
+      <li><b>实验 7-10（★）</b>提醒：已启用前缀缓存再压缩历史，费用不一定更低。Kimi K2.5 记录：只稳定前缀时 19,508 输入 token 中 14,779 按缓存价；再压缩后总输入降到 15,303，普通价计费部分却从 4,729 增到 7,180，八轮费用反从约 $0.00825 升到 $0.00906。压缩既缩短后续输入，也可能改变可复用前缀长度；两次单独测得的节省比例不能直接相加。</li>
+    </ul>
+  </div>
+  <div class="callout indigo">
+    <b>实验 7-11 / 7-12：</b>多维度基准测试固定输入档位（8K/32K/128K）与输出目标，每配置至少 100 次统计 TTFT、端到端延迟、输出速度、标准差和分位数；一周内按小时探测可用性，记录成功、超时、限流与错误。记忆系统选型在 60 题上比较嵌入模型、重排器、主模型三个选择点（4 嵌入 ×3 重排 ×2 主模型 = 24 配置）；BGE-M3 + 豆包语义重排 + 豆包作答一格：top-5 平均召回约 47.8%，25 题通过评分（三层各 18/5/2 题）。
+  </div>
+</section>
+
+<!-- ============ 10. 统计显著性 ============ -->
+<section id="s10">
+  <div class="sec-head">
+    <span class="sec-num">10</span>
+    <h2>评估结果的统计显著性</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>单组成功率与配对分析</h3>
+      <ul>
+        <li>$n$ 个任务视为独立抽样，每题记录一次成功或失败，测得成功率 $\hat p$，标准误粗略估计：</li>
+      </ul>
+      <pre>SE( p̂ ) ≈ √( p̂(1−p̂) / n )</pre>
+      <ul>
+        <li>100 个用例成功 70 个，正态近似 95% 置信区间约 70% ± 9 个百分点。样本较少或成功率接近 0、1 时，采用 Wilson 区间或适当重采样方法。</li>
+        <li>同一批任务比较两个配置，优先<b>配对分析</b>：逐题记录「两者都成功、只有 A 成功、只有 B 成功、两者都失败」，差异主要在中间两类。二元结果可用 McNemar 检验比较不一致对；也可按任务配对 bootstrap 估计平均差值区间。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>退步题与多重比较</h3>
+      <ul>
+        <li>B 保住 A 原来答对的全部 70 题、又多答对 3 题；另一种可能是 B 在 23 题上进步，却把原先答对的 20 题做错。两份报告都写 70%→73%，后一份有 20 道退步题值得逐题排查。</li>
+        <li>重复运行观察模型自身波动：每配置安排 3～5 次独立运行，保持任务实例、环境参数、预算和验收规则一致；服务支持种子时记录种子。一个任务的多次运行有共同背景，先汇总到任务层或用按任务聚类的重采样，避免当成互不相关新任务。</li>
+        <li>筛选许多模型、提示和参数时处理<b>多重比较</b>：预先指定主要指标与比较对象，调整显著性阈值，或用另一批未参与筛选的题目复测胜出配置。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">
+    最终决策同时考虑差异大小、统计不确定性和业务价值：省下的成本是否足够，关键失败是否增加，结果是否在目标任务分布上稳定出现。预期收益只有 2～3 个百分点时，几十道题通常难以精确估计；独立抽样近似下，标准误随样本量按 $1/\sqrt n$ 缩小。
+  </div>
+</section>
+
+<!-- ============ 11. 可观测性 ============ -->
+<section id="s11">
+  <div class="sec-head">
+    <span class="sec-num">11</span>
+    <h2>Agent 的可观测性</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig7-7.svg" alt="可观测性技术栈">
+    <figcaption>图 7-7 · 一次查天气并发消息任务，用户等了 3.2 秒；顺着请求找耗时最长的那一步，先判断该优化哪个环节。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>Trace 与 Span</h3>
+      <ul>
+        <li>一次任务通常对应一条<b>追踪（Trace）</b>，每次模型调用、工具调用和检索对应一个 <b>span</b>。span 记录操作名称、起止时间、状态与错误，附带模型版本、token 用量和经过处理的输入输出。</li>
+        <li>「Agent 主循环」作为父 span，下挂模型调用与工具执行；并行子任务、跨服务回调用链接表示关联。既能查看单步详情，也能还原任务时间线。</li>
+        <li>OpenTelemetry 提供通用遥测采集与传递机制；OpenInference 等规范为 LLM 应用约定模型调用、提示、检索和用量字段。LangSmith、Langfuse、Arize Phoenix 等平台承载追踪查看、数据集管理与评估流程。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>采集设计与数据回流</h3>
+      <ul>
+        <li>异步缓冲和批量发送降低对主流程影响；设置队列容量、采样规则与丢弃统计，监测采集开销。输入输出按字段选择记录，敏感内容经脱敏或访问控制后再保存；复现所需环境状态保存版本、快照引用或可重建参数。</li>
+        <li>追踪数据回答：哪些任务反复检索却没取得必要信息，哪些工具经常失败，哪些调用占据主要等待时间，哪些任务消耗显著高于同类。提示版本、特性配置和实验分组附到追踪上，可比较改动前后行为。</li>
+        <li>数据回流形成持续改进循环：筛选失败与可疑案例，处理隐私和敏感字段，人工确认任务要求与失败原因，转成端到端或前缀回归用例；保留任务类型与抽样来源，同时维护贴近生产分布的评估集和高风险边界专项集。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. 闭环与基础设施 ============ -->
+<section id="s12">
+  <div class="sec-head">
+    <span class="sec-num">12</span>
+    <h2>从 Benchmark 报告到系统改进</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig7-8.svg" alt="Benchmark 到改进闭环">
+    <figcaption>图 7-8 · 看到成绩下降先检查评测系统，再调整 Agent：任务初始化、资源充足、验证器正确、测试条件是否变化。</figcaption>
+  </figure>
+  <div class="callout rose">
+    <b>先区分测量链路问题与模型行为问题：</b>进程被资源限制终止、正确答案被评分器误判，都可能表现为分数下降。历史报告覆盖 116 项任务、每项一次，总成功率约 88%；四项 Wi-Fi 设置任务集中出现三次失败，轨迹有反复导航和无法确认状态。两个初始解释：模型缺少导航信息，或当前观测没有充分展示界面。
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>实验</th><th>修改内容</th><th>对照组→实验组成功率</th><th>实验组/对照组 token</th><th>后续决策</th></tr></thead>
+      <tbody>
+        <tr><td><b>H1</b></td><td>增加 Wi-Fi 设置导航提示和最终状态检查要求</td><td>25%→25%</td><td>0.47×</td><td>转向观测通道检查</td></tr>
+        <tr><td><b>H5</b></td><td>换用 UIAutomator 元素树（替换不兼容无障碍信息通道）</td><td>25%→100%</td><td>2.498×</td><td>保留有效观测，继续降低输入开销</td></tr>
+        <tr><td><b>H5C</b></td><td>精简元素树：删去不可见、无文字且不可操作的冗余容器节点</td><td>100%→100%</td><td>0.506×</td><td>扩大任务范围进行回归</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>从数据到假设 · 从结果到决策</h3>
+      <ul>
+        <li>失败时程序已打开 Internet 面板，原接口却常只返回状态栏；模型再仔细读导航提示，也找不到设置页控件。换完整元素树后四项都成功，但平均 token 用量达对照组 2.498 倍，超过本轮预设 1.5 倍上限。</li>
+        <li>精简前后都通过四项任务，平均用量从 139,439.5 降至 70,557.5 token（0.506 倍）。各轮对照保持模型、任务参数、种子、步数上限和模拟器条件一致，交替安排运行顺序。</li>
+        <li>回到 Pixel 6、API 33 标准环境，116 项任务各跑五次；三个目标：保持成功率、token 用量控制在对照 75% 以内、耗时控制在 1.5 倍以内。本地 Qwen2.5-7B 跑完精简树 580 次：77 次应用状态满分；更严格条件（Agent 明确报告完成 + 满足两项）26 次，约 4.48%——模型有时已办成事，却没能及时收尾。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>内部评估基础设施</h3>
+      <ul>
+        <li><b>消融基础设施：</b>分别控制思考预算、上下文压缩、自动记忆、后台任务，也可关闭一组特性建立简单基线。单项消融判断边际贡献，组合消融观察依赖关系。配置在组件读取它之前确定；模型升级和重要版本发布前重做消融，发现「特性债务」——原来弥补模型短板的功能，新模型已能胜任，却仍增加调用、延迟和维护。</li>
+        <li><b>A/B 测试：</b>先确定随机分组单位，保持单位内配置一致；设置多个变体（控制组 + 三个逐渐收紧约束）；区分机制指标与目标指标（计划文件长度 vs 会话级成本）；设置护栏指标（成功率、满意度、关键错误率）。</li>
+        <li><b>双层特性开关：</b>构建时开关决定哪些组件进入产物；运行时开关决定当前用户或任务使用哪些功能，服务端下发、客户端缓存；缓存未响应时先用本地有效期内配置启动，第一次启动或缓存过期用预设默认值。</li>
+        <li><b>提示词敏感性评估：</b>提示词与代码一起版本管理，记录动态展开后的最终文本；提供专门渲染入口，给定代码版本、配置与环境快照产出最终系统提示。提示词变更当作代码变更管理，每次修改运行相应回归。</li>
+        <li><b>数据保护纳入分析接口：</b>先明确要回答哪些问题再决定采集字段；类型系统约束数据流，分析接口只接受专门包装的「可采集字段」类型，审查/脱敏逻辑集中在构造入口。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 13. 仿真环境 ============ -->
+<section id="s13">
+  <div class="sec-head">
+    <span class="sec-num">13</span>
+    <h2>仿真环境：从评估到后训练的桥梁</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig7-9.svg" alt="数字业务与机器人操作的评估环境">
+    <figcaption>图 7-9 · 退款任务用模拟订单就能查出重复退款；失误发生在点击按钮时，还得让 Agent 操作应用界面；抓取任务取决于杯子被夹爪碰到后会怎么动。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>训练侧三项工程要求</h3>
+      <ul>
+        <li>评估侧验证器和 Rubric 可参与构造训练奖励：程序验证器提供<b>可验证奖励</b>；基于 Rubric 的模型评判提供评价信号，需校准偏差并防范奖励作弊。<b>RLVR（Reinforcement Learning with Verifiable Rewards）</b>指利用可验证奖励进行强化学习。</li>
+        <li><b>可靠的 reset：</b>每个 episode（一次从初始状态到终止的完整交互）按指定参数重建环境，清理上轮副作用。</li>
+        <li><b>可控随机化：</b>使用不同任务实例训练，同时保留独立评估分布。</li>
+        <li><b>足够吞吐：</b>环境并行度、模型调度和单实例开销共同决定训练速度；反馈可在步骤中给出，也可在 episode 结束后统一计算。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>数字环境与具身环境</h3>
+      <ul>
+        <li><b>数字环境：</b>工具服务、文件系统和应用状态放入受控执行环境。AWorld GAIA 工具环境案例：26 个 MCP 服务器、126 个工具函数，分布式调度；执行时间由串行 7695 秒缩短到 525 秒，约 14.6 倍加速。</li>
+        <li><b>具身环境：</b>模拟物理状态与控制过程。RoboTwin2 基于物理引擎提供双臂操作任务，可随机化物体位置、朝向、外观及环境参数；模型从相机图像与机器人状态生成动作，环境执行后返回新观测。动作分块策略一次输出多个后续动作，按控制协议执行与更新观测。</li>
+        <li>OSWorld 虚拟机快照、AndroidWorld 应用状态初始化都服务可重复交互；可结合第四章隔离执行与第六章独立身份、人工接管设计。</li>
+      </ul>
+    </div>
+  </div>
+  <figure>
+    <img src="../images/revised/fig7-10.svg" alt="OpenVLA 与 RoboTwin2 具身智能环境">
+    <figcaption>图 7-10 · 策略根据相机图像和机器人状态算出动作，适配层交给仿真器；直到下一帧图像返回，策略才能看到动作后果。换策略时逐一核对相机数量、状态输入和动作头。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>实验 7-14 · OpenVLA 与 RoboTwin2</h3>
+      <ul>
+        <li>三视角 RGB + 双臂共 14 维关节状态观测，对应 14 维关节控制向量；逐项核对关节顺序、夹爪字段和归一化方式。同一份策略权重，每次预测 25 个动作：一组只执行第一个动作就重新观测，另一组按预测序列最多执行 25 个动作再重新观测。</li>
+        <li>每组 128 次分布内 + 128 次分布外测试：单动作组没有成功；长序列组共成功 26 次（两类各 13 次），成功率约 10%。失败回看先区分：夹爪一开始就没对准（查初始观测和动作预测），还是头几个动作正确、后面物体偏移未能及时调整（与重新观测时机相关）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>保真度权衡与域随机化</h3>
+      <ul>
+        <li>保真度围绕目标任务选择：抓取需要合理碰撞、摩擦与夹爪接触；界面操作需要忠实控件状态和响应过程。先识别影响策略的关键因素，再决定模拟精度。</li>
+        <li><b>域随机化：</b>改变物理参数、视觉外观、物体位置和传感器噪声，让策略接触更广泛条件；随机范围覆盖预期部署变化，同时保留任务可解性。改变光照背景检查是否依赖偶然视觉线索；改变摩擦和物体质量检查动作是否适应动力学变化。</li>
+        <li>数字环境也存在仿真与实际差距（界面渲染、服务延迟、失败模式）：受控环境引入延迟、局部故障和布局变化，再通过独立目标环境评估迁移效果。环境既为评估提供可重复条件，也为后训练提供多样化交互。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="summary">
+      <div><b>先选成功定义：</b>允许试 k 次时分清至少办成一次（Pass@k）、最好一次得多少分（Best@k）、每次都办成（Pass^k）；产品只给一次机会时，最好的一次代替不了第一次表现。</div>
+      <div><b>证据独立取得：</b>完成报告只用于定位检查对象，得分由程序测试、状态读取或来源核对决定；开放输出用 Rubric 逐项评判，模型评判需校准长度/位置偏差并防范奖励作弊。</div>
+      <div><b>归因找到首个错误：</b>区分直接错误、原因假设和后续症状；最终状态与最终答复分别验收；前缀回归固定出错前上下文，直接检验这处决策。</div>
+      <div><b>配对比较优于总分：</b>同一批题逐题记录得失，排查退步题；排名注意任务分布、用户群体与位置偏差；显著差异要结合样本量、不确定性和业务价值。</div>
+      <div><b>闭环先查评测系统：</b>成绩下降先确认任务初始化、资源、验证器与测试条件；局部改进保留、调整或放弃后，带入标准环境完整回归。</div>
+      <div><b>评估数据通向训练：</b>失败分类与归因体系产出回归用例；可验证奖励支持 RLVR；仿真环境承担 reset、可控随机化和吞吐，连接评估与后训练（第八、九章）。</div>
+    </div>
+    <div>依据《Agent 的评估》chapter7.md 整理 · 配套原图位于 images/revised/ · 下一章讨论后训练：这些评估材料怎样用来改进模型，新版本又该用哪些独立任务验收。</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

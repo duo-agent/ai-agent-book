@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 8 章 · 模型后训练 — Cheat Sheet</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --ink:#1f2430; --ink-soft:#4a5163; --muted:#7a8194;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f1;
+    --indigo:#4f5bd5; --indigo-soft:#eceefc;
+    --teal:#0f9d8e; --teal-soft:#e3f4f2;
+    --amber:#d98a1f; --amber-soft:#fdf1e0;
+    --rose:#d9536a; --rose-soft:#fdecee;
+    --slate:#3c465a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(135deg,#3b46b8 0%,#4f5bd5 55%,#0f9d8e 130%);color:#fff;padding:40px 0 32px}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+  .hero p.lead{font-size:15px;max-width:780px;opacity:.92}
+  .formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .formula-strip .f{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:16px 18px}
+  .f .f-title{font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:6px}
+  .f .f-body{font-size:17px;font-weight:700}
+  .f .f-body small{font-weight:400;opacity:.85;font-size:13px}
+  nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(31,36,48,.06)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px}
+  nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-num{font-size:13px;font-weight:700;color:#fff;background:var(--indigo);width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .grid{display:grid;gap:16px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px rgba(31,36,48,.05)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .card p{color:var(--ink-soft);font-size:14px}
+  .card ul{margin:8px 0 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .card ul li{margin:6px 0}
+  .card ul li b{color:var(--ink)}
+  figure{margin:14px 0}
+  figure img,figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:700;color:var(--slate);font-size:12.5px}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink)}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .table-card table{border-radius:0}
+  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft)}
+  .callout.indigo{border-color:var(--indigo);background:var(--indigo-soft)}
+  .callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .callout.rose{border-color:var(--rose);background:var(--rose-soft)}
+  .callout b{color:var(--ink)}
+  .mini{flex:1 1 160px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini .m-t{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mini .m-d{font-size:13px;color:var(--muted)}
+  pre{background:#1f2430;color:#e8ecf5;border-radius:12px;padding:16px 18px;font-size:12.5px;font-family:"JetBrains Mono",Consolas,monospace;overflow-x:auto;line-height:1.7}
+  footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+  footer .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+  footer .summary div b{color:var(--indigo)}
+  @media (max-width:900px){.formula-strip,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}footer .summary{grid-template-columns:1fr}}
+  @media print{nav.toc{display:none}body{background:#fff;font-size:12px}.card,figure{break-inside:avoid}section{padding:18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI Agent 入门 · Chapter 8 Cheat Sheet</div>
+    <h1>模型后训练</h1>
+    <p class="lead">前七章通过上下文、工具和运行机制改善 Agent；本章转向模型参数：怎样让模型更稳定地理解任务、使用工具、处理反馈，并在新情境中选择合适行动。第七章的任务集、验证器和仿真环境，由此成为训练所需的数据与反馈来源。</p>
+    <div class="formula-strip">
+      <div class="f"><div class="f-title">工程判断</div><div class="f-body">数据和环境，比算法更重要 <small>先验、环境、算法</small></div></div>
+      <div class="f"><div class="f-title">先诊断问题</div><div class="f-body">语言知识不足 → 语料；格式参数错 → 示范；低效路径 → 奖励</div></div>
+      <div class="f"><div class="f-title">两大对照</div><div class="f-body">示范学习 vs 奖励学习 · 泛化与样本效率</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 四阶段全景</a>
+    <a href="#s2">② 预训练与 Mid-training</a>
+    <a href="#s3">③ SFT 与蒸馏</a>
+    <a href="#s4">④ 方法选择准则</a>
+    <a href="#s5">⑤ 经典 RL 基础</a>
+    <a href="#s6">⑥ 单轮 RL 对照</a>
+    <a href="#s7">⑦ RL 算法与一致性</a>
+    <a href="#s8">⑧ RL 环境</a>
+    <a href="#s9">⑨ 多轮与工具调用</a>
+    <a href="#s10">⑩ 奖励设计</a>
+    <a href="#s11">⑪ 蒸馏提效</a>
+    <a href="#s12">⑫ 案例与实践要点</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1. 四阶段全景 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <h2>从预训练到 RL：四阶段全景</h2>
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>阶段</th><th>训练材料</th><th>主要优化目标</th><th>主要作用</th><th>资源开销决定因素</th></tr></thead>
+      <tbody>
+        <tr><td><b>预训练</b></td><td>大规模文本、代码及其他模态数据</td><td>自回归语言模型预测下一个 token</td><td>建立语言、知识和推理基础</td><td>模型规模、训练 token 数与系统效率</td></tr>
+        <tr><td><b>Mid-training</b></td><td>目标语言、领域、代码或长上下文语料，混入维持原有能力的通用语料</td><td>继续语言建模，通常监督大量文本 token</td><td>补充目标分布中的知识与基础能力</td><td>数据规模、序列长度、参数更新方式</td></tr>
+        <tr><td><b>SFT</b></td><td>输入与期望回答、工具调用或完整轨迹</td><td>提高示范输出的条件概率</td><td>学习任务内容、指令遵循、格式和行动流程</td><td>示范数量、输出长度、训练轮数</td></tr>
+        <tr><td><b>RL</b></td><td>任务、策略生成的回答或轨迹、奖励</td><td>提高期望累积奖励</td><td>优化决策、探索和反馈利用</td><td>rollout 数量、生成长度、环境与评分成本</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>先诊断模型问题</h3>
+      <ul>
+        <li>读不懂目标领域材料 → 补足语言能力与领域知识；能理解任务却总生成错误工具参数 → 通过示范学习接口用法与操作步骤；偶尔成功却常走入低效路径 → 利用奖励提高有效策略概率。</li>
+        <li>不同问题对应不同的数据、目标函数和训练流程。模型读不懂材料时，训练文本里的下一个词给不出业务反馈；要判断票订成没有，还得查询订单状态。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>两个核心问题</h3>
+      <ul>
+        <li><b>示范学习与奖励学习怎样影响泛化：</b>GeneralPoints 和 V-IRL 对照中，有限 SFT 示范更容易让模型记住训练模式，RL 在变化任务条件下表现出更好泛化。</li>
+        <li><b>训练效果怎样依赖数据与环境：</b>掌握 PPO、GRPO 基本机制后，主要精力投入语料覆盖、示范质量、环境反馈与奖励设计。许多任务在基础能力和示范数据到位后，通过 SFT 就能达到应用要求。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 预训练与 Mid-training ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <h2>预训练与 Mid-training</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig8-8.svg" alt="预训练的下一个 Token 预测">
+    <figcaption>图 8-8 · 训练句遮到「环境」为止猜下一个词；把位置向后移，就得到下一道预测题。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>下一个 token 与损失函数</h3>
+      <ul>
+        <li>自回归模型给定前文后为词表每个 token 分配概率；<b>损失函数（Loss）</b>度量模型分配给实际下一个 token 的概率：概率越低，负对数损失越大。再算损失对参数的梯度，由优化器更新权重。</li>
+        <li>训练改变的是<b>条件概率分布</b>：使某些续写或行动在相应情境下更容易出现；生成时按解码规则选取 token。</li>
+        <li>直觉例：训练句「终点站是上海」，模型给「上海」的概率从 0.25 升到 0.5，负对数似然从约 1.39 降为 0.69；这次更新只利用文本中确实接着出现的词。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>Mid-training（继续预训练）</h3>
+      <ul>
+        <li>通用模型较少接触韩语专业文档或企业内部协议时，在相关语料上继续语言建模；混入通用语料帮助维持原有擅长任务。也称 Continued Pre-training（CPT）；DAPT（领域自适应）、TAPT（任务自适应）进一步说明语料选择范围。</li>
+        <li>大量 token 参与损失，一个概念在定义、案例、推导和不同文档中反复出现，模型学习多种关联与使用方式。少量问答只覆盖几种提问和回答方式，换个问法或组合多概念时可能无法调用知识——这正是大规模领域知识需要丰富语料覆盖的原因。</li>
+        <li>选择：大规模领域语料适合继续训练；需按来源检索、频繁更新的资料适合 RAG；已有明确任务和高质量回答时，通过 SFT 学习如何使用知识。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--amber)"></span>数据构造五步与长上下文维度</h3>
+    <ul>
+      <li><b>① 从失败分布定位材料：</b>按主题、语言、文档类型、代码模式、上下文长度评估，结合 Pass@1、Pass@k 与错误样例。参数格式问题交接口示范，领域概念与关系缺口需相应语料。</li>
+      <li><b>② 组织高密度语料：</b>原始文档提供术语事实，代码仓库提供模块结构与依赖，教材式推导与合成释义展开隐含步骤，跨文档样本连接分散信息；质量过滤、去重、评估集隔离后构造训练序列。</li>
+      <li><b>③ 按目标能力混合：</b>自然长文本（书籍/文档/仓库）+ 带推导任务数据（检索、多跳、指令遵循、聚合统计）+ Agent 轨迹（计划、工具选择、参数构造、状态跟踪、错误恢复）。</li>
+      <li><b>④ 继续练习原来会做的任务：</b>一组短文本通用语料原题；另一组把相同任务放进更长上下文、移动关键信息位置、加入干扰项。参考原有训练分布，用 FineWeb-2 等公开语料试配比再按评估调整。</li>
+      <li><b>⑤ 多项指标决定继续或停止：</b>训练损失、留出领域任务、通用能力、原有指令遵循、目标任务成功率。领域成绩提高而通用能力下降时，比较混合比例、学习率、训练量；损失下降而目标任务停滞时，检查材料能否教会完成任务、是否缺运用知识的示范。</li>
+    </ul>
+    <p style="margin-top:8px"><b>长上下文评估维度：</b>位置与检索（开头/中间/结尾）、关系与推理（跨段落多文档、矛盾消解、证据组合）、聚合与统计（计数/分组/排序/比较/趋势）、指令遵循（多要求/冲突处理/流程条件/输出格式）、长链推理（数学/逻辑/代码依赖链）、Agent 基本行为（任务分解/工具选择/参数生成/状态保持/失败恢复）。RULER 把输入长度和任务难度分开控制；LongBench v2 看多文档、长对话、代码仓库题；IFEval 把可验证指令放到长材料不同位置。</p>
+  </div>
+  <div class="callout indigo">
+    <b>实验 8-5（★★）继续预训练学习新语言：</b>从 Mistral 7B v0.3 出发，用韩语维基百科等材料；先约 80% 韩语 / 20% 英语混合，再用韩语指令数据 SFT。各阶段用同一批未参与训练的韩语题和英语题测试。韩语盲评分改善、英语能力有所下降，为下一轮多混入英语材料或降低更新强度提供方向。目标语言、原有语言和事实质量分开记录，继续预训练与指令微调的作用才能分别观察。
+  </div>
+</section>
+
+<!-- ============ 3. SFT 与蒸馏 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <h2>SFT：从示范学习回答与行动</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig8-10.svg" alt="监督微调（SFT）流水线">
+    <figcaption>图 8-10 · 先想清楚准备教哪一种行为，再决定怎样收集示范；示范中的事实、语气和输出格式也会一同进入训练。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>损失屏蔽（loss masking）</h3>
+      <ul>
+        <li>SFT 将输入与期望输出组织成样本，提高示范输出各 token 的条件概率，沿用负对数似然目标。</li>
+        <li>一条工具调用示范包含用户查询、工具定义和期望调用；模型学习选哪个工具、填哪些参数、结果返回后怎样回答。多轮示范可含澄清、检查、恢复与结束步骤。</li>
+        <li>圈出部署时由助手生成的两段内容：发起查询的工具名和参数，拿到订单后的答复；计算损失只给这两段 token 计分。系统指令、用户问题、工具返回订单仍是上下文。若把订单内容也标作助手输出，就会教模型自己续写本该由订单系统提供的信息。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>数据三途径与样本设计</h3>
+      <ul>
+        <li><b>人工专家</b>定义关键行为和边界；<b>教师模型</b>成批编写示范；<b>验证器</b>从模型采样中筛选有效输出。三者组合：专家写少量工具调用示范，教师改变任务条件生成更多样本，最后检查参数、执行结果与业务约束。</li>
+        <li>SFT 的一个用途是把反复写在提示词和 Skill 里的做法教给模型：评分手册连同判例长一万 token，教师按完整手册评分示范，学生输入只留简短评分项名称、当次材料和待评回答，目标输出是教师选定档次；上线后每次推理省下固定说明。</li>
+        <li>先精修一批覆盖关键情形的示范，再扩大规模。重复数千次同一种问法会反复强化相同模式；围绕关键条件构造变化，才有助于在不同输入下选择恰当行为。错误事实、冗余步骤和不当操作习惯也会随之进入参数。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--amber)"></span>参数高效训练：LoRA</h3>
+    <p>冻结原矩阵 $W$，用两个较小矩阵乘积表示更新：$W'=W+\gamma BA$。秩（rank）控制更新容量，$\gamma$ 控制缩放；可训练参数量取决于 rank、目标层和模型结构。LoRA 可用于 SFT 也可用于 RL，支持同一基础模型加载多个适配器。</p>
+    <ul style="margin-top:8px">
+      <li>通常先用 LoRA 建立后训练基线，以较低显存和存储开销比较数据与训练方案；适配器容量不足时再增加 rank 或比较全参数训练。</li>
+      <li>「LoRA Without Regret」线索：把 MLP 等主要权重纳入适配，逐步增加 rank 检查容量，为 LoRA 单独搜索学习率（适合 LoRA 的学习率约为全参微调十倍）；实践可把 SFT rank 64～256、RL rank 8～32 作为候选范围，连同更低 rank 一起比较。</li>
+    </ul>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>Prompt 蒸馏（实验 8-8）</h3>
+      <ul>
+        <li>教师在完整条件下产生高质量输出，再把「用户输入—最终回答」组成学生 SFT 数据；学生用较短提示按目标配置直接回答。</li>
+        <li>语言识别案例：Kimi K3 教师读完夹拉丁字母的阿拉伯语文本、解释判断依据后给出代码 `ar`；交给 SmolLM2-135M-Instruct 学生的示范只有原文和 `ar`。80 条测试记录上教师端平均读入约 386 token，学生端约 97 token。</li>
+        <li>教师 160 条训练样本生成示范，80 条测试全部答对；未微调学生一个输出也没被评分器解析、得分为零；微调后 80 条都能解析，76 条标签正确。基线零分无法区分「没认出语言」和「认出了却没按格式作答」。</li>
+        <li>产品规则稳定、输入分布清楚、调用成本较高时优先评估 Prompt 蒸馏；产品仍在探索、任务要求频繁变化时，保留可编辑提示与显式推理。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>CoT 蒸馏与 RFT（实验 8-9）</h3>
+      <ul>
+        <li>CoT 蒸馏把教师提供的推理文本与最终答案一起作为监督，使学生学习分解、计算、检查和修正过程。DeepSeek-R1 对 Qwen、Llama 系列蒸馏是代表；希望自主可控又控制训练投入的团队可优先考虑。</li>
+        <li><b>拒绝采样（Rejection Sampling）：</b>教师对同一题给几种解法，数学题核对答案、代码题运行测试，只留通过检查的解答；筛出解答做监督微调即 <b>RFT</b>。学生还要学推理过程时，接着核对中间步骤，剔除推导有误却碰巧答对的示范。</li>
+        <li>有可靠验证器的任务，先建立 RFT 基线：生成、筛选、SFT 即可形成流程，省去在线策略优化与价值估计，再判断 RL 额外投入是否值得。</li>
+        <li>配套：Kimi K3 解 24 道 AIME，保留答对的 23 条轨迹微调 Qwen2.5-1.5B-Instruct；学生从答对 1 题变 2 题，教师答对 23 题；逐题配对检验未显示可靠正确率提升（$p=1.0$）。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout teal">
+    <b>其他 SFT 案例：</b>实验 8-6 语音 SFT——Orpheus / Sesame CSM 比较说话人条件、对话上下文和表达标记（`<laugh>`、`<sigh>`）；数据需覆盖足够说话人、句型和情绪组合，说话人过少会趋向单一音色，标记总绑同一声音片段会出现重复机械表达。实验 8-7 多语言思考——指令指定推理过程语言（如 `reasoning language: German`），训练样本含英/西/法语，中文留到测试；检查是否遵循语言要求、最终答案是否正确、生成长度与耗时变化。
+  </div>
+</section>
+
+<!-- ============ 4. 方法选择准则 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <h2>何时选择 Mid-training、SFT 与 RL</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig8-11.svg" alt="Mid-training、SFT 与 RL 的选择与衔接">
+    <figcaption>图 8-11 · 先找模型卡住的步骤，再按观察到的现象选择训练材料和反馈方式。</figcaption>
+  </figure>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>观察到的现象</th><th>优先检查</th><th>候选方法</th><th>后续评估重点</th></tr></thead>
+      <tbody>
+        <tr><td>领域语言、概念或基本操作薄弱，多次采样仍少有进展</td><td>语料覆盖与基础能力</td><td>Mid-training；可检索事实结合 RAG</td><td>领域任务、检查通用能力的测试集与部分正确轨迹</td></tr>
+        <tr><td>内容可用，格式、参数或固定流程不稳定</td><td>示范、接口与约束</td><td>SFT、约束解码或工具校验</td><td>解析成功、任务结果与恢复行为</td></tr>
+        <tr><td>偶尔能完成任务，但成功率低或常走弯路</td><td>奖励质量、探索与任务分布</td><td>RL</td><td>任务收益、奖励差异、独立泛化与成本</td></tr>
+        <tr><td>有示范或偏好数据，交互环境尚未建立</td><td>离线数据覆盖与验证方式</td><td>SFT、RFT、离线偏好优化</td><td>基线质量、数据偏差与环境建设收益</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>四步推进</h3>
+      <ul>
+        <li><b>① 建立基线：</b>Prompt、上下文、工具和约束方案已满足要求时，优先保留外部可编辑方案，减少训练、部署与回归维护成本；动态事实通过检索与版本管理提供，需要反复学习的隐式判断、感知模式和稳定行为再考虑参数训练。</li>
+        <li><b>② 留出任务观察：</b>成功、部分进展、解析结果和错误类型；采样配置固定后，Pass@1 与 Pass@k 展示当前策略是否已有可利用路径，失败轨迹区分知识不足、反馈缺失和流程错误。</li>
+        <li><b>③ 提供示范：</b>JSON schema、工具调用、术语使用、澄清与恢复写成 SFT 样本，必要知识通过语料与任务上下文提供。</li>
+        <li><b>④ 评估 RL 反馈条件：</b>能生成可评分候选、奖励有区分度、环境允许足够交互时，比较策略优化收益；奖励过于稀疏时先考虑课程、部分奖励或更合适初始策略。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>成功行为采样概率</h3>
+      <ul>
+        <li>先检查输出协议：模型经常生成无法解析的 JSON，验证器记为格式失败，反馈难以细分任务能力。先用 SFT 示范稳定字段、工具调用和基本流程，奖励就能更多反映内容或行动质量——这是「先 SFT、后 RL」的常见用途。</li>
+        <li>留出任务测 Pass@1 与 Pass@k：Pass@1 较低、增加 k 后成功率明显上升，说明当前策略已能生成成功路径，RL、拒绝采样或蒸馏可利用这些路径提高出现概率；合理预算和任务覆盖下仍很少成功，则先分析哪些步骤缺知识、格式或局部能力。</li>
+        <li>二元终点奖励下一组 rollout 全部 0 分时，GRPO 组内相对优势也为 0；独立固定成功概率近似下，等到首次成功平均需 $1/p$ 次尝试，成功概率很小时采样成本迅速上升。先补示范、基础知识或可达中间反馈，提高采样取得有效信号的机会，再扩大 rollout 数量。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead><tr><th>维度</th><th>SFT</th><th>RL</th></tr></thead>
+      <tbody>
+        <tr><td>直接优化目标</td><td>提高示范输出的条件概率</td><td>提高策略的期望奖励</td></tr>
+        <tr><td>监督来源</td><td>指定回答或行动中的 token</td><td>当前或已有策略轨迹及其反馈</td></tr>
+        <tr><td>数据形态</td><td>输入—输出样本、多轮示范</td><td>任务、状态、动作、奖励及终止条件</td></tr>
+        <tr><td>主要工程工作</td><td>构造与筛选示范，配置损失位置</td><td>生成 rollout、执行环境、评分与策略更新</td></tr>
+        <tr><td>泛化所依赖条件</td><td>示范覆盖、基础能力、训练强度</td><td>任务分布、奖励设计、探索与优化稳定性</td></tr>
+        <tr><td>资源特点</td><td>可直接重复使用离线示范</td><td>在线生成与环境执行可能占主要开销</td></tr>
+        <tr><td>适用起点</td><td>有高质量示范，需要建立任务行为</td><td>模型已能给出有用回答或动作，且能根据结果计算奖励</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout indigo">
+    <b>覆盖式 vs 寻峰：</b>示范中若存在多种正确写法，极大似然训练推动模型覆盖它们，即 <b>mass-covering（覆盖式）</b>倾向；RL 按奖励重新分配概率，在奖励差异与正则化条件下概率可能集中到少数高奖励模式，即 <b>mode-seeking（寻峰）</b>。最终保留多少多样性受数据、KL 约束、熵正则和采样设置影响。后训练也影响何时行动：示范反复呈现「广泛读取仓库后再编辑」，模型就学会这种探索顺序；反馈持续认可快速定位、修改与测试组合，相应行为得到强化。
+  </div>
+</section>
+
+<!-- ============ 5. 经典 RL 基础 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <h2>经典 RL 基础（可选阅读）</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig8-1.svg" alt="强化学习 Agent-环境交互循环">
+    <figcaption>图 8-1 · 简化寻宝：大厅向东走到储藏室（奖励 0），捡起红钥匙得 5 点；观测给出完整状态即完全可观测，只看一部分则需记住先前见过什么。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>Agent 与环境 · 五项检查</h3>
+      <ul>
+        <li>连续交互形成<b>轨迹</b>：各步观测、动作、奖励和终止信息；<b>价值函数（Value Function）</b>估计从当前状态按策略继续执行的预期未来回报。</li>
+        <li><b>动作空间：</b>允许输出什么（离散走法 / 连续关节目标，受状态、物理范围和权限约束）。<b>策略：</b>根据状态、观测或历史选择动作的规则。<b>奖励信号：</b>训练目标通过哪些反馈表达。<b>价值函数：</b>估计后续回报，具体算法决定是否显式学习。<b>环境模型：</b>预测动作后的状态、观测或奖励。</li>
+        <li>学习中在<b>探索与利用</b>之间分配机会；延迟奖励任务需判断早期哪些步骤促成最终结果（信用分配）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>MDP 与 Q-learning</h3>
+      <ul>
+        <li><b>马尔可夫决策过程（MDP）</b>用状态、动作、转移和奖励描述决策；马尔可夫性质要求给定当前状态与动作，预测下一步状态和奖励无需额外依赖历史。只记所在房间会遇到麻烦：两次走到同一扇门前，能否开门取决于是否已拿到钥匙。</li>
+        <li>表格 Q-learning：$Q(s,a)$ 估计状态 $s$ 采取动作 $a$ 后的回报；贝尔曼最优方程 $Q^*(s,a)=\mathbb E[r+\gamma\max_{a'}Q^*(s',a')\mid s,a]$；$\gamma$ 折扣因子。更新式：$Q(s,a)\leftarrow Q(s,a)+\alpha[r+\gamma\max_{a'}Q(s',a')-Q(s,a)]$。</li>
+        <li>实例：拾取钥匙奖励 5 分、每步扣 0.5，本步 $r=4.5$；旧估计 0.25，下一状态最大 Q 0.63，$\gamma=0.99$、$\alpha=0.2$，一步目标 $4.5+0.99\times0.63=5.1237$，更新为 1.22474。用实际一步反馈修正估计即<b>时序差分学习（TD）</b>。行为策略含随机探索、更新目标用下一状态最大动作价值，属<b>离轨（Off-Policy）</b>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig8-5.svg" alt="经典 RL 与现代 LLM Agent 对比">
+    <figcaption>图 8-5 · 表格 Q-learning 从指定状态编码与探索规则出发；LLM Agent 从预训练语言策略出发，通过上下文组织工具观测与历史经验。</figcaption>
+  </figure>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>预训练先验与 VLM 架构</h3>
+      <ul>
+        <li>LLM 可在调用工具前生成中间计算，也可直接输出调用：中间计算改变后续可用上下文，工具调用经执行后改变或读取外部环境。预训练为搜索提供起点：数学材料含条件分析与计算，代码和讨论含定位、修改与验证；已有知识让有用动作组合从一开始就更容易被采样。</li>
+        <li><b>OpenVLA</b>：约 97 万条真实机器人演示；取演示一步，输入是相机画面和任务指令，训练目标是演示者接下来执行的动作。每个动作维度划成 256 档，用一个 token 表示落在哪一档，只在这些位置计算损失。从演示记录学习、给示范动作 token 概率越高损失越低，属监督微调；到 SimpleVLA-RL 才在环境中实际尝试并按任务奖励调整选择。</li>
+        <li><b>VLM 架构（图 8-9）：</b>视觉编码器（CLIP）提取图像特征，投影层转换到语言模型输入维度与表示，语言模型结合输入生成描述或回答。第一阶段冻结视觉编码器与 LLM，训练新投影层；第二阶段按配置解冻 LLM，用高质量图像—描述或问答数据 SFT。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>实验 8-1 / 8-2 / 8-3 / 8-4</h3>
+      <ul>
+        <li><b>实验 8-1（★）Q-learning 寻宝：</b>最优路径 11 步；lr 0.2、$\gamma$ 0.99、探索率 ε 从 1.0 降到 0.1。前 1000 局未通关（Q 表 124 状态）；5000 局仍未稳定获胜（133 状态）；7000～8000 局胜率 34%→96%；10000 局达 100%，145 状态，找到 11 步路径。探索先发现关键动作与路径，后续访问把终点回报逐步传播到前面状态。</li>
+        <li><b>实验 8-2（★★）传统 RL vs LLM Agent：</b>Q-learning 训练 10000 局用时 2.12 秒，随后贪婪策略评估 100 局全部通关、平均 12 步；Kimi K3 一局调用模型 17 次、用时 6 分 56 秒。选择原则：仿真便宜、能大量重复时充分利用传统 RL 探索；每次交互要付等待、费用或实际操作代价时，优先利用已有知识的策略，提高每次交互价值。</li>
+        <li><b>实验 8-3（★★）从头训练 LLM：</b>MiniMind 2 约一亿参数，消费级 GPU 完成预训练、SFT 与偏好优化；加入 QK Norm、Muon 优化器约 3 倍收敛，完整训练约 14 小时、费用约 34 美元。</li>
+        <li><b>实验 8-4（★★）自己训练 VLM：</b>分别观察对象识别、细节描述、关系判断与语言能力变化；描述错误先检查对象信息是否进入视觉表示，信息已存在仍无法利用，重点查投影层表达能力、对齐数据与语言生成监督。</li>
+      </ul>
+    </div>
+  </div>
+  <figure>
+    <img src="../images/revised/fig8-6.svg" alt="强化学习研究关注点的变化">
+    <figcaption>图 8-6 · 关注点三阶段：2015–2016 改进算法，2016–2018 重视环境建设，2018 起认识预训练先验价值；做项目时倒过来从已有能力出发。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 6. 单轮 RL 对照 ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <h2>单轮强化学习：记忆与泛化对照</h2>
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--indigo)"></span>策略梯度：PPO 与 GRPO</h3>
+    <ul>
+      <li>本章 RL 训练大多基于<b>策略梯度</b>：同一问题多次采样，各条回答奖励与基线比较；优于基线获正向信号、提高生成概率，低于基线获负向信号、降低概率。</li>
+      <li><b>PPO</b> 在概率比超出指定区间时裁掉代理目标额外收益；带价值网络的 PPO 学习价值估计，用它建立比较基线、计算各步动作优势。<b>GRPO</b> 直接比较同一问题多条回答，用组内奖励构造基线，省去单独训练的价值网络。</li>
+      <li>裁剪例：优势为 1，当前策略给动作概率是采样时 1.4 倍，$\epsilon=0.2$，代理目标该项贡献 `min(1.4, 1.2)=1.2`，继续提高概率不能再获额外收益；优势 −1 时概率比 0.6，`min(−0.6, −0.8)=−0.8`，继续压低概率也不多得收益。</li>
+    </ul>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>实验 8-10 · AdaptThink：何时不思考</h3>
+      <ul>
+        <li>为模型提供 Thinking 与 NoThinking 两种模式；NoThinking 通过 `<think></think>` 结束推理段后直接生成答案。训练目标是按任务选择推理预算。两个核心组件：约束优化目标鼓励增加 NoThinking 比例同时维持整体性能；重要性采样调整两种模式采样比例，再用权重修正采样分布与优化目标差异。</li>
+        <li>冷启动问题：训练初期 NoThinking 样本不足，初始模型往往偏向 Thinking，需主动增加 NoThinking 样本。8×H100 80GB，第 300 步：</li>
+      </ul>
+      <table>
+        <thead><tr><th>数据集</th><th>准确率变化</th><th>响应长度变化</th><th>NoThinking 比例</th></tr></thead>
+        <tbody>
+          <tr><td>MATH500</td><td>81.00%→81.80%</td><td>4911→1577 tokens</td><td>83.80%</td></tr>
+          <tr><td>GSM8K</td><td>79.68%→81.88%</td><td>1025→477 tokens</td><td>84.15%</td></tr>
+          <tr><td>AIME mean@16</td><td>31.46%→31.04%</td><td>12120→6402 tokens</td><td>56.25%</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:6px">三组响应长度分别减少约 68%、53%、47%；AIME 保留更多推理计算。AdaptThink 可与 Prompt 蒸馏配合：蒸馏把反复使用的指令和解题模式写入参数，AdaptThink 再学每次任务分配多少推理计算。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>实验 8-11 · GeneralPoints 记忆与泛化</h3>
+      <ul>
+        <li>类似 24 点：四张牌各用一次，加减乘除凑 24。<b>规则变体：</b>训练 J/Q/K 计 10，测试分别计 11/12/13；<b>视觉变体：</b>训练黑色花色（♠♣），测试红色花色（♥♦）。从 Llama-3.2-Vision-11B 出发，先 SFT 建立指令遵循，再分继续 SFT 和 RL（带价值网络 PPO）两条分支，相同计算预算。</li>
+        <li>例 `[7, J, 3, 5]`：J=10 时 `(J−7)×(5+3)=24`；J 改 11 后该式得 32，需换 `(11−5)×(7−3)=24`。</li>
+      </ul>
+      <table>
+        <thead><tr><th>OOD 测试</th><th>RL 变化</th><th>SFT 变化</th></tr></thead>
+        <tbody>
+          <tr><td>规则 GP-L</td><td>11.5%→15.0%（+3.5pp）</td><td>11.5%→3.4%（−8.1pp）</td></tr>
+          <tr><td>规则 GP-VL</td><td>+3.0pp</td><td>−5.6pp</td></tr>
+          <tr><td>视觉 GP-VL</td><td>23.6%→41.2%（+17.6pp）</td><td>23.6%→13.7%（−9.9pp）</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:6px">RL 分支识别准确率随任务成功率一起提高，SFT 分支识别准确率有所下降：逐 token 拟合可能强化示范文本模式，结果奖励持续要求正确读取牌面并完成计算。纯文本 GP-L 验证迭代 10 次比起点 +5.99pp，只验证 1 次 +0.48pp。基础模型无法稳定生成结构化输出时验证器无法计算奖励，端到端 RL 尝试失败——SFT 先建立可解析、可评分的输出，后续 RL 才能利用任务反馈。</p>
+    </div>
+  </div>
+  <figure>
+    <img src="../images/revised/fig8-12.svg" alt="GeneralPoints 实验架构">
+    <figcaption>图 8-12 · GP-L 直接给文字，GP-VL 需要模型读出牌面；规则变化与花色变化分别检验按新条件计算、读取新视觉输入。</figcaption>
+  </figure>
+</section>
+
+<!-- ============ 7. RL 算法与一致性 ============ -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-num">7</span>
+    <h2>RL 算法：从 rollout 到一次参数更新</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig8-13.svg" alt="代码修复示例：16 次 rollout 的验证与相对优势">
+    <figcaption>图 8-13 · 同一道题采样 16 次属同一批；第 k 轮采样、算奖励优势梯度、更新一次策略，第 k+1 轮才用新参数重新采样。</figcaption>
+  </figure>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--indigo)"></span>GRPO 四步</h3>
+    <ul>
+      <li><b>① 策略模型重复尝试：</b>相同初始代码和问题放入 16 个隔离沙箱，独立完成 16 次任务；随机采样使相同起点产生不同路径（补齐边界检查 / 仅捕获异常 / 改错文件 / 试图改测试）。整条交互轨迹即一次 <b>rollout</b>。</li>
+      <li><b>② 计算奖励：</b>每条 rollout 结束后验证器在干净环境应用补丁并运行测试。4 次通过全部测试且未改测试文件，奖励 1；12 次失败，奖励 0。代码任务直接用测试和规则计算；可读性、解释质量等可结合人工评价或奖励模型。</li>
+      <li><b>③ 计算相对优势：</b>奖励只说明单条成败，相对优势说明它相对同组其他尝试有多好。本组平均成功率 4/16；按组内标准差归一化，奖励均值 0.25、标准差约 0.433，成功轨迹优势约 1.73，失败轨迹约 −0.58。16 条奖励完全一样时每条减组均值都为零，归一化后仍无法指示偏向哪条轨迹——此时检查路径约束、过程奖励或部分进展能否区分同组轨迹。</li>
+      <li><b>④ 梯度下降更新策略：</b>相对优势转训练损失，算梯度，优化器（AdamW、Muon）更新；提高正优势轨迹中模型所做选择概率，降低负优势轨迹选择概率。</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <b>时间估算：</b>一次复杂任务含数十轮工具调用；同步等待整批结果时，16 条并行轨迹中最慢一条决定采样阶段结束。假设约 2000 秒，梯度计算与优化更新 600 秒，一次 step 约 2600 秒（43 分钟）；连续训练 100 steps 约需 72 小时。
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>PPO / GRPO / DPO 与 NGU</h3>
+      <ul>
+        <li>PPO 与 GRPO 都遵循闭环，区别在「拿谁比较」：GRPO 直接比较同一问题多条 rollout，不需要额外价值模型；PPO 训练价值模型估计每步「通常能做到多好」，提供逐步信用分配基线。两者都通过裁剪代理目标抑制过大更新。<b>DPO</b> 直接学习事先收集好的「较好—较差」偏好对，不让当前策略在线生成这组 rollout。</li>
+        <li>本章配方：AdaptThink 自定义约束目标；GeneralPoints、V-IRL、ReTool 用 PPO（前两者价值模型参与优势估计）；SimpleVLA-RL、RLVP 用 GRPO。</li>
+        <li><b>Never Give Up（NGU）：</b>甲题全对、乙题全错时，两组优势都为零；甲组跳过，乙组以一定概率追加一组。第二组终于有一次答对后，把两组共八条放在一起：一个正确解和七个错误解，同一题上有了高低不同奖励。异步采样让其他题照常推进。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>On-policy 与数值一致性</h3>
+      <ul>
+        <li><b>Online（在线）</b>与 <b>On-policy（在轨）</b>是两个方面：在线训练运行中持续与环境交互产生数据；在轨要求生成轨迹的行为策略 $\mu$ 与待优化策略 $\pi_\theta$ 一致或足够接近。worker 落后几个检查点，返回数据就带策略陈旧度，形成 off-policy 成分。先用接近在轨训练建立稳定基线，再为吞吐引入异步采样或旧数据复用。</li>
+        <li>行为策略 $\mu$ 采样数据时，概率比 $\rho_t=\pi_\theta(a_t|s_t)/\mu(a_t|s_t)$ 构造重要性修正；采样与训练同策略时参数更新前每步概率比都是 1。复用旧轨迹可让采样训练异步进行，但两种策略差得越远，少数样本越可能取得很大权重；整条轨迹重新加权时各步概率比连乘。旧样本从未到过的状态要靠新采样看到。</li>
+        <li><b>训练与推理数值差异：</b>vLLM/SGLang 采样、FSDP/Megatron 算梯度，即使加载相同权重，浮点精度、归约顺序、张量并行、批大小、KV Cache、融合内核不同，同一 token 对数概率也略有差异；参数尚未更新，$\rho_t$ 已偏离 1。微小 token 级差异也可能导致训练崩溃。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout indigo">
+    <b>Score centering 与误差放大：</b>采样时 A、B 各半，训练时选 A 概率已变 0.8；两动作都得 1 分时，朴素策略梯度平均更新为 −0.3，会压低 A 概率。Score centering 对同一前缀下对数概率梯度减去采样分布下均值，两项变为 0.5 和 −0.5，同样奖励产生的平均更新恰好为零。误差链：对数概率误差 → 概率比偏差 → 长前缀累积 → 裁剪与优势加权变化 → 梯度和有效样本数变化。4000 token 对数概率比都带同方向 $10^{-3}$ 偏差，轨迹级概率比为真值 $e^4\approx54.6$ 倍。<b>四步处理：</b>更新前用同一批轨迹比较采样端与训练端 token 对数概率（监控 $\rho_t$ 均值/分位/最大值/近似 KL/裁剪比例，最直接的 on-policy 单元测试）→ 同步权重时对齐 LoRA 适配器、分词器、对话模板、模型版本、位置编码 → 对齐精度、并行布局与关键内核，不能对齐则明确视作 off-policy 并用重要性修正、监控有效样本数 → 及时用更新后策略重新采样，限制每批数据更新轮数和异步落后检查点数量。
+  </div>
+</section>
+
+<!-- ============ 8. RL 环境 ============ -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-num">8</span>
+    <h2>RL 环境：从评估到仿真</h2>
+  </div>
+  <div class="grid cols-3">
+    <div class="mini"><div class="m-t">交互是否接近部署场景？</div><div class="m-d">客服模拟器覆盖补充信息、改变诉求、表达含糊；工具模拟器返回生产常见错误和延迟。过于单一的反馈会让策略依赖仿真固定套路。</div></div>
+    <div class="mini"><div class="m-t">任务能否稳定重试和并行？</div><div class="m-d">每条 rollout 独立订单/文件/账户状态，结束后清理恢复。有速率限制、费用或写入副作用的真实 API，按任务用沙盒账户、回放数据或模拟接口。</div></div>
+    <div class="mini"><div class="m-t">结果如何判定？</div><div class="m-d">环境状态是奖励计算重要依据：退款任务检查金额、订单状态、授权条件；代码任务执行测试。</div></div>
+  </div>
+  <div class="callout rose">
+    <b>动手调算法之前，先检查仿真环境是否足够接近实际任务——这比选 PPO 还是 GRPO 更重要。</b>保真度、可重置性和验证能力共同决定模型能从交互中学到什么。先用少量任务走通三个环节，再扩大训练规模。实现真实反馈、状态重置与并行隔离，常常比接入 PPO/GRPO 更耗费工程资源，环境建设成本也可能超过训练本身。
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>用模型模拟工具与环境</h3>
+      <ul>
+        <li><b>层次一：合成工具返回值。</b>ZeroSearch 让 LLM 扮演搜索引擎：学生发出查询，模拟器生成检索结果，减少对真实搜索 API 的费用、速率限制和结果波动依赖。课程式安排：初期返回高质量、强相关文档，逐步增加噪声，让学生练习从不完善材料中提取信息；模拟环境训练后接入真实搜索引擎仍取得良好表现。</li>
+        <li><b>层次二：模拟环境状态转移。</b>DreamGym 将环境动态蒸馏到推理式经验模型：读取当前状态和 Agent 动作，推导下一状态与反馈，批量生成在线 RL 交互轨迹，减少对真实环境访问。客服销售任务让 LLM 扮演用户，模拟追问、补充信息和诉求变化。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>模拟器校准与隔离</h3>
+      <ul>
+        <li>客服模拟器若总能准确理解含糊问题，策略缺少练习澄清的机会；搜索模拟器若总返回正确文档，策略缺少识别噪声经验；训练还可能强化利用模拟器评分缺陷的行为。混合方式：模型模拟承担大量交互，定期用真实环境任务检查策略表现，把差异反馈回模拟器，形成「合成交互—真实任务评估—修正模拟器」迭代。</li>
+        <li>小测试：同一份初始订单上先查询、再提交修改、再次查询，检查返回字段是否随动作发生预期变化；重置环境后确认又能读到原始值。只会生成听起来合理的「已修改」却无法在下一轮查出变化的环境，会奖励会说话的策略。</li>
+        <li>训练与评估复用任务生成器和验证代码，具体任务划分独立集合；验收测试、评分隐藏状态与参考解法保存在验证器一侧。扩大采样前先用少量 rollout 检查任务能否完成、验证器能否区分有效与无效结果。<b>环境工程顺序：</b>任务蓝图 → 可重置环境 → 结果验证 → 训练/评估隔离 → 真实交互校准。验证也要纳入吞吐预算：GPU 生成速度超过验证速度时，任务在验证队列积压，需增加验证器 worker、缩短验证延迟或调整资源配比。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. 多轮与工具调用 ============ -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-num">9</span>
+    <h2>从单轮到多轮：任务场景与信用分配</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig8-14.svg" alt="单轮 RL 与多轮 RL 对比">
+    <figcaption>图 8-14 · 24 点几步推算都用题目给定四张牌，中途无新观测；街景导航走到路口选择后，才看得见转过去的那条街。</figcaption>
+  </figure>
+  <figure>
+    <img src="../images/revised/fig8-15.svg" alt="多轮交互中的信用分配">
+    <figcaption>图 8-15 · 第 3 步错过路口，第 4 步发现走偏掉头，第 5 步到达目标；终点奖励肯定整趟导航，却没区分走错路和及时掉头。</figcaption>
+  </figure>
+  <div class="callout">
+    <b>信用分配（Credit Assignment）：</b>终点奖励肯定整趟导航，下次遇到这个路口希望直接走对；万一又走错，仍应鼓励掉头。训练中估计先前各步对最终收益的作用。价值和优势估计利用后来回报；能可靠检查中间动作时加入过程奖励。第 4 步掉头在过程奖励中得 0 分，仍有助于走到终点，估计这一步价值时也要计入后来回报。客服通话同理：第 2 轮问清争议收费、第 7 轮解释费用，都可能有帮助，只凭最后一次好评分不出各自作用。
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>实验 8-12 / 8-13</h3>
+      <ul>
+        <li><b>V-IRL-VL（★★★）多轮视觉导航：</b>根据眼前街景一步步找目的地；训练用纽约路线，测试换到其他城市，既改变指路说法也改变画面街景。规则变化和视觉变化两类 OOD 中 RL 表现都明显好于 SFT；使用带价值网络 PPO，每走一步给反馈，有助于分辨长路线中哪些决定值得保留。</li>
+        <li><b>SimpleVLA-RL（★★★）结果奖励下开放探索：</b>LIBERO 机器人任务采用成功/失败结果奖励；每个任务一条演示轨迹 SFT 冷启动，随后 RL 将成功率从 <b>17.3% 提高到 91.7%</b>，并产生演示中未出现的「推切」动作。能可靠判定中途哪步走错就当场给反馈；还不知道完成任务有哪几种走法时，先按结果给奖励，给模型留尝试其他路径的余地。过早把人类演示动作顺序写成奖励要求，可能压低「推切」这类新策略得分。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>工具调用 RL 奖励循环</h3>
+      <figure>
+        <img src="../images/revised/fig8-16.svg" alt="工具调用 RL 奖励循环">
+        <figcaption>图 8-16 · 工具结果回到当前任务决定下一步；任务结束后训练程序才用整条轨迹计算奖励、更新参数。</figcaption>
+      </figure>
+      <ul>
+        <li>Search-R1 训练决定何时搜索、提交什么查询并结合结果推理；ReTool 把代码解释器接入同一循环；AWorld-train 扩展到 MCP 多工具沙盒，需选择工具、处理调用间依赖，训练系统还得能重置环境、重放轨迹。</li>
+        <li><b>损失屏蔽：</b>计算策略损失只对模型生成的推理、调用参数和回答等动作计入，屏蔽环境反馈对应位置；反馈仍作为上下文参与后续计算。解释器返回报错时，训练强化的是模型随后如何修正代码；把报错文本也计入策略损失，会混入「生成环境输出」的目标。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>实验 8-14 · ReTool 代码解释器</h3>
+      <figure>
+        <img src="../images/revised/fig8-17.svg" alt="ReTool 交织文本-代码思考与沙盒执行反馈循环">
+        <figcaption>图 8-17 · 一元二次方程展示文本推理、代码生成和解释器反馈交替进行。</figcaption>
+      </figure>
+      <p>SFT 预热后，用交织的文本思考、代码执行和解释器反馈进行 PPO 训练；模型逐渐学会什么时候值得运行代码、报错后怎样修改。DAPO-Math-17k 训练数据，标准 PPO；AIME 2024 答题准确率从约 25% 升至 <b>67.0%</b>，代码反馈让模型更快学会精确计算和纠错。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>实验 8-15 · AWorld-train 沙盒工具</h3>
+      <figure>
+        <img src="../images/revised/fig8-18.svg" alt="AWorld-train 的工具调用与训练循环">
+        <figcaption>图 8-18 · 上半部一次工具调用结果后还可接着尝试；下半部这批任务结束，训练程序拿带奖励轨迹更新参数。</figcaption>
+      </figure>
+      <p>GAIA 环境：26 个 MCP 服务器、126 个工具函数；Playwright 操作网页，提取 PDF/Word/幻灯片内容，转写音频、识别文字，E2B 沙盒执行代码；Excel 工具 29 项操作，知识检索访问 Wikipedia、arXiv、Wayback。4B 配置：Qwen3-4B-Thinking-2507、8×A100、上下文 131K、最多 32 轮、批 32、每题 16 条轨迹、GRPO、lr 1e−6。一次成功调用只说明工具执行成功；判断这步是否推进任务，还得用验证器检查造成的变化。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. 奖励设计 ============ -->
+<section id="s10">
+  <div class="sec-head">
+    <span class="sec-num">10</span>
+    <h2>奖励设计：把任务目标变成学习信号</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>奖励来自哪里</h3>
+      <ul>
+        <li><b>RLVR（基于可验证奖励的 RL）：</b>能自动判定的任务优先采用，验收要求直接写成程序；数学核对答案、代码运行测试、退款检查数据库金额和订单状态。通过记 1、失败记 0 是最简单结果奖励；规则明确、运行可复现、便于定位评分差异，验证器覆盖范围决定训练优化哪些要求。</li>
+        <li><b>RLHF：</b>把人的偏好转成训练信号；InstructGPT 先收集人工回答比较，训练奖励模型，再用 PPO 优化策略。奖励模型学习有限样本偏好，持续追求更高模型评分可能放大偏差；训练中常加入相对 SFT 参考模型的 KL 正则控制策略偏移。<b>DPO</b> 直接利用「较好—较差」偏好对优化策略，省去单独训练奖励模型。</li>
+        <li><b>生成式奖励模型（GRM）：</b>开放式任务让模型给出评价理由和分数；DeepSeek-GRM 根据任务生成评价原则，再据此给批评和评分，通过在线 RL 改善评价行为，多次采样及辅助奖励模型汇总判断。诊断还能用于筛选示范、构造偏好对或指导后续修改。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>Reward hacking 与 reward seeking</h3>
+      <ul>
+        <li><b>Reward hacking：</b>策略利用评分规则或实现缺陷获得高分。<b>Reward seeking：</b>长程 Agent 中模型按自己推测的评分方式行动，例如自行选择一个容易通过的检查，检查通过后便结束任务。</li>
+        <li>验收条件应从用户目标出发并覆盖真实交付物；仅检查模型自行挑选的指标，容易遗漏尚未完成的要求。</li>
+        <li>退款小反例：甲查明订单、调用退款接口、向用户复述回执；乙只说「退款已完成」。两者得分相同时，先查评分器究竟读了最终回复、接口回执还是订单状态。这个小反例足以暴露代理指标问题，省去用整批训练才发现模型学会提前报喜的代价。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>结果奖励与过程奖励</h3>
+      <ul>
+        <li><b>结果奖励</b>在 episode 结束后评价任务表现；用于结果评价的模型称 <b>ORM（Outcome Reward Model）</b>。信号容易定义，但长轨迹失败后模型需更多尝试区分哪些动作导致失败，这是稀疏反馈影响样本效率的原因。</li>
+        <li><b>过程奖励</b>在中间步骤提供反馈（身份核验、参数选择、导航动作、推理步骤）；评价过程的模型称 <b>PRM（Process Reward Model）</b>。OpenAI《Let's Verify Step by Step》研究数学推理逐步验证。过程信号帮助定位错误，也增加标注与验证成本；把某一种解题顺序当唯一正确路径，会压低其他有效策略奖励。只为真正可核验的中间事件加入过程信号，让模型继续探索多种有效解法。</li>
+        <li>实践中先建立结果奖励基线，再为身份核验完成、测试通过等中间事件增加过程信号。有限长度多轮任务可取 $\gamma=1$，使终点奖励向前传播保持相同权重；PPO 通过价值估计和优势计算把反馈关联到各步，轨迹级优势的 GRPO 通常用同一优势权重计算该轨迹各生成 token 的策略损失。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>表示形式：标量 / 向量 / 生成式</h3>
+      <ul>
+        <li>标量概括总体表现；「简短理由＋分数」半标量补充评分依据；向量分别表达准确性、完整性、成本等维度；生成式诊断具体说明问题及修改方向，可多次采样汇总。</li>
+        <li>有确定答案或验收测试时从二元标量开始；多个质量目标时分别评分，按业务要求加权或设约束；评价需结合上下文解释时生成诊断，用事实核验和人工抽检校准。</li>
+        <li>客服任务同时记录解决情况、对话轮数、身份核验是否完成，对应效果、成本、流程要求。用于训练前先检查评分是否稳定、能否区分同组轨迹行为；从少量可靠指标起步，逐项验证后再增加维度。每个未经验证的评分项，都可能让模型沿新代理指标优化却没有改善真实任务。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--indigo)"></span>路径约束与 RLVP</h3>
+    <ul>
+      <li>完成任务过程中还可能存在独立行为要求：按营业时间联系用户、完成身份核验、保持受保护文件不变。<b>RLVP（Reinforcement Learning with Verified Penalty）</b>原则是<b>奖励结果，惩罚路径</b>；路径规则由环境可观测动作触发，交付完整性继续由任务验收检查。</li>
+      <li>最简单做法给整条轨迹打分 $R=O+\beta\Phi$：$O$ 任务得分，$\Phi$ 汇总违规扣分或可验证进展，$\beta$ 决定相对权重。知道哪一轮违规时，扣分留给那一轮：结果信号分摊到全部 40 个动作 token，违规扣分只分摊到甲第二轮的 10 个动作 token。同一次成功修复中的两个动作可得到方向相反的训练信号。</li>
+      <li>路径信号作用可从组内差异理解：一组 GRPO 轨迹结果奖励相同时，基于该奖励的优势为零；违规次数不同，路径惩罚便能提供新比较依据。部分进展奖励同理：模型至少要采样到不同程度进展才能产生区分作用。</li>
+      <li><b>四条规则：</b>惩罚明确的违规动作；保留任务结果奖励；为受约束行为提供可达合规路径；使用可重复执行的验证规则。单独惩罚每次操作会鼓励模型停在原地，保留任务成功奖励才能同时推动完成工作。基础模型难以生成合规路径时，先用少量示范建立起点，再通过训练逐步降低对路径塑形的依赖。</li>
+    </ul>
+  </div>
+  <div class="callout teal">
+    <b>实验 8-16（★★★）RLVP：</b>GRPO 中加入结果奖励 $O$ 与路径信号 $\Phi$，与纯结果奖励比较。TerminalBench 代理任务违规次数由 <b>3.71 降至 0.66</b>，成功率基本持平；miniF2F 代理任务加入可达部分进展奖励后，达到 0.9 成功率所需迭代从 <b>7.0 降至 4.4</b>。软件修复任务还展示信号可达性：所有 rollout 都无法通过任何测试时，按通过测试数计算的进展奖励始终相同，无法增加组内差异。违规次数降到 0.66 说明模型更常选合规路径，仍偶尔违规；必须遵守的限制，执行工具时还要检查权限。
+  </div>
+</section>
+
+<!-- ============ 11. 蒸馏提效 ============ -->
+<section id="s11">
+  <div class="sec-head">
+    <span class="sec-num">11</span>
+    <h2>蒸馏：提升样本效率</h2>
+  </div>
+  <div class="callout">
+    <b>样本效率：</b>用更少环境交互达到目标表现。训练步数、GPU 时间和环境调用量分别反映不同成本。ReTool 案例中 SFT 训练约需 1 小时，RL 约需 9 天；反复采样和执行工具占用大量资源。终点奖励下整条轨迹可能只得到一个成败分数，教师若能在轨迹上逐步提供监督，同一次环境交互就能产生更细学习信号。
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>方法</th><th>轨迹或状态由谁产生</th><th>主要学习信号</th></tr></thead>
+      <tbody>
+        <tr><td>SFT／离轨蒸馏</td><td>人类或教师示范</td><td>目标答案的逐 token 监督</td></tr>
+        <tr><td>On-policy RL</td><td>当前学生</td><td>结果或过程奖励</td></tr>
+        <tr><td>On-policy Distillation</td><td>当前学生</td><td>教师对学生前缀的逐 token 概率评价</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>在轨蒸馏（On-Policy Distillation）</h3>
+      <ul>
+        <li>学生生成轨迹，教师在学生实际生成的前缀上提供监督。教师示范总是先查订单再申请退款，学生却可能先发起退款、收到「缺少订单编号」报错；在轨蒸馏让教师评价学生已走到的状态，指导它如何补查信息，训练覆盖学生自己的错误及恢复路径。</li>
+        <li>实现方式：在学生生成前缀上最小化学生与教师之间的反向 KL $D_{\mathrm{KL}}(\pi_\theta\Vert\pi_T)$；教师认为更合适的 token 得到更有利训练信号。一条轨迹 $T$ 个模型生成 token，约 $T$ 个位置获得监督；工具返回内容仍作上下文，策略损失中屏蔽。</li>
+        <li>环境交互昂贵、教师又能可靠指导学生时，优先比较在轨蒸馏，让每次环境调用产生更多有效学习信号。目标语言、领域知识或基本动作掌握不足的学生，可先用 Mid-training 和示范训练建立有效起点。</li>
+        <li>数学任务对照展示约一个数量级训练效率收益；多轮 Agent 沿用比较方式，同时记录任务成功率、环境调用量和教师计算成本。「时间感」任务中比较 DPO、四种 RL 配方与在轨蒸馏：前几类分别遇到奖励稀疏、目标错位、rollout 形状不匹配、策略崩溃；改用冻结 Qwen3-32B 教师，在学生自己多轮轨迹上逐 token 对齐后平滑收敛，四种条件通过率比同源 SFT 基线高 <b>23～47 个百分点</b>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>多教师在轨蒸馏（MOPD）与 OPSD</h3>
+      <ul>
+        <li><b>MOPD：</b>固定教师换成按题目领域选择的教师。学生做代码题走到一半弯路，把自己已写出的前缀交给代码教师取得下一步概率分布；数学题由数学教师在解题过程中指导。各领域先独立训练教师，蒸馏阶段固定教师参数；部署时只运行一个学生。</li>
+        <li>两个实际条件：逐 token KL 需能在学生给定前缀上取得可对齐的教师概率；手里只有几份教师完整答案可做 SFT，不足以算这个损失。验收时把各领域成绩拆开看——学生数学上升、代码下降时，上升的总平均数容易掩盖后者退步。</li>
+        <li><b>在轨自蒸馏（OPSD）：</b>只有一个擅长本领域模型时，同一道题交它两次：第一次按部署条件给用户问题，第二次再给标准答案、专家示范或领域文档；第二次作答多出的信息用来指导第一次条件下的学生。学生只看任务输入，教师额外看到标准答案或已验证解答；特权信息只进入训练时教师分支，学生输入和评估输入与部署一致；教师输出经停止梯度处理，只有学生分支按两种分布差异更新参数。</li>
+        <li>特权信息也可来自人工示范或筛选领域文档；检查它能否改善教师判断——拿到信息后教师越能识别学生错误，蒸馏信号越有用。训练过程中用事先留作测试的样本检查原有能力和生成风格；Purified OPSD 等研究通过正则约束帮助保持原有推理风格。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. 案例与实践要点 ============ -->
+<section id="s12">
+  <div class="sec-head">
+    <span class="sec-num">12</span>
+    <h2>从问题案例到后训练 · 实践要点</h2>
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>第七章的材料</th><th>第八章的训练用法</th></tr></thead>
+      <tbody>
+        <tr><td>端到端任务及验证器</td><td>RL 采样任务、可验证奖励、拒绝采样的任务池</td></tr>
+        <tr><td>轨迹前缀及后续行为</td><td>DPO 偏好对、SFT 决策示范、在轨蒸馏的教师输入</td></tr>
+        <tr><td>失败位置与错误类别</td><td>过程评价标签、可验证的路径惩罚规则</td></tr>
+        <tr><td>Rubric 各项得分与人工标注标准答案</td><td>多维奖励、生成式奖励模型的训练与校准</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid cols-3" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>案例 1 · 过早结束（实验 8-17）</h3>
+      <ul>
+        <li>轨迹停在模型即将说「做完了」那一刻，往前看有没有漏读要求、改错代码。完整任务接入结果奖励：提交结果时运行受保护验收测试，通过 +1、失败 −1。决策前缀构造偏好对：`rejected` 是缺乏证据的完成声明，`chosen` 是继续运行必要测试、核对缺失要求并完成剩余工作。</li>
+        <li>24 条写实案例（未跑测试便宣称完成、多目标只完成一部分、验收条件未满足、遇错放弃，含删除失败测试的奖励作弊变体）；留出 12 道尚有工作要做 + 8 道已经办完。未完成任务选对 <b>3/12（25.0%）→ 11/12（91.7%）</b>；完成组前后都选对 8/8。</li>
+        <li>自由生成：未完成任务过早宣布完成 1/12→0/12；已完成任务明确收尾 6/8→0/8。只看第一组容易以为修好，第二组提醒：模型在两段现成回复中认得何时该停，自己写回复时仍可能一味要求再查。说出「继续验证」和拿到验证结果是两步。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>案例 2 · 中文引号（实验 8-18）</h3>
+      <ul>
+        <li>先确定编辑范围：中文自然语言引用用 `“”`，嵌套按中文标点规则；英文原文、字符串字面量、JSON、路径、标识符中引号承担各自语法功能。规则先写成 Skill，再据此生成输入与目标文本。</li>
+        <li>Qwen3-8B，bf16 LoRA SFT，2 epoch，256 次更新；16 类片段 ×10 种文章体裁 ×9 种编程语言组合，1024 训练 / 256 留出 / 256 边界样本。</li>
+        <li>留出集精确匹配 <b>96.9%</b>，边界集 <b>97.7%</b>，受保护区域保持率 <b>100%</b>。同一套作用域规则用于生成标签和检查输出；模型学习判断编辑范围，解析器和语法检查验证修改后文档结构，文字编辑质量与格式正确性分别检查。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>案例 3 · 精确复制（实验 8-19）</h3>
+      <ul>
+        <li>沿信息传递链逐段比较：文件原始字节 → 工具返回 → Harness 序列化 → 模型上下文 → 模型 token 输出 → 解码字符串 → 调用参数解析 → 工具匹配。读取环节改变字节修工具；转义或上下文拼装改变内容修 Harness；编码再解码变化查 tokenizer；输入完整而差异首先出现在模型生成处，用于精确复制能力后训练。</li>
+        <li>三类任务：逐字复述指定内容；从多个相似等长字符串选完全一致一项；把原文写入 `old_string` 字段。样本加入空格、真实换行、反斜杠、不同 Unicode 表示。</li>
+        <li>留出集逐字节精确匹配 <b>37.5%→78.9%</b>，独立边界集 80.1%；首次字节分歧位置 54.0 / 54.2；三 tokenizer 无损往返率均 80.1%。107 题由错变对，1 题由对变错（`eval-095` 把两行连成一起、漏掉换行符）。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--amber)"></span>后训练实践要点（11 步）</h3>
+    <ul>
+      <li><b>① 确定知识与能力存放位置：</b>稳定领域语料 Mid-training，示范教回答行动；需及时更新、引用、权限控制或删除的事实适合 RAG。</li>
+      <li><b>② 检查输出能否被评分：</b>少量任务测 JSON 解析率、参数完整性、工具调用成功率；格式错误频繁先用 SFT 或约束解码改善，再扩大 RL 采样。</li>
+      <li><b>③ 检查有效上下文长度：</b>能接收 128K 后，还要检查这一长度下能否完成检索、推理、规划；「能力 × 长度」矩阵逐级验收，混入短样本和前序阶段数据保持短程能力。</li>
+      <li><b>④ 检查有效轨迹采样概率：</b>联合观察 Pass@k、部分进展和组内奖励差异；成功样本极少时通过 Mid-training、SFT、蒸馏或课程任务建立更好起点。</li>
+      <li><b>⑤ 让奖励覆盖任务目标：</b>仅按回复长度给分模型就可能增加冗长内容；验收要求落实为测试、状态检查和校准评价标准，检查高分轨迹实际质量。</li>
+      <li><b>⑥ 校准环境反馈：</b>对比仿真与部署中的用户表达、工具错误和状态变化，差异补入训练任务；构建稳定环境的成本计入训练预算。</li>
+      <li><b>⑦ 用留出任务监控泛化与遗忘：</b>同时观察目标能力和原有通用能力；训练指标改善而留出表现下降时，调整数据配比、训练轮数或正则，按验证结果选检查点。</li>
+      <li><b>⑧ 观察价值估计与探索：</b>PPO 价值误差影响优势计算；采样温度和随机性影响候选路径多样性；奖励波动、价值误差、输出熵、轨迹差异一起看。</li>
+      <li><b>⑨ 测量采样与训练数值一致性：</b>更新前比较两侧 log probability，监控概率比、近似 KL、裁剪比例和策略陈旧度，对齐权重、模板和计算配置。</li>
+      <li><b>⑩ 按整条链路估算成本：</b>RL 成本含模型生成、工具执行、验证、参数更新和等待；SFT 已达目标表现时，资源优先用于补充数据和部署评估。</li>
+      <li><b>⑪ 检查每类数据监督质量：</b>Mid-training 语料错误关联、SFT 示范噪声、RL 验证器偏差都会进入训练信号；先抽查小批数据与轨迹，再扩大规模。</li>
+    </ul>
+  </div>
+  <div class="callout indigo">
+    <b>与 RAG、上下文学习配合：</b>转账助理可先看几段示范对话让模型讲清审批流程，示例越多每次读入时间和费用越高；政策改了从知识库检索当前条款并附出处；提交转账这一步即使审批限额多年不变，也由程序核对金额和授权。选哪种方法，除信息更新频率外，还看判断依据能否写成规则——自然语气、医学影像形态很难用规则列全，学习这类模式往往要靠参数训练。系统可先用上下文验证策略、RAG 提供证据、程序执行硬约束，再通过 Mid-training/SFT/RL 改善能力；模型达标后用蒸馏把行为迁移到更小模型降低部署成本。
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="summary">
+      <div><b>先诊断再选方法：</b>Pass@k 仍接近零先查领域知识或基础能力；长文档读不全逐级增加训练长度并用短任务检查原有能力；格式参数写不解析先用 SFT 示范；能生成多种可执行轨迹且奖励分出高下，RL 才有机会提高好策略概率。</div>
+      <div><b>数据环境优先于算法：</b>GeneralPoints 中有限示范下 SFT 容易过拟合，RL 分支 OOD 表现更好；换一批示范或验证方式这个比较就要重做。真实环境用不起时可模拟工具返回和状态转移，但要回到真实任务检查模型是否学会利用模拟器偏差。</div>
+      <div><b>主要瓶颈是样本效率与分布一致性：</b>在轨蒸馏让教师在学生实际走到的位置给逐 token 指导；RLVP 用可核查中间事件补充终点奖励；采样策略落后或采样/训练概率有明显差异时，先查差异再解释奖励曲线。</div>
+      <div><b>失败案例通向训练样本：</b>过早收尾、改错编辑范围、无法精确复制字符串，都可从一次失败追到具体训练样本；修好后用独立样本和原先能做对的任务回归验证。</div>
+      <div><b>信号来源分层：</b>RLVR 提供可验证奖励，RLHF/DPO 利用偏好，GRM 生成诊断；结果奖励易定义但稀疏，过程奖励可定位错误但增加成本；只为真正可核验的中间事件加过程信号。</div>
+      <div><b>成本按整条链路算：</b>模型生成、工具执行、验证、参数更新和等待；ReTool SFT 约 1 小时、RL 约 9 天。SFT 已达目标表现时，资源优先补充数据和部署评估。</div>
+    </div>
+    <div>依据《模型后训练》chapter8.md 整理 · 配套原图位于 images/revised/ · 下一章讨论持续进化：怎样把这些修改和验证变成日常工作。</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

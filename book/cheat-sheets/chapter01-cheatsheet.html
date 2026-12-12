@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 1 章 · AI Agent 入门 — Cheat Sheet</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --ink:#1f2430; --ink-soft:#4a5163; --muted:#7a8194;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f1;
+    --indigo:#4f5bd5; --indigo-soft:#eceefc;
+    --teal:#0f9d8e; --teal-soft:#e3f4f2;
+    --amber:#d98a1f; --amber-soft:#fdf1e0;
+    --rose:#d9536a; --rose-soft:#fdecee;
+    --slate:#3c465a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6; font-size:15px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  /* ===== Header ===== */
+  header.hero{
+    background:linear-gradient(135deg,#3b46b8 0%,#4f5bd5 55%,#0f9d8e 130%);
+    color:#fff; padding:40px 0 32px;
+  }
+  .hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+  .hero p.lead{font-size:15px;max-width:760px;opacity:.92}
+  .formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .formula-strip .f{
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);
+    border-radius:var(--radius);padding:16px 18px;backdrop-filter:blur(4px);
+  }
+  .f .f-title{font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:6px}
+  .f .f-body{font-size:17px;font-weight:700}
+  .f .f-body small{font-weight:400;opacity:.85;font-size:13px}
+
+  /* ===== Nav ===== */
+  nav.toc{
+    position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 1px 6px rgba(31,36,48,.06);
+  }
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px}
+  nav.toc a{
+    color:var(--ink-soft);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px;
+  }
+  nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+
+  /* ===== Sections ===== */
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-num{
+    font-size:13px;font-weight:700;color:#fff;background:var(--indigo);
+    width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  }
+  .sec-head h2{font-size:22px;font-weight:800}
+  .sec-head .sec-sub{color:var(--muted);font-size:13px}
+
+  .grid{display:grid;gap:16px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+    box-shadow:0 1px 3px rgba(31,36,48,.05);
+  }
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .card p{color:var(--ink-soft);font-size:14px}
+  .card ul{margin:8px 0 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .card ul li{margin:6px 0}
+  .card ul li b{color:var(--ink)}
+
+  .tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;margin-right:6px}
+  .tag.indigo{background:var(--indigo-soft);color:var(--indigo)}
+  .tag.teal{background:var(--teal-soft);color:var(--teal)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.rose{background:var(--rose-soft);color:var(--rose)}
+
+  figure{margin:14px 0}
+  figure img,figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:700;color:var(--slate);font-size:12.5px}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink)}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .table-card table{border-radius:0}
+
+  .callout{
+    border-left:4px solid var(--amber);background:var(--amber-soft);
+    border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft);
+  }
+  .callout.indigo{border-color:var(--indigo);background:var(--indigo-soft)}
+  .callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .callout b{color:var(--ink)}
+
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .mini{
+    flex:1 1 160px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px;
+  }
+  .mini .m-t{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mini .m-d{font-size:13px;color:var(--muted)}
+
+  pre{
+    background:#1f2430;color:#e8ecf5;border-radius:12px;padding:16px 18px;font-size:12.5px;
+    font-family:"JetBrains Mono",Consolas,monospace;overflow-x:auto;line-height:1.7;
+  }
+  pre .c{color:#8b93a7}
+
+  /* ===== Pattern cards ===== */
+  .pattern{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+  .pattern .p-ico{
+    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .pattern h3{font-size:15px;margin-bottom:4px}
+  .pattern p{font-size:13.5px;color:var(--ink-soft)}
+
+  footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+  footer .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+  footer .summary div b{color:var(--indigo)}
+
+  @media (max-width:900px){
+    .formula-strip,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+    footer .summary{grid-template-columns:1fr}
+  }
+  @media print{
+    nav.toc{display:none}
+    body{background:#fff;font-size:12px}
+    .card,figure{break-inside:avoid}
+    section{padding:18px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI Agent 入门 · Chapter 1 Cheat Sheet</div>
+    <h1>AI Agent 入门：一页速览</h1>
+    <p class="lead">Agent 围绕目标选择动作，再依据环境返回的观测调整计划。本章用「LLM + 上下文 + 工具」说明功能组成，用「Model + Harness」说明生产实现，并贯穿观测 / 动作空间、ReAct 循环、护栏与编排模式。</p>
+    <div class="formula-strip">
+      <div class="f">
+        <div class="f-title">功能组成</div>
+        <div class="f-body">Agent = LLM + 上下文 + 工具</div>
+      </div>
+      <div class="f">
+        <div class="f-title">生产实现</div>
+        <div class="f-body">Agent = Model + Harness</div>
+      </div>
+      <div class="f">
+        <div class="f-title">运行方式</div>
+        <div class="f-body">Agent ↔ Environment <small>闭环交互</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 核心结构</a>
+    <a href="#s2">② 三要素拆解</a>
+    <a href="#s3">③ 观测 / 动作空间</a>
+    <a href="#s4">④ 能力更新三层</a>
+    <a href="#s5">⑤ ReAct 循环</a>
+    <a href="#s6">⑥ Harness 工程</a>
+    <a href="#s7">⑦ 编排模式</a>
+    <a href="#s8">⑧ 护栏与安全</a>
+    <a href="#s9">⑨ 原则与选型</a>
+    <a href="#s10">⑩ 设计模式</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1. 核心结构 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <h2>核心结构：Agent 与环境的闭环</h2>
+    <span class="sec-sub">谁决定下一步、依据什么决定、怎样付诸行动</span>
+  </div>
+
+  <div class="grid cols-2">
+    <div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--indigo)"></span>两套互补的分解方式</h3>
+        <ul>
+          <li><b>LLM + 上下文 + 工具</b>：说明能力来自哪里——大脑、决策视野、感官手脚。</li>
+          <li><b>Model + Harness</b>：说明系统如何运行——Model 理解、推理、决策；Harness 组织上下文、工具接口、运行循环与状态，并实施约束、验证与纠正。</li>
+          <li>上下文由 Harness 组织后提供给 Model；工具调用由 Model 决策、Harness 校验调度，再交给工具或环境执行。</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3><span class="dot" style="background:var(--teal)"></span>与强化学习的类比</h3>
+        <table>
+          <thead><tr><th>直觉</th><th>工程要素</th><th>RL 概念</th><th>含义</th></tr></thead>
+          <tbody>
+            <tr><td><b>大脑</b></td><td>LLM</td><td><b>策略 Policy</b></td><td>根据当前信息决定下一步做什么</td></tr>
+            <tr><td><b>决策视野</b></td><td>上下文</td><td><b>观测与历史</b></td><td>把环境返回信息与历史组织成决策依据</td></tr>
+            <tr><td><b>感官手脚</b></td><td>工具与适配器</td><td><b>观测 / 动作接口</b></td><td>规定如何读取环境、发出动作及调用返回格式</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figure>
+      <img src="../images/revised/fig1-1.svg" alt="Agent 与 Environment 的闭环交互，以及 Model–Harness 结构">
+      <figcaption>图 1-1 · 外层是 Agent 与环境的边界；内层 Model 决策，Harness 组织上下文、调度工具并管理状态。</figcaption>
+    </figure>
+  </div>
+
+  <div class="callout indigo">
+    <b>环境（Environment）</b>：文件、数据库、网页、用户、其他 Agent，以及物理或仿真世界。Harness 可以创建、隔离或代理环境；文件内容、进程状态等随行动在环境中发生变化。
+  </div>
+</section>
+
+<!-- ============ 2. 三要素拆解 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <h2>三要素拆解：大脑 · 视野 · 感官手脚</h2>
+  </div>
+
+  <div class="grid cols-3">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>LLM — Agent 的大脑</h3>
+      <ul>
+        <li>理解任务、规划步骤、选择行动；判断调用哪个工具、如何填参数。</li>
+        <li><b>预训练</b>提供语言能力与世界知识；<b>后训练</b>塑造指令遵循、推理与工具调用行为。</li>
+        <li>行动前可先规划推演：比较方案、预测结果、按依赖关系排序，减少无效尝试。</li>
+        <li><b>模型原生工具调用</b>：通过后训练（尤其 RL）学会何时调用、调用哪个、传什么参数，以及拿到结果后如何继续。</li>
+      </ul>
+      <div class="callout" style="margin-top:10px">
+        模型与 Harness 协同优化：模型提升规划与选工具质量，Harness 管理权限、检查结果、处理失败。<b>模型此刻的能力边界，就是 Harness 此刻的价值所在。</b>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>上下文 — 当前决策视野</h3>
+      <p>容纳本次决策需要的信息；基础实现包含五类：</p>
+      <ul>
+        <li><b>系统提示词</b>：身份、任务边界、行为准则（可含跨会话用户记忆）。</li>
+        <li><b>工具定义</b>：可用工具的名称、功能与参数格式。</li>
+        <li><b>用户消息</b>：任务与补充输入，可附 RAG 检索到的外部知识。</li>
+        <li><b>模型回复</b>：文本 content、tool_calls、推理信息 reasoning。</li>
+        <li><b>工具结果</b>：返回值、错误或状态，追加到消息历史。</li>
+      </ul>
+      <p style="margin-top:8px">每轮上下文 = <b>稳定前缀</b>（系统提示词 + 工具定义）+ <b>累积消息历史</b>。</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>工具 — 感官和手脚</h3>
+      <p>把模型决策落实为对环境的读取或操作；模型据返回结果决定继续、重试或结束。按用途分五类：</p>
+      <ul>
+        <li><span class="tag teal">感知</span>搜索、文件读取、API / 数据库对接。</li>
+        <li><span class="tag indigo">执行</span>运行代码、修改文件、执行命令、调外部 API。</li>
+        <li><span class="tag amber">协作</span>委托子 Agent、协调多 Agent、请求人类确认。</li>
+        <li><span class="tag rose">事件触发</span>新邮件、定时、Webhook 回调，接入运行过程。</li>
+        <li><span class="tag teal">用户沟通</span>发消息、语音、邮件，汇报进展与收集反馈。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>工具调用四步（以查询北京天气为例）</h3>
+      <pre><span class="c"># ① 声明工具</span>
+tools: [{ name: "get_weather", parameters: { city: "string" } }]
+
+<span class="c"># ② 模型决定调用</span>
+assistant: { tool_calls: [{ id: "call_1", function: "get_weather",
+              arguments: { city: "北京" } }] }
+
+<span class="c"># ③ 结果追加到上下文（call_1 关联请求与返回）</span>
+tool: { tool_call_id: "call_1", content: '{"temp":28,"sky":"晴"}' }
+
+<span class="c"># ④ 模型基于结果回复</span>
+assistant: { content: "北京今天 28°C，晴。" }</pre>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>工具设计原则</h3>
+      <ul>
+        <li>先提供<b>刚好够用</b>的能力；任务扩展到读表、清洗、统计、绘图时，再用受限 Python 解释器组合。</li>
+        <li>通用能力扩大后，隔离与资源管理跟上：沙盒运行、网络默认关闭、文件限于授权目录、限制时间 / CPU / 内存 / 输出。</li>
+        <li>高风险操作（支付、删数据、发邮件、生产部署）封装为参数清楚、权限受限、全程可审计的专用工具，必要时加预览与人工确认。</li>
+        <li><b>通用基础能力支持组合与探索；专用工具落实高风险操作的约束与业务规则。</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 观测 / 动作空间 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <h2>观测空间与动作空间：模型与世界的接口</h2>
+  </div>
+  <div class="grid cols-3">
+    <div class="mini">
+      <div class="m-t">观测空间</div>
+      <div class="m-d">Agent 可能接收到哪些观测：用户输入、事件通知、工具返回。漏看关键事实，可把相关数据纳入上下文。</div>
+    </div>
+    <div class="mini">
+      <div class="m-t">动作空间</div>
+      <div class="m-d">Agent 可能发出哪些动作：工具调用参数、权限、运行环境共同限定范围。选错相似工具，可合并接口或按需加载。</div>
+    </div>
+    <div class="mini">
+      <div class="m-t">稀疏化</div>
+      <div class="m-d">持续观察环境，但只把可能改变下一步行动的变化连同必要上下文交给主模型——观测稀疏化是 Agent 设计的基本问题。</div>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>两类典型故障</h3>
+      <ul>
+        <li><b>观测缺失</b>：模型能解释账单每个收费项，却拿不到本月账单；授权读取并把账单交进来，才能判断哪笔有争议。</li>
+        <li><b>动作受限</b>：已查到合适套餐，账户接口却只允许查询；再读一遍账单也办不了变更，需要相应操作权限。</li>
+      </ul>
+      <p style="margin-top:8px">Harness 把读到的材料放进上下文，接收模型选择的动作，检查参数与权限，再调度执行。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>接口扩展驱动产品能力</h3>
+      <ul>
+        <li><b>Manus</b>：浏览器、文件系统、代码执行、命令行整合进云端沙盒，调研→处理文件→运行代码→浏览器操作串成完整任务。</li>
+        <li><b>OpenClaw</b>：经 WhatsApp / Telegram / Slack / Discord / iMessage 等渠道接收任务，Gateway 连接消息渠道、模型与工具；可接入本地文件与 Google Drive、Notion 等云服务。</li>
+      </ul>
+      <p style="margin-top:8px">模型固定时，调整观测空间与动作空间是提升任务表现的重要工程手段。</p>
+    </div>
+  </div>
+
+  <div class="table-card" style="margin-top:16px">
+    <table>
+      <thead><tr><th>Agent 产品</th><th>上下文中的主要信息</th><th>可用工具与操作</th><th>执行策略</th></tr></thead>
+      <tbody>
+        <tr><td><b>Cursor 等 Coding Agent</b></td><td>需求、代码片段、目录列表、终端输出</td><td>代码搜索、文件读写、执行命令</td><td>理解需求 → 搜索代码 → 编辑 → 测试验证 → 调试修复</td></tr>
+        <tr><td><b>Deep Research 等搜索 Agent</b></td><td>搜索结果、网页内容、论文摘要与引用</td><td>搜索查询、网页读取、生成报告</td><td>按已有信息调整搜索方向，逐步综合成报告</td></tr>
+        <tr><td><b>Browser Use 等操控 Agent</b></td><td>屏幕截图、DOM / 无障碍树、操作结果</td><td>点击、输入、滚动、截图、执行代码</td><td>读界面 → 识别目标元素 → 操作 → 验证结果</td></tr>
+        <tr><td><b>豆包等手机助手</b></td><td>手机截图、App 界面状态、系统反馈</td><td>点击、滑动、输入、打开 App</td><td>理解需求 → 定位 App → 操作 → 确认完成</td></tr>
+        <tr><td><b>Pine AI / Meta Muse 等办事 Agent</b></td><td>授权读取的账户记录、账单、服务商资料</td><td>打电话、发邮件、填表单、与用户确认</td><td>收集信息 → 制定策略 → 联系服务商 → 谈判 → 汇报</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 4. 能力更新三层 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <h2>Agent 的学习机制：能力更新三层</h2>
+  </div>
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig1-2.svg" alt="Agent 能力更新的三个层次">
+      <figcaption>图 1-2 · 经验存放在哪里，决定了它是上下文适应、外部产物还是模型参数更新。</figcaption>
+    </figure>
+    <div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--indigo)"></span>① 上下文适应（任务执行中）</h3>
+        <p>读到示例、状态或检索结果后即时调整后续行为；响应快、成本低，效果取决于上下文窗口容量与信息组织。经验要用于后续任务，需保存后再次提供。</p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3><span class="dot" style="background:var(--teal)"></span>② 外部产物（跨任务保存）</h3>
+        <p>事实经验写入知识文档；可表达的策略写入提示词 / Skill；确定性流程与约束写成程序或 Harness 逻辑。便于审计修订，运行时经上下文或工具接口参与决策。</p>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3><span class="dot" style="background:var(--amber)"></span>③ 模型参数（通过训练更新）</h3>
+        <p>医疗影像理解、语言风格、隐式决策策略等难以写成规则的模式，从数据与反馈中后训练学习；需要训练、评估与部署投入。</p>
+      </div>
+    </div>
+  </div>
+  <div class="callout teal">
+    同一次失败可以先纠正眼前操作，事后整理成项目说明供下一位 Agent 查阅；同类错误在许多项目反复出现时，再把案例用于训练。
+  </div>
+</section>
+
+<!-- ============ 5. ReAct 循环 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <h2>ReAct 循环与轨迹</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>ReAct = Reasoning + Acting</h3>
+      <ul>
+        <li>模型先分析当前信息、选择行动，再根据工具返回的<b>观测</b>调整计划，推理与行动交替组织。</li>
+        <li><b>轨迹（trajectory）</b>：执行中积累的决策、行动与观测序列；消息历史是记录轨迹的方式，完整记录还可含时间、环境状态与验证结果。</li>
+        <li>每轮上下文 = 稳定前缀 + 累积消息历史；工具调用 ID 把请求与返回值关联起来。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>运行循环伪代码</h3>
+<pre><span class="c"># Model 决策；Harness 组装上下文、校验、调度；工具在环境执行并返回观测</span>
+history = [user_request]
+
+repeat:
+    context = stable_prefix + history
+    decision = Model(context)
+    history.append(decision)
+
+    if decision has no tool call:
+        return decision.answer
+
+    for call in decision.tool_calls:   <span class="c"># 独立调用可并行</span>
+        validated_call = Harness.validate(call)
+        observation = Harness.dispatch(validated_call)
+        history.append(observation)</pre>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--rose)"></span>实验 1-1 · 上下文消融：各类信息各管什么</h3>
+    <p>任务：四笔不同币种收入先换汇为美元，再求年度总收入与季度平均（保留两位小数）。基线与四组消融对照：</p>
+    <table style="margin-top:10px">
+      <thead><tr><th>实验组</th><th>结果</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><b>完整基线</b></td><td>3 轮 · 4 次调用；$9,602,895.73 / 季均 $2,400,723.93</td><td>前缀 + 完整历史，任务完成</td></tr>
+        <tr><td>移除历史推理信息</td><td>相同轮数与调用次数，结果正确</td><td>工具记录已保存换汇结果，可重建下一步依据</td></tr>
+        <tr><td>移除工具定义</td><td>未发出工具调用，告知缺少换汇工具</td><td>工具定义 = 模型知道<b>有哪些能力可用</b></td></tr>
+        <tr><td>移除工具结果</td><td>9 次调用，五轮内未完成</td><td>工具结果 = 计算所需的<b>环境事实</b>；调用记录无法替代返回值</td></tr>
+        <tr><td>移除历史消息</td><td>15 次调用，反复换汇，耗尽预算</td><td>历史消息 = 保存<b>已完成步骤与任务进度</b></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px;font-size:13px;color:var(--muted)">历史推理信息的价值，取决于当前决策能否从其他记录中恢复依据。另一个模型曾因把「210 万欧元」写成 2.1 欧元，舍入误差被放大一百万倍——先前舍掉的数回不来。</p>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>客户端循环 vs 服务端托管循环</h3>
+      <ul>
+        <li><b>客户端循环</b>（如 Kimi K3 多轮搜索）：模型决定查询与下一步；客户端 Harness 获取工具定义、调用模型、追加结果；工具服务执行搜索并返回。</li>
+        <li><b>服务端托管</b>（如 Responses API 的 web_search / code_interpreter）：搜索与代码执行由服务端托管，服务端 Harness 衔接各次调用；客户端发任务、收结果，澄清问题时再提交补充信息。</li>
+        <li>训练把工具调用策略内化进模型参数；搜索实现与结果回传由运行系统承担。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>轨迹用于改进系统</h3>
+      <ul>
+        <li>沿用户请求 → 模型决策 → 调用参数 → 工具结果定位失败环节。</li>
+        <li>汇总多条轨迹识别重复操作、改进工具接口、优化决策路径。</li>
+        <li>经评价筛选的经验可写入知识库，也可作为后训练数据改进模型。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. Harness 工程 ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <h2>Harness 工程：模型之外的竞争力</h2>
+  </div>
+
+  <div class="callout indigo">
+    模型生成一句话，与支付系统改变状态，是两件分别需要核实的事。LLM 从数据中学 token 条件概率生成回答；应用必须把操作请求送去执行、记下工具返回结果，再据此核对最终答复——把这些步骤组织起来，就是 Harness 工程。
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--indigo)"></span>Harness = 上下文管理 + 工具接口 + 约束 + 验证 + 纠正</h3>
+    <table>
+      <thead><tr><th>功能</th><th>职责与设计要点</th><th>实际例子</th></tr></thead>
+      <tbody>
+        <tr><td><b>Context 上下文管理</b></td><td>选择组织当前决策所需信息，保存任务进度与关键依据</td><td>系统提示词、知识库、Agent 状态栏、Sidecar 旁路查询</td></tr>
+        <tr><td><b>Tools 工具接口</b></td><td>提供观测与行动接口；名称直观、参数配例子、返回值与错误清晰</td><td>MCP 工具、代码解释器、搜索工具</td></tr>
+        <tr><td><b>Constrain 约束</b></td><td>最小权限开放能力；执行前检查操作、参数与授权范围</td><td>文件访问范围、退款金额上限、工具调用审批</td></tr>
+        <tr><td><b>Verify 验证</b></td><td>用可检查规则、工具结果与环境状态核验操作；检查数据来源与有效性</td><td>Linter、类型检查、测试、交易状态核对</td></tr>
+        <tr><td><b>Correct 纠正</b></td><td>按错误类型选择重试、接续、补偿、回退或人工接管，限制恢复次数</td><td>静默重试、接续生成、熔断后转人工</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>从演示走向生产</h3>
+      <ul>
+        <li>演示靠少数顺利完成的任务说明能力；产品要在输入变化、服务失败、长时间运行中持续交付。</li>
+        <li>工程重心从接通上下文和工具，转向<b>约束、验证与纠正</b>。</li>
+        <li>Harness 落地工作：流程状态管理、上下文压缩、权限分类、熔断器、错误恢复（检查点 + 环境状态 → 回退 / 重试 / 交还人类）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>工程关注范围的扩展</h3>
+      <div class="pill-row">
+        <div class="mini"><div class="m-t">提示工程</div><div class="m-d">指令表达：目标、约束、示例怎么写。</div></div>
+        <div class="mini"><div class="m-t">上下文工程</div><div class="m-d">组织模型能看到的全部信息：指令、工具定义、历史、外部知识。</div></div>
+        <div class="mini"><div class="m-t">Harness 工程</div><div class="m-d">运行与环境交互：上下文构造、工具调度、权限、验证、恢复。</div></div>
+        <div class="mini"><div class="m-t">Loop 工程</div><div class="m-d">持续自主运转：谁发现下一件事、何时重启、何时验收、何时完成。</div></div>
+        <div class="mini"><div class="m-t">Graph 工程</div><div class="m-d">多执行单元组合：节点、路由与依赖、结构化状态、检查点。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    当候选模型都已胜任任务，模型之外的工程实践往往决定产品差异。LangChain 在 Terminal Bench 2.0 固定 GPT-5.2-Codex，仅调整 Harness 就把得分从 <b>52.8% 提升到 66.5%</b>，排名从三十名之外进入前五——改进来自失败模式分析与反复修改、评估 Harness。
+  </div>
+</section>
+
+<!-- ============ 7. 编排模式 ============ -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-num">7</span>
+    <h2>编排模式：工作流与自主 Agent</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>工作流（Workflow）：预定义编排</h3>
+      <ul>
+        <li>开发者规定节点、连接与分支条件；节点内部可用 LLM 理解或生成内容。</li>
+        <li><b>优势</b>：流程控制明确，关键步骤、分支、校验点可检查；可落实「金额已确认才能支付」等规则；节点权限与数据范围易限定。</li>
+        <li><b>代价</b>：例外需提前设计分支；例外越多，维护分支成本越高。</li>
+        <li>例：订票流程 = 核实身份 → 搜索确认航班 → 授权付款 → 确认预订；文生图 = 提示词改写 → 图片生成。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>自主 Agent：动态自主决策</h3>
+      <ul>
+        <li>按任务进展与环境反馈选择下一步，适合难以预先列全路径的问题。</li>
+        <li>查询失败可改参数重试、换方式、请用户补充；Harness 记录每次尝试并限制时间 / 资源。</li>
+        <li>模型调用最终输出或返回无工具调用的回复时，Harness 检查结果是否齐全；验证通过才交付，缺产物则告知还缺什么继续执行。</li>
+        <li>适合：修复真实代码问题、操作界面、反复搜索分析的研究任务。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <figure>
+      <img src="../images/revised/fig1-6.svg" alt="自主 Agent 的执行循环">
+      <figcaption>图 1-6 · 自主循环：保留推理、行动、观测与全部退出条件；验证通过才交付，超限或不可恢复则保存进度并报告。</figcaption>
+    </figure>
+    <div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--amber)"></span>混合与选择</h3>
+        <ul>
+          <li>程序规定关键流程、验证条件与权限，需要灵活判断的节点内运行自主 Agent。</li>
+          <li>也可先让自主 Agent 生成工作流，运行系统验证代码、权限与输入后再沿路径执行。</li>
+          <li>优先尝试单次调用；固定步骤反复出现用工作流；需按反馈改路径再引入自主 Agent。</li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:14px">
+        <b>结构的复杂度应由业务约束和实际失败驱动。</b> 先给能力足够的 Agent 明确目标、必要上下文与可组合工具；程序落实权限、原始材料保护、原子发布等必须始终成立的规则；评估发现总在同类任务出错，再加入专门验证器、独立 Agent 或确定性流程。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. 护栏与安全 ============ -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-num">8</span>
+    <h2>护栏与安全性</h2>
+  </div>
+
+  <p style="color:var(--ink-soft);margin-bottom:14px">护栏把约束、验证与纠正落实到系统边界，控制敏感信息暴露、越权操作与不合格输出。评估需同时覆盖<b>漏拦截</b>（危险请求是否放行）与<b>误拒绝</b>（明确允许的任务是否被误拦）。</p>
+
+  <div class="grid cols-3">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>上下文层</h3>
+      <p>关注模型读取什么、如何区分信息来源。</p>
+      <ul>
+        <li>相关性分类：偏离产品任务的请求。</li>
+        <li>安全分类：越狱、提示注入（用户输入或网页 / 文档 / 工具结果间接带入）。</li>
+        <li>内容审核、规则检查与来源标注，区分指令与数据。</li>
+      </ul>
+      <p style="margin-top:8px;font-size:13px">安全关键检查应放在模型上下文之外；不可信内容已影响判断时，同一模型自查容易沿用受影响前提。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>执行层</h3>
+      <p>关注模型提出的操作能否生效。</p>
+      <ul>
+        <li>按可逆性、权限范围、财务影响、数据敏感度划分低 / 中 / 高风险，结合参数动态检查。</li>
+        <li>由独立权限边界落实：受信审查进程、最小权限凭证、沙盒、人工审批。</li>
+        <li>返回回复也是一种行动：PII 过滤、输出验证是否符合用途与品牌。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>数据层</h3>
+      <p>直接控制资源访问与修改。</p>
+      <ul>
+        <li>数据库行级安全策略决定可访问记录。</li>
+        <li>约束与校验器检查写入是否合法；受控视图、存储过程限定可执行操作。</li>
+        <li>受信运行时绑定身份与访问上下文；上层代码遗漏检查，数据层仍可拒绝越权读写。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>人在回路（HITL）</h3>
+      <ul>
+        <li>两类情况尤其适合触发人工介入：<b>超过失败阈值</b>（重试 / 操作次数达上限）；<b>高风险操作</b>（大额退款、付款、难撤销的数据修改）。</li>
+        <li>触发条件写进执行规则：及时停止、保存状态、移交。</li>
+        <li>移交时提供：原始目标、已完成步骤、当前结果、失败原因、待决定事项。</li>
+        <li>用户不在线：保存任务等待，或按预设规则继续低风险独立工作；需授权操作保持待处理。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>事实依据原则</h3>
+      <ul>
+        <li>助手报告的每一个事实，都要有真实观测作依据。</li>
+        <li>口头承诺 ≠ 实际扣减；确认款项减少还需后续账单作为新观测。</li>
+        <li>结论即使动作空间扩展到真实电话，仍受观测空间限制。</li>
+      </ul>
+      <p style="margin-top:8px;font-size:13px;color:var(--muted)">案例：Meta Muse 为每位用户配专属云端电脑，经连接器 / 浏览器 / 自制工具三条途径办事；浏览免请示，发邮件、付款需确认；评测中曾推荐停业餐馆、编造电话号码，被追问后才承认未核实。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. 原则与选型 ============ -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-num">9</span>
+    <h2>构建原则与模型选型</h2>
+  </div>
+
+  <div class="grid cols-3">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>保持简单</h3>
+      <p>从能解决任务的最简单方案开始，评估发现稳定问题后再增加机制。直接调 API 更容易看清输入、输出与控制流；使用框架也要能追踪它如何组织上下文与调用工具。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>保持透明</h3>
+      <p>沿执行记录能找到支付接口回执；任务计划、工具日志、关键决策都可记录，并把进度与待确认事项告诉用户。用户关心：办成没有、下一步谁办理。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>设计好工具接口</h3>
+      <p>ACI 从 Agent 使用方式设计工具：名称直观、参数配例子、返回值便于决策，易误用处加可执行约束。借鉴制造业<b>防呆（Poka-yoke）</b>：枚举限操作类型、参数校验格式、权限限范围。</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--slate)"></span>模型选型要点</h3>
+    <div class="pill-row">
+      <div class="mini"><div class="m-t">选对模型 &gt; 打磨提示词</div><div class="m-d">信息充分、工具可用后仍反复规划 / 工具使用出错，优先比较模型能力。</div></div>
+      <div class="mini"><div class="m-t">闭源快速接入</div><div class="m-d">GPT / Claude 等；同时评估工具调用方式、上下文容量、服务限制与费用。</div></div>
+      <div class="mini"><div class="m-t">开放权重可定制</div><div class="m-d">DeepSeek、Kimi、GLM 等可自部署 / 后训练；数据流向受控、调用量稳定的业务优先评估。</div></div>
+      <div class="mini"><div class="m-t">推理模型优先</div><div class="m-d">多步 Agent 的规划、选工具、核验、恢复都需连续判断；单步分类、固定位置点击可用轻量模型。</div></div>
+      <div class="mini"><div class="m-t">速度按完整任务衡量</div><div class="m-d">多轮顺序调用会累积端到端延迟：20 轮 × 每轮多 2 秒 = 总时长多 40 秒。</div></div>
+      <div class="mini"><div class="m-t">按输入形式查多模态</div><div class="m-d">用任务真实材料评估截图小字、语音打断、视频连续动作等能力。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. 设计模式 ============ -->
+<section id="s10">
+  <div class="sec-head">
+    <span class="sec-num">10</span>
+    <h2>贯穿全书的五个设计模式</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card pattern">
+      <div class="p-ico" style="background:var(--indigo-soft)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f5bd5" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg>
+      </div>
+      <div>
+        <h3>提议者 — 审核者（Proposer–Reviewer）</h3>
+        <p>产出与评判交给两个独立角色；审核者用独立上下文，减少产出方已有结论的影响。审代码看测试输出，审幻灯片看渲染结果，审工具调用检查参数。模型自审容易沿用先前假设。</p>
+      </div>
+    </div>
+    <div class="card pattern">
+      <div class="p-ico" style="background:var(--teal-soft)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f9d8e" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+      </div>
+      <div>
+        <h3>渐进式披露（Progressive Disclosure）</h3>
+        <p>先提供可检索的目录或摘要，再按需加载细节：控制上下文开销，先缩小选择范围。如 Agent Skills 元数据常驻、正文按需加载；分层检索、主动工具发现、分页截断。</p>
+      </div>
+    </div>
+    <div class="card pattern">
+      <div class="p-ico" style="background:var(--amber-soft)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d98a1f" stroke-width="2"><path d="M12 4v16M8 12l4 4 4-4"/></svg>
+      </div>
+      <div>
+        <h3>只增不改（Append-only）</h3>
+        <p>用追加记录表达变化，为缓存、重放和审计保留历史。稳定前缀利于复用 KV Cache；事件式记忆用新事件记录状态变化；接入日志把各类来源事件追加到同一份记录。</p>
+      </div>
+    </div>
+    <div class="card pattern">
+      <div class="p-ico" style="background:var(--rose-soft)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d9536a" stroke-width="2"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/></svg>
+      </div>
+      <div>
+        <h3>边界集 + 保留集（Boundary + Retention）</h3>
+        <p>两个方向验证修改：一组收录希望修好的问题，另一组收录旧版已做对的任务。只测目标样本易把过拟合当进步；只测原有能力又可能接受无效修改。同时检查收益与退化。</p>
+      </div>
+    </div>
+    <div class="card pattern">
+      <div class="p-ico" style="background:#eef1f6">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3c465a" stroke-width="2"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 015 5v1"/></svg>
+      </div>
+      <div>
+        <h3>最小 diff + 可回滚</h3>
+        <p>每次变更范围清楚、有来源，能恢复先前版本。小步修改便于归因到具体变化，失败后易撤回。上下文、产物、参数各有恢复方式：输入快照、产物版本、模型检查点；外部副作用还需补偿机制。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="summary">
+      <div><b>能力来源：</b>Agent 能力来自 LLM、上下文与工具的协同；报价是观测，预算与过往反馈是上下文，模型据此选择接受或继续询问。</div>
+      <div><b>主要工程手段：</b>模型固定时，扩展上下文与工具是提升能力最主要的手段之一；工具、参数、权限与运行环境同时规定行动边界。</div>
+      <div><b>上下文组织：</b>前缀 + 累积历史；工具定义提供能力，工具结果提供事实，历史消息保存进度；ReAct 衔接推理、行动与新观测。</div>
+      <div><b>Harness 价值：</b>模型都能满足基本要求时，上下文管理、工具接口、约束、验证与纠正决定产品能否持续可靠交付。</div>
+      <div><b>编排起步：</b>从最简单方案开始，按需要增加复杂度；单次调用 → 工作流 → 自主 Agent，三者可组合。</div>
+      <div><b>排查线索：</b>越权订单沿数据来源、工具权限、状态变更三条线排查；高风险或超授权操作可停下请人处理。</div>
+    </div>
+    <div>依据《AI Agent 入门》chapter1.md 整理 · 配套原图位于 images/revised/ · 本章对应全书第 2–10 章展开上下文、工具、验证、纠正、评估、后训练与多 Agent 协作。</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

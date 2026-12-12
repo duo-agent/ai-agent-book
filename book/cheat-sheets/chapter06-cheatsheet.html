@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 6 章 · 交互：观测与动作空间的扩展 — Cheat Sheet</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --ink:#1f2430; --ink-soft:#4a5163; --muted:#7a8194;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f1;
+    --indigo:#4f5bd5; --indigo-soft:#eceefc;
+    --teal:#0f9d8e; --teal-soft:#e3f4f2;
+    --amber:#d98a1f; --amber-soft:#fdf1e0;
+    --rose:#d9536a; --rose-soft:#fdecee;
+    --slate:#3c465a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(135deg,#3b46b8 0%,#4f5bd5 55%,#0f9d8e 130%);color:#fff;padding:40px 0 32px}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+  .hero p.lead{font-size:15px;max-width:780px;opacity:.92}
+  .formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .formula-strip .f{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:16px 18px}
+  .f .f-title{font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:6px}
+  .f .f-body{font-size:17px;font-weight:700}
+  .f .f-body small{font-weight:400;opacity:.85;font-size:13px}
+  nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(31,36,48,.06)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px}
+  nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-num{font-size:13px;font-weight:700;color:#fff;background:var(--indigo);width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .sec-head .sec-sub{color:var(--muted);font-size:13px}
+  .grid{display:grid;gap:16px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px rgba(31,36,48,.05)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .card p{color:var(--ink-soft);font-size:14px}
+  .card ul{margin:8px 0 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .card ul li{margin:6px 0}
+  .card ul li b{color:var(--ink)}
+  .tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;margin-right:6px}
+  .tag.indigo{background:var(--indigo-soft);color:var(--indigo)}
+  .tag.teal{background:var(--teal-soft);color:var(--teal)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.rose{background:var(--rose-soft);color:var(--rose)}
+  figure{margin:14px 0}
+  figure img,figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:700;color:var(--slate);font-size:12.5px}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink)}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .table-card table{border-radius:0}
+  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft)}
+  .callout.indigo{border-color:var(--indigo);background:var(--indigo-soft)}
+  .callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .callout.rose{border-color:var(--rose);background:var(--rose-soft)}
+  .callout b{color:var(--ink)}
+  .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .mini{flex:1 1 160px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini .m-t{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mini .m-d{font-size:13px;color:var(--muted)}
+  pre{background:#1f2430;color:#e8ecf5;border-radius:12px;padding:16px 18px;font-size:12.5px;font-family:"JetBrains Mono",Consolas,monospace;overflow-x:auto;line-height:1.7}
+  pre .c{color:#8b93a7}
+  footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+  footer .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+  footer .summary div b{color:var(--indigo)}
+  @media (max-width:900px){.formula-strip,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}footer .summary{grid-template-columns:1fr}}
+  @media print{nav.toc{display:none}body{background:#fff;font-size:12px}.card,figure{break-inside:avoid}section{padding:18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI Agent 入门 · Chapter 6 Cheat Sheet</div>
+    <h1>交互：观测与动作空间的扩展</h1>
+    <p class="lead">底层模型固定时，重新组织或扩展观测与动作接口，往往是提升任务表现最有效的工程手段之一。本章覆盖异步事件驱动、语音、Computer Use 与机器人操作：信息何时到达、行动何时开始、系统何时打断与恢复。</p>
+    <div class="formula-strip">
+      <div class="f"><div class="f-title">三个设计问题</div><div class="f-body">从哪些渠道得知变化 · 何时反应 · 如何恢复</div></div>
+      <div class="f"><div class="f-title">共有次序</div><div class="f-body">观测 → 判断时机 → 选择动作 → 反馈 → 继续/修正/重试/停止</div></div>
+      <div class="f"><div class="f-title">约束范围</div><div class="f-body">设备能力 · 参数 · 权限 · 运行环境</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 模态与时机</a>
+    <a href="#s2">② 异步事件驱动</a>
+    <a href="#s3">③ 接入层</a>
+    <a href="#s4">④ 事件处理机制</a>
+    <a href="#s5">⑤ 兼容与原生异步</a>
+    <a href="#s6">⑥ 语音三范式</a>
+    <a href="#s7">⑦ 语音快慢分工</a>
+    <a href="#s8">⑧ Computer Use</a>
+    <a href="#s9">⑨ 机器人层级规划</a>
+    <a href="#s10">⑩ VLA · 世界模型 · Sim2Real</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1. 模态与时机 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <h2>模态与触发时机</h2>
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--indigo)"></span>三维度：内容组织 / 模态 / 时机</h3>
+    <table>
+      <thead><tr><th>维度</th><th>信息获取与观测接口</th><th>行动与执行接口</th></tr></thead>
+      <tbody>
+        <tr><td><b>内容组织</b>（第二至五章）</td><td>上下文、记忆与知识库组织决策信息</td><td>工具与代码表达可执行操作</td></tr>
+        <tr><td><b>模态</b>（本章）</td><td>语音、屏幕、物理传感器</td><td>说话、点击、关节运动</td></tr>
+        <tr><td><b>时机</b>（本章）</td><td>主动查询、事件推送、连续输入</td><td>跨回合执行、取消、抢占与恢复</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="table-card" style="margin-top:16px">
+    <table>
+      <thead><tr><th>常见尺度</th><th>场景</th><th>观测侧变化</th><th>动作侧处理</th></tr></thead>
+      <tbody>
+        <tr><td>秒至天</td><td>异步与事件驱动</td><td>外部事件唤醒 Agent</td><td>先启动任务，后续事件报告进展与完成</td></tr>
+        <tr><td>数十毫秒至秒</td><td>语音</td><td>连续接收音频</td><td>流式输出，处理插话与停止播放</td></tr>
+        <tr><td>亚秒至秒</td><td>Computer Use</td><td>屏幕持续变化</td><td>操作后重新获取界面状态</td></tr>
+        <tr><td>毫秒级控制周期</td><td>机器人底层控制</td><td>传感器持续反馈</td><td>执行短段动作，响应控制与停止信号</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout indigo">
+    上下文承载某次决策所需信息；观测空间描述可能接收的信息范围；工具提供具体接口，动作空间描述允许执行的动作范围。接口支持原生异步时，可在工具挂起期间接收新要求，结果返回后继续；同步接口则由 Harness 用队列、任务句柄和调度机制组织交互。
+  </div>
+</section>
+
+<!-- ============ 2. 异步事件驱动 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <h2>异步与事件驱动：当世界主动找上门</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>为什么需要异步</h3>
+      <ul>
+        <li>同步调用等待结果返回才能继续；异步先返回任务句柄（查询/管理任务的标识）或约定稍后通知完成，等待期间处理其他工作。</li>
+        <li>对应三件事：<b>长任务与交互分离</b>（后台推进，用户可查进展、补充要求）；<b>事件优先级</b>（紧急停止进控制流程，常规更新进队列，独立查询交并行会话）；<b>中断与恢复</b>（保存状态，记录已发生操作，恢复时重新检查仍有效的条件）。</li>
+        <li>模型 API 对消息先后顺序有约定：有的要求工具调用与结果完整配对后才接受下一轮，有的允许挂起工具并接收后续更新。</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="../images/revised/fig6-1.svg" alt="事件驱动的异步 Agent 架构">
+      <figcaption>图 6-1 · 新消息和工具结果都可进入队列；服务推送、适配器轮询、定时器到期分别产生事件。</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>OpenClaw 四类自动化入口</h3>
+      <ul>
+        <li><b>Hooks（事件钩子）</b>：响应框架内部事件（会话创建、重置、运行生命周期变化）。</li>
+        <li><b>Cron（定时调度）</b>：按时间/周期执行，如 <code>0 9 * * 5</code> 每周五 9 点。</li>
+        <li><b>Heartbeat（心跳）</b>：周期性唤醒 Agent 检查需要关注的事项。</li>
+        <li><b>Webhook（外部回调）</b>：接收外部服务事件，经认证与路由后触发处理。</li>
+      </ul>
+      <p style="margin-top:8px">周报按时运行；持续待办周期检查；新邮件和服务回调靠推送缩短发现时延。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>PineClaw 通话事件</h3>
+      <ul>
+        <li><b>身份验证</b>：客服要求账户持有人输入安全码/一次性密码。</li>
+        <li><b>三方通话</b>：客服要求直接与持有人交谈，及时通知用户接听。</li>
+        <li><b>决策确认</b>：客服提替代方案，前台结合委托与以往偏好判断能否接受；需用户拿主意时把选项发给用户，同时继续核对其他条件。</li>
+        <li>Channel 机制在 Gateway 与 Pine API 间连接通话事件：接通、需要输入、结束分别进入事件流。<b>通知越早送到，双方在电话里空等的时间越短。</b></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--slate)"></span>事件触发三工具与用户沟通</h3>
+    <ul>
+      <li><b>定时器 <code>set_timer</code></b>：一次性（下周一 10 点致电银行）或循环（每小时查健康状况）；保存时区、触发条件、任务标识，提供取消/修改入口；只支持查询的服务用它承担进展轮询。</li>
+      <li><b>后台任务监控 <code>monitor_shell</code></b>：长命令转为进展事件；启动返回任务标识，按新增输出/关键词/状态变化通知，结束报告退出状态与结果。监控交运行时，只在有用进展、错误或停滞时唤醒模型；规则设过滤、合并、频率限制。</li>
+      <li><b>外部事件通道 <code>connect_channel</code></b>：订阅邮件、IM、API 回调；适配器验证来源，把服务标识映射为线程与关联对象，提交统一格式事件。</li>
+      <li><b>用户沟通工具</b>：明确收件人、渠道、内容、附件；模型决定表达什么，Harness 检查目标与权限，消息服务完成投递；最终回复可自动路由回原会话。内容随任务变化：文字进展、图片/文件、结构化卡片、生成式 UI；渠道支持回执时保存状态，失败重试与跨渠道同步进投递记录。</li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <b>多渠道通知与用户召回：</b>按紧急程度、用户偏好、当前状态、消息长度选渠道；通话事件用及时提醒，完整报告走邮件/应用链接。短暂低价可能出现在两次查询之间——消息送晚了用户就错过预订；没有降价的日子定时查询照常运行，用户无需每天读相同消息。长任务完成通知带回成果页面；多渠道策略设去重、静默时段、升级条件（首次提醒未回应是否改用另一渠道）。
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--rose)"></span>虚拟身份与隔离执行环境</h3>
+    <ul>
+      <li><b>倾向为通用助理配置独立虚拟身份</b>：专属办公邮箱、电话号码、存储空间、计算环境，像拥有自己办公账号的秘书；日常工作与用户个人账号分开，便于单独授权、审计和撤销，误操作易限制影响范围。必须访问用户账户的任务，通过限定范围授权取得所需权限。</li>
+      <li>电话号码归谁决定回电谁能接着办：Manus Cue 提供独立号码接听来电并留通话摘要；商家接受助理回拨号码，客服来电就能找到先前经办的助理。</li>
+      <li>虚拟电脑/手机持续运行：虚拟机跑桌面系统，容器隔离进程与依赖，Android 模拟器承载移动应用；隔离范围由网络、挂载、凭证、运行权限共同决定。</li>
+      <li>本地任务要求电脑开机、客户端在线；云端任务需先把允许用于周报的数据上传到任务或云端资料库。认证/验证码/人工确认优先用服务提供的 API 与授权方式；需图形界面认证时经 VNC/RDP 让用户亲自登录，认证期间暂停自动操作；令牌会话按有效期保存，撤销或任务结束按策略清理。</li>
+      <li>Agent 与虚拟环境通过<b>共享文件系统</b>交换数据：上传 CSV → 虚拟电脑读取分析、图表写回共享存储 → 运行时把文件位置交给 Agent → 提供可访问下载入口；大文件保留在存储中，按需读摘要或片段。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 3. 接入层 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <h2>接入层：多种来源，一种事件</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig6-2.svg" alt="接入层：适配器、统一信封与接入日志">
+    <figcaption>图 6-2 · 接入层统一事件进入系统后的形态，保留各来源到达之前的能力差异。</figcaption>
+  </figure>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--indigo)"></span>四类常见来源</h3>
+    <ul>
+      <li><b>对话渠道</b>：产品对话界面、企业微信/飞书/Slack 等 IM、邮件，Agent 可回到原处答复。</li>
+      <li><b>回调</b>：外部服务状态变化时调用的 HTTP 接口，通常带签名，只送通知；投递失败有的自动重试，GitHub 需手动或 API 重新投递。</li>
+      <li><b>消息总线</b>：SQS、Kafka 承载内部业务事件，有明确确认与保留语义。</li>
+      <li><b>定时器、轮询和内部事件</b>：系统自己产生，写入同一份日志。</li>
+    </ul>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>统一信封（envelope）</h3>
+      <ul>
+        <li>适配器把原始消息转为统一格式；信封只记录到达时就能确定的事实，优先级/期限由路由规则补充，客户等级/订单状态由业务系统补充，处理状态另行保存。</li>
+        <li><code>source</code>：来源类型与经过验证的发送者；「已验证」由适配器按签名/令牌/渠道账号判断，正文自我介绍不算，运行时按此项判断权限。</li>
+        <li><code>dedupe_key</code>：去重键，什么算重复由来源语义决定；投递/消息 ID、分区位点挡传输层重投；业务幂等键（退款单号+状态）挡业务重复。用户对话相反：两次说「退款」是两条消息，只按客户端消息 ID 去重。</li>
+        <li><code>raw_ref</code>：原样保存的原始载荷，排查适配器错误只能靠它；<code>reply</code>：出站适配器与目标，支付回调无回复路径则为空；<code>occurred_at</code> 来源发生时间，<code>expires_at</code> 有效期（报价、验证码才填）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>线程与关联 · 确认时机</h3>
+      <ul>
+        <li><b>接入层只在线程内承诺顺序。</b>来源自己的顺序单元映射为 <code>thread</code>：App 一段对话、SQS FIFO 消息组、Kafka 分区键、GitHub Issue/PR 编号。来源不保证顺序时，靠 <code>occurred_at</code> 或版本号识别迟到旧状态。</li>
+        <li><b>关联关系另设字段表达，不改写线程。</b><code>correlation</code> 列出涉及业务对象，任务按关联对象订阅相关线程。四条消息分属四条线程，合并成一条代价大：售后群无关讨论也要排队，线程标识常兼分区键，事后修改要迁移数据。</li>
+        <li><b>先写接入日志再确认来源，不等 Agent 处理完。</b>飞书 3 秒、企业微信 5 秒内要响应，超时重新推送；SQS 可见性超时内未删除会被再取一次。先写日志再确认，各来源投递保证收敛为：<b>每个事件至少进入接入日志一次（at-least-once）</b>，重投那一次由去重键挡掉。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-card" style="margin-top:16px">
+    <table>
+      <thead><tr><th>进度</th><th>记录内容</th><th>由谁维护</th></tr></thead>
+      <tbody>
+        <tr><td><b>来源进度</b></td><td>Kafka 位点、SQS 接收句柄、邮箱读取位置</td><td>适配器</td></tr>
+        <tr><td><b>分派进度</b></td><td>日志中的事件已交给哪些任务</td><td>路由</td></tr>
+        <tr><td><b>任务状态</b></td><td>处理到哪一步、回复是否已经发出</td><td>运行时</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout indigo">
+    把位点当作任务进度，重放日志时已发出的回复会再发一次；分开之后重放只影响分派进度。出站方向对应<b>发件箱（outbox）</b>：发送前记下发送意图和幂等键，收到渠道回执再标记完成。
+  </div>
+
+  <div class="grid cols-3" style="margin-top:16px">
+    <div class="mini"><div class="m-t">时效</div><div class="m-d">报价、验证码、已恢复告警过了时间就失去意义；过 <code>expires_at</code> 的事件只记入轨迹，不再唤醒模型。</div></div>
+    <div class="mini"><div class="m-t">合并</div><div class="m-d">状态型事件（退款状态、订单状态）同一线程积压多条只交最新一条，中间值留日志；消息型事件（顾客消息、主管点击）可成批交给模型，不能丢弃。</div></div>
+    <div class="mini"><div class="m-t">背压</div><div class="m-d">拉取型来源可放慢拉取，积压留在来源；推送型无法让对方暂停，适配器照常写日志、确认，积压转到接入日志，由时效与合并规则消化。</div></div>
+  </div>
+</section>
+
+<!-- ============ 4. 事件处理机制 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <h2>事件处理机制：循环、安全点与三种策略</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>事件循环与会话分工</h3>
+      <ul>
+        <li><b>事件循环（event loop）</b>：从队列取出事件 → 更新任务状态 → 组织模型请求 → 调度工具 → 等待新输入或完成通知。</li>
+        <li>dsh-superagent：Issue 讨论与 PR 讨论分属两个会话线程；同一线程最多一次求值，但可有多张工单订阅。消息送到谁取决于线程和订阅关系；收到消息能做哪些事仍由各工单原有授权决定。</li>
+        <li><b>主会话（Main Session）</b>只接单、回话、写授权，不读代码也不停下来等结果；<b>执行会话（Executor Session）</b>在单独工作目录改代码、跑测试；修好/卡住/要问人时才给主会话发消息，附摘要和读取地址（摘要 + 对象 ID）。承诺只从一个口子发出。</li>
+        <li><b>安全点</b>：运行时先记录已完成消息、仍在运行的调用和当前进度，再切换到新处理步骤。原生异步接口提供运行期间接收更新的协议。</li>
+        <li>取消需执行器配合：模型停止生成后后台工具可能仍在运行；执行器接收取消信号并报告实际状态（类似 Go 任务检查 <code>ctx.Done()</code> 后清理）；已完成的写入、发送、付款经业务流程撤销或补偿。</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="../images/revised/fig6-3.svg" alt="异步事件处理的三种策略">
+      <figcaption>图 6-3 · 排队、取消当前任务、另开循环：分别对应响应时间、操作恢复与资源争用。</figcaption>
+    </figure>
+  </div>
+
+  <div class="table-card" style="margin-top:16px">
+    <table>
+      <thead><tr><th>策略</th><th>适用场景</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr><td><b>取消式 Cancellation-Based</b></td><td>用户停止指令、需立即处理的控制事件</td><td>先停止继续派发相关操作，向正在生成的请求和可取消工具发停止信号，保存已完成消息、工具状态与取消回执；新事件进入决策上下文；未处理队列项保留标识与状态，按关联范围重新排序</td></tr>
+        <tr><td><b>队列式 Queued</b></td><td>常规补充信息和进展更新</td><td>事件进队列，在下一安全点与工具结果一起交给模型；搜索期间补充「只看最近一个月」，返回后模型同时读结果与新条件，再决定筛选或重查</td></tr>
+        <tr><td><b>并行处理 Parallel</b></td><td>与主任务独立、需及时回复的请求</td><td>大批量数据分析期间用户问天气，建立独立会话完成查询；需检查两项任务是否争用同一份资源</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>紧急度与路由</h3>
+      <ul>
+        <li>事件类型提供初步线索：<code>user.interrupt</code>、可信监督指令、系统告警进高优先级通道；<code>user.input</code>、<code>agent.input</code>、<code>tool.result</code>、<code>timer.trigger</code> 再结合内容和任务状态判断。发送者正文自称「紧急」仍按验证过的身份与规则定权限。</li>
+        <li>需理解含义的路由判断用轻量级分类模型：「马上停下来」→ 取消；「今天天气怎么样」→ 可能并行；「报告请用中文」→ 当前任务补充队列。明确停止入口由运行时直接处理，语义分类用于其余消息。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>观测稀疏化与概率校准</h3>
+      <ul>
+        <li>观测空间稀疏化决定哪些消息触发一次新推理：程序先按事件编号过滤重复通知，再让判断模型识别是补充已有任务还是提出新请求。</li>
+        <li>即使模型给出很高概率也可能高估把握：100 条都以约 90% 被判「补充已有任务」，实际只有 60 条属于这类；自动并入就会错过另外 40 条本来的用途。Jev 一类专用判断模型处理选项预先给定的任务，以较低成本和延迟并行给出各选项概率。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. 兼容与原生异步 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <h2>同步兼容方案、任务句柄与原生异步</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>兼容同步接口：五条规则</h3>
+      <ul>
+        <li><b>① 记录完整调用</b>：API 已完成的 assistant 消息和工具调用项写入轨迹，保留调用标识；服务端推理状态按提供商规定续接。</li>
+        <li><b>② 记录真实完成</b>：工具完成后写入实际结果、任务标识、执行状态；执行期间任务管理器持续保存未完成状态。</li>
+        <li><b>③ 切换时报告当前状态</b>：允许此类载荷的接口为待完成调用返回明确状态（「任务仍在后台运行，结果尚未产生」），随后追加用户事件；状态响应中的任务标识连接后续完成通知。</li>
+        <li><b>④ 整理中断后消息</b>：缺中途续接能力时，取消未完成生成，保留已确认完成的消息和工具状态，再提交新请求；未完成输出按接口规定处理，避免半截参数当可执行调用。</li>
+        <li><b>⑤ 批量接收常规事件</b>：补充信息进队列，当前周期结束或指定安全点统一提交，记录哪些已处理。</li>
+      </ul>
+      <p style="margin-top:8px">状态响应只说明当前进度；依赖联系人数据的步骤必须等真实结果到达后继续。任务管理器保存 <code>running / completed / cancelled / failed</code> 状态，发送回复或执行后续工具前检查依赖是否满足。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>任务句柄设计与批量事件</h3>
+      <ul>
+        <li>新设计的长任务工具，把「启动」定义为一次完整操作，立即返回真实任务句柄；模型据此区分「已经启动」和「已经完成」。如 <code>initiate_phone_call</code> 返回任务标识与「正在拨号」状态，<code>phone_call_connected / ended</code> 报告接通和结束。</li>
+        <li>工具说明写清启动操作、返回结构与后续事件；系统再提供按任务 ID 查询、取消、恢复的接口。</li>
+        <li>多个事件一次进上下文时，模型可能只回应最后一条；运行时保留各自处理状态，未回应条件继续可见。状态栏列出未处理信息：<code>[未处理事件 1/4] …</code>；批次摘要提示「1 个工具结果、2 条用户消息、1 个系统提醒」。同一任务编号把启动、进度报告、最终结果串在一起；中途要求停止，再查该编号下有没有取消回执。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig6-4.svg" alt="实验 6-1 事件驱动 Agent 架构">
+    <figcaption>图 6-4 · 实验 6-1：沿事件循环找日历冲突检查和拟稿两步，再到持久层找邮件处理记录。</figcaption>
+  </figure>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>实验 6-1 · 邮件事件基本循环</h3>
+      <ul>
+        <li>新邮件整理为结构化事件按到达顺序处理；接入邮件历史、附件读取、知识查询、通知工具。三封测试邮件：会议邀请触发日历冲突检查并生成接受/拒绝草稿；客户投诉提取关键信息、高优先级标记、通知用户；营销邮件按规则归档。</li>
+        <li>三类故障注入：<b>重复投递</b>（同投递 ID 两次请求，日志只一个事件）；<b>确认前崩溃</b>（写日志后、删 SQS 消息前终止，消息重新可见再读取，日志仍只一个事件）；<b>回执前崩溃</b>（发出回复后、记录回执前终止，重启从日志重放；渠道支持幂等键或能查到已发送消息则不重复发送，两样都没有则标待人工确认）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>实验 6-2 · 并行执行与打断</h3>
+      <ul>
+        <li>后台执行即时响应：启动数秒分析进程立即返回任务标识，等待期间回答当前时间。</li>
+        <li>队列批处理：长任务期间依次补充「用日语回复」「整理成网页」，完成后结果与两条要求作为一批处理。</li>
+        <li>取消与恢复：打断事件记下 T1 进度 18%（0.803s），0.806s 记下退出码 −15；紧接着的 T2 是新任务，4.436s 收到 T2 结果，T1 未触发完成回调。</li>
+        <li>并行进度：三个进程各推进 3%/2%/1%；最快 T1 完成时 T2 68%、T3 34%；进度 ≤50% 的任务被取消，只取消 T3，最后收到 T1、T2 结果——同一运行时既能响应整批停止，也能保留仍有用的并行工作。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig6-6.svg" alt="同步接口兼容与模型原生异步">
+    <figcaption>图 6-6 · 原生异步接口直接允许模型在工具未返回时继续独立工作，并在后续接收结果。</figcaption>
+  </figure>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>GPT-6 Astra 原生异步</h3>
+      <ul>
+        <li><b>异步工具调用</b>：工具定义 <code>async: true</code> 声明异步能力；应用收到完整调用项后启动执行，保存 <code>call_id</code>；结果到达按原标识归还，接续最新响应状态。</li>
+        <li><b>回合中途引导（Mid-turn steering）</b>：用户在模型思考或组织回答时补充「预算降为 1000」「参会人数改为 10」；应用经同一连接发送引导事件，服务端确认接收后按当前响应状态继续处理；断线重连可据保存的事件与响应状态恢复。</li>
+        <li>两项能力可组合：场地查询继续运行，用户新要求进入后续决策，查询返回后再完成选择。原生协议支持时优先用原生；同步兼容层主要服务现有模型和旧接口，模型升级后逐步移除仅用于补齐消息配对的兼容逻辑。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>实验 6-3 · 原生异步与中途引导</h3>
+      <ul>
+        <li>选满足预算与人数要求的最便宜场地：A 1800/30，B 900/12，C 600/8；初始预算 2000、人数 20，应选 A。引导组中途收到更新：预算 1000、人数 10，应选 B。工具等 8 秒返回三个场地报价容量，并返回新生成的回执供检查是否使用了实际到达结果。</li>
+        <li>五组各三次：同步工具、原生异步工具、推理期间引导、异步等待期间引导、不支持引导的模型对照。异步工具组等待期间完成独立清单；两种引导组均按新条件选 B；带工具运行均只执行一次查询并归还原调用；对照模型接口明确回复不支持中途接收新要求。</li>
+        <li>注意：若只记住人数改 10、仍按旧预算 2000 选，A、B 都坐得下，最便宜仍是 B——选对场地还看不出预算是否更新。若原查询已把 B 筛掉（只返回容纳 20 人以上场地），旧列表里改人数也会漏选 B，就得再查一次。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout indigo">
+    <b>可靠异步任务三检查：</b>① <b>结果归属</b>——延迟结果携带原调用标识，映射到对应任务，依赖结果的决策在数据到达后继续；② <b>恢复与取消</b>——保留仍有效工作，更新后续步骤，明确哪些后台任务继续、哪些停止；③ <b>多条要求</b>——预算、人数、地区、截止时间分别进任务状态，最终结果逐项检查这些条件。
+  </div>
+</section>
+
+<!-- ============ 6. 语音三范式 ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <h2>语音：级联 · 端到端 · 全双工</h2>
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>范式</th><th>核心结构</th><th>便于实现的能力</th><th>主要设计问题</th></tr></thead>
+      <tbody>
+        <tr><td><b>级联 Cascading</b></td><td>VAD、ASR、LLM、TTS 分工</td><td>独立替换模块，逐段检查输入输出</td><td>模块间延迟，转录中遗漏的声学信息</td></tr>
+        <tr><td><b>轮次式端到端音频模型</b></td><td>模型直接接收与生成音频</td><td>利用语调、情绪等信息组织回复</td><td>发言结束判断、轮次切换与响应时机</td></tr>
+        <tr><td><b>全双工</b></td><td>持续接收音频并生成输出</td><td>重叠说话、附和、插话与连续交互</td><td>连续状态、输出控制和交互评估</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:16px">
+    <figure>
+      <img src="../images/revised/fig6-7.svg" alt="语音 Agent 串行流水线">
+      <figcaption>图 6-7 · 级联：VAD → ASR → LLM → TTS 按顺序执行。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>级联流水线模块与等待来源</h3>
+      <ul>
+        <li><b>VAD 与端点逻辑</b>：检测语音决定提交时机；静音阈值、噪声与中途停顿是等待/错误来源。语义 VAD 结合语义完整性判断：「我想订……」后继续收音，「周四上午有没有票？」后才交给对话模型。</li>
+        <li><b>ASR</b>：音频转文字；解码耗时、人名与专有名词识别。</li>
+        <li><b>LLM</b>：理解、推理、生成回复；请求排队、首段回复生成。</li>
+        <li><b>TTS 与播放</b>：合成音频送达扬声器；首包合成、网络传输与播放缓冲。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig6-9.svg" alt="单服务台利用率与平均总时间">
+    <figcaption>图 6-9 · M/M/1 模型：$W=S/(1-\rho)$。S=1 秒时利用率 0.5 → 平均总时间 2 秒，0.8 → 5 秒；多出的 3 秒都花在排队上。</figcaption>
+  </figure>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>从串行到流式感知</h3>
+      <ul>
+        <li><b>ASR 边听边转</b>：持续接收音频输出临时转录，后续音频修订不稳定部分，端点确认时给最终文本。</li>
+        <li><b>LLM 推测执行</b>：用临时转录提前准备回复；最终文本确认后检查输入一致与已有工作是否适用，再保留/调整/重新生成；对外发送和业务写入等条件确认后执行。</li>
+        <li><b>LLM 分段输出</b>：一段适合播报的文本完成后即交 TTS，分段保留句意、标点、语调线索。</li>
+        <li><b>TTS 增量合成</b>：音频块逐步返回，文本生成、合成、播放重叠；插话时同时处理生成任务和播放缓冲中尚未播出的内容。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>实验要点</h3>
+      <ul>
+        <li><b>实验 6-4（传统语音 Agent）</b>：WebSocket 送麦克风音频；Silero VAD 检测开口即 <code>speech_start</code>，浏览器停播清空旧音频；静音超 500ms 才 <code>speech_end</code> 交 Whisper tiny 转写。端点判定后三段串行耗时约 <b>6.321 秒</b>（归档报告 6.279 秒用首个 token 代替整段答复时间）；只覆盖后端处理，用户还要等静音认定和音频传到浏览器播放。</li>
+        <li><b>实验 6-5（Qwen2-Audio 模拟流式感知）</b>：逐步扩大音频前缀重新送入；保留 13 次前缀推理，单次约 8–11 秒；中途停顿触发对照路径分段；检出噪声，也误报咳嗽和笑声。</li>
+        <li><b>实验 6-6（MiniCPM-o 4.5 端到端 vs 自级联）</b>：两条路径各对三题，错误位置不同。直接音频把 twelve boxes 听成 8；转录路径保留 12。语速题转录后文字相同、快慢信息丢失，直接音频正确区分语速。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig6-10.svg" alt="全双工语音的输入、输出与 200 毫秒微轮次">
+    <figcaption>图 6-10 · 助手还在说「四」，耳边已传来用户纠正的「不」；下一格停下来，听用户把「周五」说完。</figcaption>
+  </figure>
+  <div class="callout teal">
+    <b>全双工：</b>Moshi 分别建模用户和模型音频流，用并行流表示重叠说话与打断。Thinking Machines Lab 把连续输入输出切成等长短块（200ms 微轮次），模型沿一条序列交替处理输入块、生成输出块；静音也占一格，可以先听一会儿再开口。200ms 是该实现分块长度，从用户插话到扬声器真正停下还要计入处理和播放缓冲耗时。
+  </div>
+</section>
+
+<!-- ============ 7. 语音快慢分工 ============ -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-num">7</span>
+    <h2>认知时序：前台快思考与后台慢思考</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>工具由前台还是后台调用</h3>
+      <ul>
+        <li>前台语音模型能直接调用的工具就由前台调用；委派需四次：前台交代任务 → 后台发起查询 → 后台整理结果 → 前台转述。</li>
+        <li>设前台/后台每次调用耗时 $L_f$、$L_b$，工具耗时 $T$：<b>直接调用约 $2L_f+T$</b>，<b>委派约 $2L_f+2L_b+T$</b>，委派多出的 $2L_b$ 与工具耗时无关。用户记忆类信息运行时查好放进上下文，前台只需一次模型调用，约 $L_f+T$；用户开口前已查好连 $T$ 也省。</li>
+        <li>需多步推理的任务（比较改签方案）交后台；订票涉及扣款出票，无论谁调用工具都等用户确认后下单。航班结果口头概述，完整表格在屏幕上显示。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>实验 6-7 · 四种分工</h3>
+      <ul>
+        <li>前台豆包实时语音 3.0，后台 DeepSeek V4 Pro；五个模拟工具（天气、用户记忆、网页搜索、航班、订票），查航班和订票等 2–5 秒。</li>
+        <li><b>天气查询等待中位数</b>：前台直接调用 2.81 秒，后台委派 6.96 秒。</li>
+        <li>订票 13 个字段四种分工都填对，都在用户确认后下单。</li>
+        <li>口述姓名「陈嘉怡，耳东陈，嘉奖的嘉，怡然的怡」：前台直接订票 10 次全对；转写写成「陈佳宜」，委派时有订单填错姓名。</li>
+        <li>航班结果返回前播放询问天气录音：天气问题都得到回答，原来的航班结果几乎没再说出来。</li>
+        <li><b>委派时前台应把有把握的姓名、数字、用户刚作的更正写进任务说明</b>；运行时记下尚未说出的结果，让前台答完插问后接着报告。</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig6-11.svg" alt="快/慢思考架构与方案对比">
+    <figcaption>图 6-11 · 先回应再深入回答；前台持续交互并接收后台建议；构思与表达按片段并行推进。</figcaption>
+  </figure>
+
+  <div class="grid cols-3">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>方案一：快回应，慢回答</h3>
+      <p>快模型先给简短回应，慢模型后台分析再补详细答案。需管理两次回答一致性：前台区分任务确认与业务结论——「我来核对套餐是否包含这项功能」可立即表达，购买建议等待查询分析；后台结果返回时与已说出内容对照，再组织后续回复。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>方案二：快交互，慢提醒</h3>
+      <p>语音与屏幕分工：口头说重点，原金额/现价/争议明细留屏幕；确认具体操作点选，敏感信息让用户在商家认可界面自行填写，前台只收「验证已完成」状态。同步通话记录给后台时标明谁说了什么；前台被打断、还没播出的半句话要和已说出口的内容区分；两份记录有出入以后台任务说明为准。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>方案三：构思与表达协同</h3>
+      <p>MGRD 关注推理依据的信息（音高、节奏、语调）；MPS 采用构思模块（Formulation Brain）与表达模块（Articulation Brain），构思持续推进，表达按已可用内容与此前输出组织语音，部分表达与后续推理重叠，同时追踪已说内容。</p>
+    </div>
+  </div>
+
+  <div class="callout indigo">
+    <b>模块分工与升级：</b>快慢分工的工程优势是交互能力与推理能力分别演进——更强推理模型发布后可替换后台，前台持续改善倾听、回应、插话体验。推理模型快速迭代、团队需持续升级业务能力时，优先可替换的快慢分工；需中间推理更直接控制表达且有训练资源时，再采用更紧密的协同方案。三个设计维度：<b>音频通路</b>（直接处理声音还是经转录交接）、<b>听说时序</b>（按轮次还是并行推进）、<b>认知分工</b>（实时交互与深度推理如何共享状态、交换结果）。
+  </div>
+  <div class="callout teal">
+    <b>实验 6-8 · 控制标记驱动 TTS（Fish Audio S1）：</b>24 条参考音（四种情绪 × 三档语速 × 两种风格）；解析器把带标记回复转为语音片段和静音片段，逐段选参考音合成。三配置轮换听测：多参考组综合评分最高，单参考组低于无标记组。主 LLM 可在文本加 <code>[THINKING]</code>、<code>[EMO:happy]</code>、<code>[SPEED:0.8x]</code> 标记；控制状态规定作用范围（情绪持续到下次修改，停顿只在当前位置生效）。
+  </div>
+</section>
+
+<!-- ============ 8. Computer Use ============ -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-num">8</span>
+    <h2>Computer Use：GUI 自动化 Agent</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig6-12.svg" alt="Computer Use Agent 感知-思考-行动循环">
+    <figcaption>图 6-12 · 点击成功只表示这一击已发出；下一张截图里输入焦点落在哪里，才决定接下来能否安全输入。</figcaption>
+  </figure>
+
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig6-13.svg" alt="Computer Use 动作空间">
+      <figcaption>图 6-13 · 图形界面动作发给执行端，点击后截图送回模型作为下一轮观测。</figcaption>
+    </figure>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>动作空间三类工具</h3>
+      <ul>
+        <li><b>GUI 操作</b>：鼠标移动、左/右/中键点击、双击、三击、拖拽；细接口可分别表达按下与松开；滚动方向幅度，部分支持修饰键；键盘文本输入、组合键、按住按键；截图与光标位置获取状态；等待接口给页面加载/动画留时间。</li>
+        <li><b>命令执行</b>：持久终端跨调用保留工作目录和环境状态；哨兵字符串识别命令完成并设超时，超时后进程状态仍需执行器检查。</li>
+        <li><b>文件编辑</b>：字符串替换定位修改范围，也可查看、创建、插入、撤销；执行前检查匹配位置与次数，执行后检查差异；文件两次调用间变化先重新读取。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot" style="background:var(--teal)"></span>视觉定位（Grounding）三条路线</h3>
+    <ul>
+      <li><b>Set-of-Mark（SoM）视觉标注</b>：图像上叠加可引用编号，视觉区域与模型输出连接；SAM/SEEM 获取候选区域再放标记；适合缺 DOM 的桌面软件或游戏；要点的控件须落在有编号区域，模型还得看清对应哪个编号。</li>
+      <li><b>结构化元素索引</b>：DOM 描述元素层次，布局信息给显示位置，无障碍树保留角色与可访问名称；CDP 等调试接口识别输入框、按钮、链接并编号。四步：读取 DOM/布局/无障碍信息 → 筛选可交互元素 → 建立编号映射 → 元素描述与标注截图交模型。页面刷新、滚动、动态插入后更新映射，避免过期编号；Canvas、遮挡或不完整语义标注结合截图判断。</li>
+      <li><b>直接预测坐标</b>：模型从截图和目标描述直接输出位置；执行层把图像坐标转换到实际桌面坐标。截图缩放后两套坐标采用同一变换；保持比例加黑边时先减填充偏移再按缩放系数换算；工具层保存实际变换参数。强行改变宽高比会使控件变形，错误反向映射把正确预测落到错误位置。</li>
+    </ul>
+  </div>
+  <figure>
+    <img src="../images/revised/fig6-14.svg" alt="Set-of-Mark 与结构化元素索引">
+    <figcaption>图 6-14 · 模型选中页面右上角 [2]；编号怎样变成对 Submit 按钮的一次点击，由执行层解析并校验。</figcaption>
+  </figure>
+
+  <div class="callout indigo">
+    <b>优先采用 DOM 或无障碍树索引：</b>元素名称、角色、引用直接参与定位，减少模型临时估计像素位置；缺少结构时通用视觉模型先配合 SoM；已接受 GUI 定位训练的模型可直接预测坐标，省去单独标注。注意浏览器资料持久化 ≠ 当前观测有效：远程浏览器暂停后恢复，新同源页面仍能读到此前 localStorage，但旧 CDP 客户端元素引用未必有效；连接断开时使缓存编号与观测失效，重连后重新核对页面、建立映射；结果不确定的提交动作先核对业务状态，不按恢复前截图重复提交。
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>AOI：能看动画、能听声音的观测接口</h3>
+      <ul>
+        <li>两张相隔数秒的截图都显示同一张表单，中间短暂的「同步失败」无法还原。持续变化界面要把动作之间出现过的事件或画面保存下来。</li>
+        <li><b>Agent–Computer Observation Interface</b> 三组件：<b>动作间关键帧采集</b>（像素差异或轻量视觉模型筛选候选帧）；<b>音量门控转写</b>（检测到声音再调 ASR，转录与时间信息加入观测记录）；<b>持久画面描述</b>（关键画面概括为文字，原图移出上下文后仍保存发生过的变化）。</li>
+        <li>消融结果：持久文字描述对收益尤其关键，关键帧精细选择贡献较小；部分模型加入过多图像后反而退化。「页面出现通知」可能成功也可能失败；「同步失败，地址未保存」才保留决定下一步的线索。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--slate)"></span>世界模型与移动端</h3>
+      <ul>
+        <li><b>世界模型</b>为规划提供动作后果预测：<code>当前状态 + click/type/scroll/wait → 预测下一状态</code>。规划器提前比较候选动作，页面加载期间准备后续步骤，真实状态确认后继续；删除文件等操作还需独立执行条件（目标是否正确、是否允许删除、能否恢复、是否需用户确认）。</li>
+        <li>Photon-1：视频帧编码为离散潜在 token，预测后续 token 学习状态变化；状态预测在潜在 token 中完成，辅助图像生成器还原画面供人检查；规划与动作生成直接利用内部表示，省去每步生成完整截图的开销。</li>
+        <li><b>移动端</b>：同一坐标可表示单击/长按/滑动起点，接口需手势类型、持续时间、路径；屏幕旋转、软键盘、系统弹窗改变可操作区域。Android AccessibilityService 获准范围内读界面信息并执行动作。生态壁垒往往比技术问题更难：平台需确定哪些操作可交代理、账户支付数据如何授权、出错如何追踪责任；广告与推荐变现可能因代理缩短浏览路径而受影响。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. 机器人层级规划 ============ -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-num">9</span>
+    <h2>机器人操作：硬件算法分工与层级规划</h2>
+  </div>
+  <div class="callout">
+    整理桌面任务把感知、规划、控制连在一起：夹爪接近杯子时摄像头位置变化；杯子夹起后手臂避开其他物体；纸张第一次没夹住要发现失败并重试。每个动作都改变下一次决策的条件。保持任务和硬件不变，从四个问题分析人机差别：人想完成什么、接下来先做哪个子任务、当前技能输出哪些动作、动作之后环境是否符合计划。
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead><tr><th>层级</th><th>核心问题</th><th>输出</th><th>时间尺度与配置示例</th></tr></thead>
+      <tbody>
+        <tr><td><b>任务目标</b></td><td>人想完成什么</td><td>「把杯子和废纸归位」</td><td>分钟级任务</td></tr>
+        <tr><td><b>长程规划</b></td><td>先做什么、后做什么</td><td>先处理杯子，再处理废纸，最后检查</td><td>秒到分钟</td></tr>
+        <tr><td><b>基本技能</b></td><td>当前要完成哪个状态变化</td><td><code>pick(red_cup)</code>、<code>place(red_cup, tray)</code></td><td>一次技能 1–3 秒</td></tr>
+        <tr><td><b>VLA / 技能策略</b></td><td>当前技能具体怎么动</td><td>夹爪动作、末端位姿或一段关节轨迹</td><td>1–10 Hz 推理配置</td></tr>
+        <tr><td><b>底层控制与安全层</b></td><td>如何稳定、及时地执行</td><td>关节或末端控制量、限速与急停</td><td>数十至上千 Hz</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout indigo">
+    <b>建议把任务顺序与眼前动作分开处理：</b>高层推理需要时间组织计划，底层控制需要及时响应位置与受力变化，两者按各自合适节奏运行。本节为高层模型提供五类工具：<code>observe_scene</code>（观测）、<code>pick</code>（抓取）、<code>place</code>（放置）、<code>verify_state</code>（检查）、<code>stop</code>（停止）。Harness 检查参数、工作区和当前状态，执行器将通过检查的技能转为机械臂动作，处理限速与超时。
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>长程规划与任务分解</h3>
+      <ul>
+        <li>规划器识别物体及目标区域，确定处理顺序，为每步写清开始条件、完成条件和动作限制：<code>处理红色杯子 → 清理黄色纸张 → 检查桌面</code>；「处理红色杯子」再拆为 <code>pick(red_cup) → place(red_cup, tray) → verify_state()</code>。</li>
+        <li>运行完抓取程序只说明程序结束；抬升前还要通过夹爪反馈或新图像判断杯子是否真拿住。抓空重新定位杯子；有人移走托盘，已成功抓取仍然有效，只需重规划放置动作。每个技能对应一个可检查的状态变化，限定动作与时长，返回执行状态和新观测，规划器从实际出错那一步恢复。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>硬件与算法分工 · 实验 6-11/6-12/6-13</h3>
+      <ul>
+        <li><b>实验 6-11（真机遥操作）</b>：标定、限位、急停检查的工作区，键盘/手柄/Joy-Con 遥操作固定任务；记录摄像头画面、操作者输入、机械臂状态、动作时间、抓取失败与重试次数；每轮确认杯子在托盘、废纸在垃圾盒、臂回安全姿态，检查碰撞/越界/人工干预。</li>
+        <li>人在多轮中都能稳定完成而自主系统反复失败，说明硬件已能完成任务，瓶颈在自主控制的算法与反馈。</li>
+        <li><b>实验 6-12（模拟器理想基线）</b>：二维桌面随机生成物体与目标位置，控制器直接读坐标，接近 → 搬运 → 处理下一个；五个随机种子各摆 1/2/3/4 物体，每种 512 回合，合计 <b>10,240 回合全部完成</b>。</li>
+        <li><b>实验 6-13（Gemini Robotics-ER 1.5 自主整理）</b>：沿用硬件与布置，具身推理模型观测规划，五个标定技能；每完成技能获取新观测检查后置条件，失败后按当前状态选重试或停止；急停/越界/无法确认关键状态时直接停止，模型也可 <code>stop</code> 主动结束。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. VLA · 世界模型 · Sim2Real ============ -->
+<section id="s10">
+  <div class="sec-head">
+    <span class="sec-num">10</span>
+    <h2>VLA、世界模型与仿真到现实</h2>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>VLA：视觉—语言—动作模型</h3>
+      <ul>
+        <li>根据当前画面、任务指令和可用机器人状态生成动作：<code>当前观测 + 技能指令 → 动作或动作序列</code>。高层规划器提交 <code>pick(red_cup)</code>，技能策略决定接近方向、何时闭合夹爪、沿什么轨迹抬臂；运动一段后重新获取观测确认夹住，再进入放置。</li>
+        <li><b>动作表示</b>：RT-2 / OpenVLA 将各维度数值量化为离散 token，沿用语言模型生成；π₀ 用流匹配生成连续动作块。前者便于复用自回归生成框架，后者直接建模一段连续动作分布。</li>
+        <li><b>动作分块（action chunking）</b>：模型一次生成一小段未来动作，控制线程按较高频率执行；推理与执行重叠，执行当前块时准备下一块。衔接需处理轨迹连续性与观测时效：手臂伸向杯子时杯子被碰动，剩余动作仍可能指向旧位置——缩短实际执行片段、新观测滚动更新、异常时中断动作。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>VLA 数据与部署条件</h3>
+      <ul>
+        <li><b>训练数据覆盖范围</b>：机器人动作演示远少于互联网文字图像；演示需覆盖材质、形状、摆放姿态、摩擦条件（陶瓷杯与柔软纸杯抓取方向结果不同）。</li>
+        <li><b>动作与后果学习目标</b>：行为克隆主要学示范者当前条件下会采取什么动作；比较多动作后果可增加状态预测或动作结果评价。</li>
+        <li><b>机器人本体与接口</b>：自由度、坐标系、夹爪结构、执行器延迟决定动作如何落到硬件；迁移策略需匹配动作表示、标定参数和控制周期。</li>
+        <li><b>观测时效</b>：动作块执行期间物体可能移动、被遮挡或碰倒；需规定何时获取新观测、何时用它更新剩余动作。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--amber)"></span>世界模型：动作结果预测器</h3>
+    <ul>
+      <li>给定当前状态与候选动作，估计接下来发生什么：<code>当前状态 + 候选动作 → 预测下一状态或未来片段 → 比较候选结果 → 选择动作、重新规划或停止</code>。状态可以是物体位置、是否被夹住等结构化变量，也可以是图像提取的内部表示（V-JEPA 2 → V-JEPA 2-AC 引入动作条件用于机器人规划）。</li>
+      <li>三阶段帮助机器人：<b>动手前</b>分别预测抓取/推动/等待的结果；<b>执行时</b>对照预测与实际观测，发现偏差调整动作或重新规划；<b>训练时</b>利用视频、仿真数据和失败轨迹学习状态变化，减少真机试错。</li>
+      <li>废纸被杯子部分遮住时，比较「先抓纸」「先移开杯子」「换抓取方向」；优先预测与任务直接相关、可以检查的状态变化（纸张是否更容易夹住、杯子是否容易碰倒）。预测范围越长误差越易累积：先预测短期后果，执行一小段，再用新观测重新规划，把预测不确定性纳入选择。硬件限位、急停和实时控制继续由执行系统承担。</li>
+    </ul>
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig6-14.svg" alt="（沿用）结构化定位与观测对照">
+    <figcaption>图 6-14 · 执行之后，系统再根据摄像头和机器人状态检查实际结果，决定继续、重试或更换方案。</figcaption>
+  </figure>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>实验 6-14 · 三种闭环对比</h3>
+      <ul>
+        <li>结构化状态：物体处于「在桌面上 / 已拿起 / 已放置」三阶段，目标区域记录是否可用；抓取废纸时注入至多一次瞬时失败。</li>
+        <li><b>开环执行</b>：按固定顺序完成四个动作。<b>逐步检查</b>：读每次动作后状态，失败后重新获取观测再选可执行步骤。<b>预测式执行</b>：小型神经网络学习「状态+动作 → 下一状态」映射，按预测归位进度为动作排序。</li>
+        <li>无故障回合三种策略都能完成；故障注入概率 50%，每种策略三个种子各 384 回合（每种子 128）。开环仍每回合调 4 次工具，只有 <b>205 回合完成</b>；逐步检查和预测式执行都完成全部 <b>384 回合</b>，平均都调用约 <b>6.93 次</b>——多花的调用让控制器能发现抓空并恢复；本任务只注入一次可恢复故障，预测下一状态没有比直接检查再多挽回回合。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>实验 6-15 · RGB 跨环境测试（Sim2Real）</h3>
+      <ul>
+        <li>圆形表物体、方框表目标区域，模型按相对位置输出左/右/上/下，足够接近输出 <code>grasp</code> 标签。四组视觉策略：固定视觉条件、主要改背景、主要改物体外观、组合多种变化。</li>
+        <li>每测试域每种子 1,024 张合成图像。固定条件策略原域 <b>93.03%</b>，换到带新纹理噪声的目标域降到 <b>54.82%</b>；组合变化训练原域 <b>87.50%</b>，目标域 <b>76.11%</b>；只随机化背景一组在目标域仅 <b>36.88%</b>。</li>
+        <li>域随机化：训练时改变背景、物体外观、光照或噪声，让模型在多种条件下完成相同判断。仿真到现实还需逐项处理画面（背景、光照、相机位置、遮挡）与运动（摩擦、传感器噪声、执行器延迟）差异。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="summary">
+      <div><b>时机是独立问题：</b>光把请求换成语音解决不了。事件队列保留消息来源、任务标识和先后关系，前台按优先级接住新要求，判断原查询继续、取消还是换条件重查。</div>
+      <div><b>异步三件事：</b>长任务与交互分离、事件分级、中断与恢复；先写接入日志再确认来源，去重键挡传输层重投，业务幂等键挡业务重复。</div>
+      <div><b>语音三层分工：</b>音频通路（直接/转录）、听说时序（轮次/并行）、认知分工（前台交互/后台推理）；可替换快慢分工让交互能力与推理能力分别演进。</div>
+      <div><b>GUI 定位优先结构化索引：</b>DOM/无障碍树给名称、角色与引用；缺结构用 SoM 选区域；接受定位训练的模型可直接预测坐标；观测失效后重新核对再操作。</div>
+      <div><b>机器人分层节奏：</b>高层规划安排顺序，技能策略生成运动，底层控制跟踪执行；每个技能对应可检查的状态变化，从实际出错那一步恢复。</div>
+      <div><b>反馈闭环共有序次：</b>获取观测 → 判断当前状态与时机 → 选择回复或动作 → 执行并取得环境反馈 → 继续、修正、重试、停止或重新规划。</div>
+    </div>
+    <div>依据《交互：观测与动作空间的扩展》chapter6.md 整理 · 配套原图位于 images/revised/ · 下一章转入能力改进：任务设计、失败记录与改动比较（第七章评估），后训练、持续进化与多 Agent 协作都要用到这套评估方法。</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

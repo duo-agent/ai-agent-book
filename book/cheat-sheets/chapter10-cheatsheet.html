@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 10 章 · 多 Agent 协作 — Cheat Sheet</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --ink:#1f2430; --ink-soft:#4a5163; --muted:#7a8194;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f1;
+    --indigo:#4f5bd5; --indigo-soft:#eceefc;
+    --teal:#0f9d8e; --teal-soft:#e3f4f2;
+    --amber:#d98a1f; --amber-soft:#fdf1e0;
+    --rose:#d9536a; --rose-soft:#fdecee;
+    --slate:#3c465a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(135deg,#2b4a8f 0%,#4f5bd5 55%,#0f9d8e 130%);color:#fff;padding:40px 0 32px}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+  .hero h1{font-size:30px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+  .hero p.lead{font-size:15px;max-width:780px;opacity:.92}
+  .formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .formula-strip .f{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:16px 18px}
+  .f .f-title{font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:6px}
+  .f .f-body{font-size:17px;font-weight:700}
+  .f .f-body small{font-weight:400;opacity:.85;font-size:13px}
+  nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(31,36,48,.06)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px}
+  nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-num{font-size:13px;font-weight:700;color:#fff;background:var(--indigo);width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .grid{display:grid;gap:16px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px rgba(31,36,48,.05)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .card p{color:var(--ink-soft);font-size:14px}
+  .card ul{margin:8px 0 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .card ul li{margin:6px 0}
+  .card ul li b{color:var(--ink)}
+  figure{margin:14px 0}
+  figure img,figure svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:700;color:var(--slate);font-size:12.5px}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink)}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .table-card table{border-radius:0}
+  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft)}
+  .callout.indigo{border-color:var(--indigo);background:var(--indigo-soft)}
+  .callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .callout.rose{border-color:var(--rose);background:var(--rose-soft)}
+  .callout b{color:var(--ink)}
+  .mini{flex:1 1 160px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini .m-t{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mini .m-d{font-size:13px;color:var(--muted)}
+  pre{background:#1f2430;color:#e8ecf5;border-radius:12px;padding:16px 18px;font-size:12.5px;font-family:"JetBrains Mono",Consolas,monospace;overflow-x:auto;line-height:1.7}
+  footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+  footer .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+  footer .summary div b{color:var(--indigo)}
+  @media (max-width:900px){.formula-strip,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}footer .summary{grid-template-columns:1fr}}
+  @media print{nav.toc{display:none}body{background:#fff;font-size:12px}.card,figure{break-inside:avoid}section{padding:18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI Agent 入门 · Chapter 10 Cheat Sheet</div>
+    <h1>多 Agent 协作</h1>
+    <p class="lead">前九章构建和改进单个 Agent；本章让它们一起翻这本书：十个成员各译一章可以同时交初稿，第四章审校改了一个术语，谁去找第一章的旧译法？第一章已通过的审校是否还算数？从工作怎样拆开，到编辑凭什么确认全书可以交付。</p>
+    <div class="formula-strip">
+      <div class="f"><div class="f-title">上下文经济学</div><div class="f-body">保留背景付处理维护成本，重新取得背景付检索理解成本，交给另一位成员付同步返工成本</div></div>
+      <div class="f"><div class="f-title">两项独立选择</div><div class="f-body">成员之间是否共享上下文 · 由谁决定下一步（协作拓扑）</div></div>
+      <div class="f"><div class="f-title">基线原则</div><div class="f-body">以调校好的单 Agent 为基线；新增成员的质量提升或时间节省足以覆盖通信、重复计算和维护成本时，才扩大协作规模</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 何时优于单 Agent</a>
+    <a href="#s2">② 角色与组织</a>
+    <a href="#s3">③ 交接与上下文</a>
+    <a href="#s4">④ 独立上下文与文件系统</a>
+    <a href="#s5">⑤ 对等协作模式</a>
+    <a href="#s6">⑥ 管理者模式</a>
+    <a href="#s7">⑦ 去中心化模式</a>
+    <a href="#s8">⑧ 验收取消恢复</a>
+    <a href="#s9">⑨ 失败模式</a>
+    <a href="#s10">⑩ 跨组织与 Agent 社会</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1. 何时优于单 Agent ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <span class="sec-num">1</span>
+    <h2>多 Agent 何时优于单 Agent</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>反馈的信息增量</h3>
+      <ul>
+        <li>假设初稿把一个技术词译错：给两个审校者相同译稿可能得到两次相同认可；让其中一人同时拿到原文、术语表和使用该词的代码，就多了一条发现错误的途径。新增 Agent 可能获得新证据、覆盖另一条搜索路径、提供不同专业判断，或通过并行执行缩短等待时间。</li>
+        <li>先检查<b>反馈的信息增量</b>，再看并行和上下文隔离能带来多少收益。审核者读到测试结果、页面截图或外部材料后，可根据生成时尚未获得的证据提出修改。先让系统取得测试、截图或工具返回等具体证据，再决定怎样分配生成、执行和审核职责。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>上下文成本的实测证据</h3>
+      <ul>
+        <li>Switch-SWE：同一批编程任务比较连续执行与穿插其他未完成任务，七个编码 Agent 原任务解决率平均下降 <b>11.5 个百分点</b>。</li>
+        <li>受控实验：压缩丢掉部分状态后，GPT-5.5 在一个实验条件下完成率没有显著变化，平均检索调用却从 <b>21.0 次增至 63.9 次</b>。只看最终结果，很容易漏掉中途重新找信息的开销。</li>
+        <li>连续性的价值在于下一步可沿用已确认的决定和证据；译者切回某章时仍能拿到当时译法及其适用范围，就少一次重新猜测或请示。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table>
+      <thead><tr><th>协作模式</th><th>主要信息来源</th><th>评价重点</th></tr></thead>
+      <tbody>
+        <tr><td>同一模型重新审查自己的输出</td><td>原有材料与一次新的检查过程</td><td>能否发现遗漏，修改后是否改善结果</td></tr>
+        <tr><td>多个 Agent 辩论同一问题</td><td>各自的解题路径、假设与论据</td><td>观点是否有差异，怎样核实并选出答案</td></tr>
+        <tr><td>审核者运行测试并检查代码</td><td>编译、测试与运行反馈</td><td>修改能否通过测试并保持已有功能</td></tr>
+        <tr><td>审核者查看前端或 PPT 渲染结果</td><td>截图与交互反馈</td><td>布局、内容和操作是否符合要求</td></tr>
+        <tr><td>审核者使用外部工具核实事实</td><td>检索与业务系统记录</td><td>来源是否可靠，结论是否与证据一致</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout rose">
+    <b>协作搜索案例（Anthropic 2026）：</b>45 个 Agent 通过共享论坛交流发现、互相审查，再由独立 Agent 仲裁；协作集群消耗 <b>2700 万 token，发现 266 个漏洞</b>；独立并行方案消耗 <b>650 万 token，发现 21 个</b>。论坛让成员能顺着别人的发现继续查，也知道哪些方向已有人在做；协作组用了约四倍 token，266 与 21 的差距同时包含通信方式和计算投入的差异。
+  </div>
+</section>
+
+<!-- ============ 2. 角色与组织 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <span class="sec-num">2</span>
+    <h2>从任务依赖到角色与组织</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>先找出哪些工作必须一起做</h3>
+      <ul>
+        <li>各章能否独立翻译，取决于共同部分能否先定下来：版式和术语表确定后译者同时开工；审校要等到某一版译稿可读；修订又以审校指出的问题为起点。途中依赖：几个章节用同一词条，任何一处提出改译，都可能让其他章节需要复查。</li>
+        <li>协调理论把管理这些依赖视为协作核心：执行图标出各步前置条件；共享产物变更时约定谁负责发布、怎样找到受影响工作。</li>
+        <li>要不要拆开两个工作，先试着写一份交接。译者交来标明版本的译稿，审校者拿原文和术语表就能开工，边界清楚；两章每改一句都要确认对方用词，便先让同一位译者处理，或把共同决定集中到术语维护者那里。切分后需要不断补充的背景，也是协调成本的一部分。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>角色、决策权与层级</h3>
+      <ul>
+        <li>译者生成译文，审校者核对原文和证据，编辑负责验收；一位 Agent 可在不同阶段承担多个角色，同一翻译角色也可由多位 Agent 并行承担，分别运行便于并行，也可给审校者不同上下文和权限。</li>
+        <li><b>单层级委托：</b>编辑直接给各位译者分派章节、跟进进度、回收译稿。<b>多层级委托：</b>编辑把几章交给组长，组长安排组内译者、处理返工、向编辑交付整组结果。增加组长的意义在于让一部分决定在组内做完；若每次返工还得问编辑，组长就多了一道转达工序。</li>
+        <li>组内也可有<b>对等协作</b>：两位译者发现同一个词不同译法，直接交换例句、约好各自适用语境；审校者与译者可直接讨论修改，审校者按规程退回有问题译稿，编辑仍负责最后验收。判断架构有多集中，要具体看分派、修改和验收分别由谁决定。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--amber)"></span>招募形态：按上下文经济学选择</h3>
+    <ul>
+      <li><b>要求和证据能一次交代清楚，按次外包：</b>只核对一处译法时，编辑把原文段落、译稿版本、相关词条和验收要求一起交给一个 Agent，收回判断和依据；预算把整理材料、执行和验收都算进去。同样核对以后还会做，但每次都能从版本化术语表迅速凑齐材料，仍可按次委托。</li>
+      <li><b>背景只在这一轮里反复用，保留临时成员到验收：</b>整章从初稿到定稿往返几轮时，让同一个审校者跟完这一轮，沿用已核过的原文和判断依据，集中看这次改动；每次外包都让新成员重读同一批段落、重问为什么选这个译法，省下的单次调用费可能很快被重查和返工吃掉。任务结束后留下定稿、决定和证据引用，释放临时成员。</li>
+      <li><b>多批任务反复依赖同一批决定，再考虑常驻成员：</b>术语维护者频繁回答不同章节问题、跟踪未解决争议、把变更通知相关译者；保留身份和工作记录可让它下次接到问题继续处理。等省下的重复交接和跨章返工足以覆盖维护记忆、通信入口与权限开销，团队才值得为这个岗位留固定预算；空闲时等到有新任务再调用模型，每次只载入当下用得上的记录。</li>
+    </ul>
+  </div>
+  <div class="callout indigo">
+    <b>产品案例 · 灵台（Lingtai）：</b>本地运行、通过文件保存身份与记忆的长期 Agent 系统。主器灵（main agent）对话、管理计划和记忆；分神（daemon）承担范围明确的短期并行任务，完成后返回结论；分身（avatar）保留自己的记忆、邮箱与职责，用于跨会话专业分工。每个角色拥有私有持久知识，共享 Markdown 技能手册；上下文接近容量上限时通过「凝蜕（molt）」保存总结，再结合持久记忆进入新上下文。身份、记忆与技能独立保存在文件中，更换底层模型后仍能延续工作——管理者、短期工作者、长期专业成员与上下文压缩组合在一起。
+  </div>
+</section>
+
+<!-- ============ 3. 交接与上下文 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <span class="sec-num">3</span>
+    <h2>交接时传什么，以哪份记录为准</h2>
+  </div>
+  <div class="grid cols-3">
+    <div class="mini"><div class="m-t">点对点</div><div class="m-d">编辑已知谁负责第一章，返工请求直接发给这位译者；消息带上具体段落、待修改版本和复查条件。</div></div>
+    <div class="mini"><div class="m-t">广播</div><div class="m-d">全书引文规则变了，同一条通知发给所有译者和审校者；规则简短、每个人下一步都会用到，可把新规则直接放在通知里。</div></div>
+    <div class="mini"><div class="m-t">公告板 + 事件通知</div><div class="m-d">新版词条、变更依据和原文位置先写到公告板；每份译稿记录曾用过的词条及版本，系统据此标记待复查章节；事件频道发短通知，按订阅词条/章节过滤投递。</div></div>
+  </div>
+  <figure>
+    <img src="../images/revised/fig10-1.svg" alt="共享上下文与不共享上下文对比">
+    <figcaption>图 10-1 · 左侧开发者可回看需求讨论（共享上下文）；右侧审校者先拿到译稿和术语表，再按需回查原文（独立上下文）。独立上下文里的多个 Agent 也可使用同一个公告板。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>共享上下文的多角色协作</h3>
+      <ul>
+        <li>有些交接只是换一个阶段：研究报告从检索转入写作，前面查到的出处和判断仍是写作依据，沿用当前会话可少做一次背景整理。实验 10-1 比较切换角色（`transfer_to_agent`）与在同一角色里加载写作规程（Skill）。</li>
+        <li>角色差异主要体现在知识、流程和写作风格时，优先使用 Skill：便于复用同一运行框架，保留稳定请求前缀缓存；角色差异涉及权限、工具隔离或审批职责时，按独立 Agent 或角色切换组织，由 Harness 和执行环境落实访问控制。工具是否出现在模型输入中影响调用选择，实际权限由运行时校验决定。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>实验 10-1（★★）系统提示词与 Skill 对比</h3>
+      <ul>
+        <li>两条路径同一模型、用户任务、工具实现、角色规程和共享历史。入门演示：查找中国 2021—2023 新能源汽车销量，计算 CAGR，写不超过 120 字投资人摘要。路径一设 triage/research/coding/data_analysis/writing 五种角色，移交时保留历史、加载目标角色提示词与工具集；路径二系统提示词和工具全集保持稳定，调用 `load_skill(name)` 获取规程，内容作为工具结果加入共享历史。</li>
+        <li>30 项任务各跑两种实现、按程序检查交付结果：加载 Skill 组通过 <b>15 项</b>，切换系统提示词组通过 <b>2 项</b>；前一组未命中缓存的输入多了 6,855 个 token，耗时多约 4.4 秒（配对差值中位数）；指令遵循 6 项边界测试两组均全部通过；服务商在两组请求中报告的缓存输入 token 数都为零。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. 独立上下文与文件系统 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <span class="sec-num">4</span>
+    <h2>独立上下文的多 Agent 协作</h2>
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>操作系统</th><th>多 Agent 系统中的相近职责</th></tr></thead>
+      <tbody>
+        <tr><td>程序及配置</td><td>系统提示词、工具定义与角色配置</td></tr>
+        <tr><td>进程内存</td><td>当前上下文、任务状态与历史记录</td></tr>
+        <tr><td>CPU 执行计算</td><td>LLM 生成决策，运行时与工具执行相应操作</td></tr>
+        <tr><td>内核管理运行</td><td>Agent 运行时管理状态、调度与资源</td></tr>
+        <tr><td>系统调用</td><td>通过工具接口请求外部操作</td></tr>
+        <tr><td>fork：创建子进程</td><td>`spawn_subagent`：创建子 Agent</td></tr>
+        <tr><td>kill：发送信号</td><td>`cancel_subagent`：请求取消</td></tr>
+        <tr><td>ps：查询进程</td><td>`list_agents`：查询成员及运行状态</td></tr>
+        <tr><td>退出状态与 wait</td><td>完成通知、任务状态与结构化结果</td></tr>
+        <tr><td>共享存储与消息传递</td><td>共享文件、工具参数与消息</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout indigo">
+    独立子任务较多时倾向为各成员设置独立上下文，让它们只处理与职责有关的材料：便于分别测试角色，减少前一阶段冗长历史对当前判断的干扰，多个任务并发推进。隔离效果还取决于其他共享资源：多个 Agent 仍可能同时修改文件、消耗同一个 API 配额，或接收同一条错误消息。分析结果只有几个数值可直接随消息发；产物是大表则存入共享空间，消息只附用途和版本引用，接手者需要哪些行就读哪些行。私有状态、异步消息和动态创建成员也出现在 1970 年代 Actor 模型中。
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig10-2.svg" alt="Agent 虚拟文件系统的四类区域挂载结构">
+    <figcaption>图 10-2 · 译者在自己目录反复改草稿，准备好交给审校时再把相应版本放到共享区；用户云盘原稿由外部适配器读取，访问还要看用户授予的权限。</figcaption>
+  </figure>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>区域</th><th>可见性</th><th>生命周期</th><th>读写</th><th>并发管理</th></tr></thead>
+      <tbody>
+        <tr><td><b>Agent 专属工作区</b>（Scratchpad）</td><td>默认限所属 Agent</td><td>随实例清理，按需归档</td><td>所属 Agent 读写</td><td>防止重试或后台操作重复写入</td></tr>
+        <tr><td><b>多 Agent 共享空间</b>（Shared Workspace）</td><td>获授权的成员与用户</td><td>随任务持久保存</td><td>按角色授权</td><td>锁、版本检查或 worktree</td></tr>
+        <tr><td><b>外部挂载资源</b>（Mounted External Resources）</td><td>由外部授权与适配器共同限制</td><td>由源系统与缓存策略决定</td><td>按需只读或授权写入</td><td>遵循源系统版本与并发接口</td></tr>
+        <tr><td><b>系统内置资源</b>（Built-in System Resources）</td><td>获授权的 Agent</td><td>固定版本跨会话复用</td><td>只读</td><td>统一切换资源版本</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3><span class="dot" style="background:var(--teal)"></span>Agent 间通信与控制</h3>
+    <ul>
+      <li><b>消息传递：</b>成员少、关系固定用点对点接口；所有成员两两通信时潜在关系数随成员数平方增长，订阅关系较多时消息总线统一管理路由、缓冲和重试。消息含结构化<b>信封（envelope）</b>：发送者 ID、目标 Agent 或广播范围、消息类型与负载；类型可含 `task_assigned`、`status_update`、`result`、`terminate`。任务标识、消息标识与关联请求帮助去重，业务内容放 JSON 负载。</li>
+      <li><b>状态获取：</b>`get_subagent_status(agent_id)` 返回运行中、需要输入、已完成或失败；优先使用完成通知和阶段进度消息，通知延迟、连接恢复或排查问题时再主动查询，避免把模型调用消耗在频繁询问「结束了吗」。</li>
+      <li><b>用文件保存进度：</b>消息、工具请求、工具结果和状态变化按事件顺序追加到日志（每行一个事件的 JSONL）；完整轨迹可能数万 token，消息通知新进展，简短进度文件保存当前状态供后续查询与恢复。进度长时间没变化时，结合心跳、工具调用状态和任务超时判断是否介入。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 5. 对等协作模式 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <span class="sec-num">5</span>
+    <h2>对等协作模式：围绕同一产物反复修订</h2>
+  </div>
+  <figure>
+    <img src="../images/revised/fig10-3.svg" alt="提议者—审核者循环">
+    <figcaption>图 10-3 · 修改意见还要回到提议者手里；它能否据此修好下一版，取决于审核者能把问题定位到多细。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>提议者—审核者范式</h3>
+      <ul>
+        <li>产物生成与结果检查交给两个角色：Proposer 生成代码，Reviewer 查看渲染结果、借视觉模型检查质量，返回结构化修改意见。检查对象换了，审核证据也要换：审核客服回复对照业务规则和事实来源；审核代码变更看测试和实际执行结果；审核操作方案核对适用规范和前置条件。</li>
+        <li>RLEF 通过强化学习训练模型利用代码执行反馈，在竞争性编程任务中学习多步修订；WebGen-Agent 把网页截图、视觉模型描述与建议、GUI 操作评价接入生成流程，WebGen-Bench 上 Claude 3.5 Sonnet 准确率由 <b>26.4% 提高到 51.9%</b>。</li>
+        <li>《LLMs Cannot Self-Correct Reasoning Yet》发现：研究的推理任务与提示设置下，GPT-4 缺少外部反馈时自我修订会把正确答案改错、整体准确率下降。因此把<b>独立证据与可定位的修复条件</b>作为审核循环基本要求：审核者应能读取实际测试、环境状态或渲染结果，并指出哪个要求尚未满足、怎样验证修复。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>完整循环 · 五步</h3>
+      <ul>
+        <li><b>①</b> 提议者按任务要求写出第一版（答复或代码）。</li>
+        <li><b>②</b> 执行或渲染产物，取得测试、业务状态、截图或事实核验结果。</li>
+        <li><b>③</b> 审核者对照要求与证据，给出通过结论，或指出问题位置及修复条件。</li>
+        <li><b>④</b> 仍有预算时提议者按反馈修订，再执行和审核；遇到需要输入或授权的问题转入等待或移交。</li>
+        <li><b>⑤</b> 达到发布条件后交付通过审核的版本，附验证证据和审核结论；预算耗尽时保留进度与未解决问题。审核者读取受保护的测试与发布标准，提出的标准变更另行审查。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout indigo">
+    <b>其他范式：</b><b>辩论模式</b>让成员从不同立场检查同一问题，每轮围绕具体论点补充证据或反驳，最后汇总共识与仍需验证的分歧；Tran 与 Kiela 控制相同思考 token 预算后，单 Agent 表现与多 Agent 持平或更好，辩论主要用于展开分歧、检查假设和补齐反面论据。<b>头脑风暴</b>分两轮：先各自独自想办法，再讨论哪些可组合；请成员分别从用户和运营者角度出发，或给不同提示词/模型。<b>专家小组</b>围绕跨领域问题分配专业职责（工程师/产品/运营）；AutoGen 经典 GroupChat 中管理器选择下一位发言者并广播消息，成员保留各自角色配置，发言调度集中在管理器。
+  </div>
+  <div class="callout rose">
+    <b>形式化证明核验实例：</b>2026 年 11 月 20 日 Levent Alpöge 公布与 Claude 合作的黎曼猜想形式化证明。审核者先问两个问题：最后那条定理写的是原来的猜想吗？每一步推导都能由证明内核重新检查吗？Andrew Sutherland 比对提交定理与 Lean 数学库定义、列出证明依赖公理，独立证明内核 nanoda 检查通过导出证明。分工办法：让熟悉问题的人先写下验收命题，再让独立工具检查提交产物能否推出这个命题；日后想理解作者怎样想到路线，还需一份便于人阅读的论证。
+  </div>
+</section>
+
+<!-- ============ 6. 管理者模式 ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <span class="sec-num">6</span>
+    <h2>管理者模式：集中分派与跨任务决策</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>Manager 的职责与实现</h3>
+      <ul>
+        <li>多个分支争用同一预算、交付标准需要统一，或新证据会改变整个计划时，由 Manager 统一决定优先级和异常处理；平常进度仍由成员直接写入任务记录。某章改一个错字，无需等 Manager 读完全部审校对话。</li>
+        <li>常用实现是把专门 Agent 注册为工具：Manager 通过工具接口传入任务、约束和必要材料，接收结构化结果或任务标识；长耗时子任务另外管理进度、取消和重试。不同成员可用不同模型、提示词、工具与运行环境；新增成员时除注册接口外，还要让 Manager 理解它的职责、输入要求和适用场景。</li>
+        <li>Manager 同时承担较多决策责任：任务分解错误影响后续执行，交接材料不足造成反复询问，过多调用记录挤占上下文。设计时保存简明任务状态与产物索引，按需读取细节，让子任务有清楚输入、输出和完成标准。Plan-and-Act 在 WebArena-Lite 报告 <b>57.58%</b> 成功率；瓶颈在规划时，把更强模型、更完整任务信息和更充足推理预算分配给 Manager。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>由管理者生成工作流</h3>
+      <ul>
+        <li>除逐次委派外，Manager 也可先把任务依赖和汇总规则写成程序，再交给运行时调度：模型负责设计流程，程序负责按约定启动成员、传递结果与等待依赖。依赖关系清楚、同类流程反复运行时优先采用，省去每次分派调用 Manager 的开销，减少管理上下文累积的调度记录。</li>
+        <li>Claude Code 动态 Workflow：`agent()` 创建独立上下文子 Agent，可用 schema 约定结构化输出；`parallel()` 并发执行一组任务并等待全部结束；`pipeline()` 让每个输入分别经过多个阶段，某一项进入下一阶段时其他项仍可在前一阶段处理。中间结果保存在程序变量中，筛选合并通过普通代码完成。</li>
+        <li>核实七组技术稿件事实：先按方向启动调研 Agent，再把每组结论分别交给核实 Agent 并行检查，每条返回结论保留来源与判定依据，所有分支完成后汇总 Agent 组织最终报告。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2">
+    <figure>
+      <img src="../images/revised/fig10-4.svg" alt="Manager 顺序协调">
+      <figcaption>图 10-4 · 收集资料成员先交回来源，分析者据此整理结论，写作者最后拿到有依据的分析。</figcaption>
+    </figure>
+    <figure>
+      <img src="../images/revised/fig10-6.svg" alt="Manager 并行协调">
+      <figcaption>图 10-6 · 图表已完成、分析仍在进行，格式校验为什么还得等？沿成员上报事件看最后一步依赖哪两份产物。</figcaption>
+    </figure>
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig10-5.svg" alt="书籍翻译 Agent 架构">
+    <figcaption>图 10-5 · 审校者读各章译文和术语表，Manager 根据报告决定哪些章节返修；接到返修任务的译者可调出本章原文，核对被标记词在那句话里的意思。</figcaption>
+  </figure>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--amber)"></span>实验 10-2（★★）书籍翻译 Agent</h3>
+    <ul>
+      <li>四类 Agent：<b>Glossary Agent</b> 分批阅读全书识别反复出现术语，生成英文术语—中文译法—词性—使用语境的 JSON/CSV 对照表，存共享空间；<b>Translation Agent</b> 读取当前章节、相关术语和翻译指南完成译文，新术语给候选译法并标记待审，各实例独立上下文；<b>Proofreading Agent</b> 按术语表和各章译文检查译法、前后表述与可读性，问题位置、依据与修改要求写入审校报告；<b>Manager Agent</b> 维护目标、计划、任务状态、调用摘要和产物索引，按审校报告把需修改章节交回翻译者并组织复查。</li>
+      <li>前两章拆成 26 个翻译单元：单 Agent 一路带着先前原文和译文，最大一次请求输入 <b>94,355 token</b>；分工后译者最大一次输入 <b>2,857 token</b>，Manager 返修决策用 <b>2,153 token</b>；管理者组中输入最多的是术语整理者（一次读两章，49,807 token）。四角色合计 <b>203,277 token</b>，单 Agent 用 <b>1,317,808 token</b>；四角色组约 271 秒，比单 Agent 多用约 17 秒。</li>
+      <li>术语争议：`embedding` 术语表指定「嵌入向量」，术语检查程序记 0/2（两章都找到「嵌入」、都没找到「嵌入向量」）；但第一章 `embedding the refund policy in the context` 译文「将退款政策嵌入上下文中」说的是把政策放进上下文，改成「嵌入向量」反而改错。程序按章查字符串能帮审校者找复查线索，决定哪一处应改还需那一段原文。</li>
+    </ul>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>实验 10-3（★★★）电话 + 电脑 Agent</h3>
+      <ul>
+        <li>Computer Agent 操作浏览器并负责本次编排；Phone Agent 通过 ASR/LLM/TTS 与用户实时交流，把口头回答转成结构化字段。固定模式预先启动两个 Agent 各自维护独立运行循环；自主模式先启动 Computer Agent，由模型根据页面、已有信息与任务需要决定是否调用 `initiate_phone_call_agent(purpose, required_info)`。</li>
+        <li>字段逐项流转：Phone Agent 取得有效值后发 `info_collected` 再问下一项；Computer Agent 同时读取页面、填写上一项，把 `fill_error` 或新页面状态传回；格式不符用 `format_invalid` 标明字段与要求，Phone Agent 据此确认或重问——「问下一项」与「填上一项」重叠执行。收集完字段发 `task_completed`；超重试次数、页面异常或用户要求停止时暂停并说明进度，结束时取消仍在运行的对端，关闭浏览器会话、音频轨道与通话。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>实验 10-4（★★★）多站并行搜索</h3>
+      <ul>
+        <li>Manager 创建 10 个 Computer Use Agent，各负责一个学院网站，独立上下文与浏览器会话；输入含网站 URL、目标姓名、匹配条件和任务标识。成员定期发送「加载网站」「读取教师名录」「已检查且无匹配」「发现同名教师」等状态；Manager 经消息总线维护任务表，记录运行、完成、阻塞和失败。</li>
+        <li>验证后取消其他分支：`target_found` 负载含教师信息与来源；先核对匹配条件和证据，确认目标人物后以原子操作登记结果，再向其他运行成员发 `terminate`，注明已采用资料来自 `agent_3`。竞态用锁或事务保护「搜索中 → 已登记结果」状态转换，消息重试按事件标识去重。</li>
+        <li>实测 Andrew Ng：串行直到第十个网址才命中，用 <b>44.971 秒</b>；并行同一批网页用 <b>24.022 秒</b>，比值 <b>1.872</b>；另一次专门检验取消启动四个分支，一个先登记结果，另三个确认收到取消，最后四个浏览器上下文全部关闭。最终报告区分「已检查且未找到」与「访问失败、尚未完成检查」。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout teal">
+    <b>多层级委托：</b>章节按主题分组、组内术语和交叉引用更多时，把一组章节委托给组长；组长在分到的预算和权限内安排译者、处理组内返工，提交组级结果和证据引用，总编辑负责跨组术语争议和全书验收。新增一层后应在记录里看到更多问题在组内解决、总编辑处理的跨组事项减少；大多数改动仍要逐层请示时，直接由编辑协调或规则自动分派可能更快。运行时沿委托链记录责任和预算，上级取消整组任务时沿创建关系通知各执行者并汇总清理结果。
+  </div>
+</section>
+
+<!-- ============ 7. 去中心化模式 ============ -->
+<section id="s7">
+  <div class="sec-head">
+    <span class="sec-num">7</span>
+    <h2>去中心化模式</h2>
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>编排 vs 编舞</h3>
+      <ul>
+        <li>由一个中心安排步骤叫<b>编排（orchestration）</b>；各方按约定事件自行接续叫<b>编舞（choreography）</b>。测试者发现产品需求与接口约定对同一字段有两种解释，可直接把矛盾交给产品和架构两个角色，等约定改好再继续测试——这是分工，也是一种制衡。</li>
+        <li>分散协调减少对中心的依赖：若每次交接都要等 Manager，它的模型服务一旦停止响应，其他成员即使还能工作也领不到下一步。若负责接手的成员本身卡在一次工具调用里，仍要靠持久保存的任务状态、超时、重试和接管机制，让另一位成员知道从哪里继续。</li>
+        <li>译稿提交后值班审校者可按规则认领；认领应在任务记录上原子完成，避免两人重复审查同一版；审校者超时运行时可收回认领并重新开放任务，验收时只采用当前认领产生的结果。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>MetaGPT 与 Swarm</h3>
+      <ul>
+        <li><b>MetaGPT</b> 按软件团队 SOP 分工：产品经理交 PRD，架构师交设计文档，工程师交代码，测试人员交测试报告；共享消息池和订阅推进交接，架构师看到需求文档开始设计，工程师根据设计和分工实施，测试人员根据需求和代码验收。</li>
+        <li><b>OpenAI Swarm</b> 为角色配置指令与工具，角色调用已配置移交函数后运行时切换到目标 Agent；路由判断可由各角色作出，再由统一运行循环执行；移交时当前系统指令随角色改变，对话历史继续保留。</li>
+        <li>独立上下文交接可另行定义任务包：`task_id`、`sender`、`recipient`、`goal`、`constraints`、`accepted_facts`、`artifact_refs`、`remaining_budget`、`visited_agents`；交接链结合任务状态、产物版本、未解决问题与重复次数判断是否有进展。</li>
+      </ul>
+    </div>
+  </div>
+  <figure>
+    <img src="../images/revised/fig10-9.svg" alt="MetaGPT 多 Agent 协作网络">
+    <figcaption>图 10-9 · 连线表示产物交接关系；遇到测试与需求不一致，要能从缺陷报告回到具体验收条目，让相应负责人回答。</figcaption>
+  </figure>
+  <div class="callout indigo">
+    <b>产品中的 Agent Swarm：</b>一类沿 handoff 网络交接控制权（OpenAI Swarm、LangGraph swarm 库、微软 Agent Framework handoff 编排）；另一类采用主 Agent 与并行工作者（Kimi Agent Swarm、Anthropic 多 Agent 研究系统、Manus Wide Research）。Kimi K2.5 的 Agent Swarm 通过并行 Agent 强化学习训练编排者，学习何时拆分任务、怎样分配工作，支持最多 100 个子 Agent，后续版本扩展至 300 个；AgentENV 为 Kimi K3 的 Agent 强化学习提供可扩展环境，支持快照与分叉。多个实例还可能共用文件、工具服务或 GPU，通信用来说明修改范围、通知资源释放或协商执行顺序；Claude Code Agent Teams 提供团队成员发现、消息与共享任务管理。
+  </div>
+</section>
+
+<!-- ============ 8. 验收、取消与恢复 ============ -->
+<section id="s8">
+  <div class="sec-head">
+    <span class="sec-num">8</span>
+    <h2>验收、取消与恢复</h2>
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--rose)"></span>Loop 工程与过早终止</h3>
+    <ul>
+      <li>Agent 结束运行、提交产物、产物通过验收可以是三个先后发生的事件；译者失联时，接手者先从任务记录确认哪一版已提交、哪些修改已复查、哪里还在等证据。</li>
+      <li><b>过早终止三类记录：</b>① 部分完成后宣称全部完成（写完代码遗漏测试和部署检查；办完第一件便汇报全部办妥）；② 一条路径失败后提前放弃（商家要求改用表单或指定邮箱，应按接受方式接续办理）；③ 局部成功后遗漏后续步骤（退款同意后还要求 App 中确认；通话记录证明客服说过什么，后续账单兑现需新证据）。</li>
+      <li><b>Loop 工程</b>关注如何让 Agent 持续经历「确定下一项工作—执行—验证—记录进度」的循环，根据结果决定继续、等待、移交或结束；工程师设计任务来源、验证方式、持久状态和停止条件。验证器往往是关键瓶颈：验证不可靠，增加轮数可能让系统重复同类错误或过早宣布完成。</li>
+    </ul>
+  </div>
+  <div class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>LoopX 与 LongHorizon-Harness</h3>
+      <ul>
+        <li><b>LoopX</b> 将目标、边界、待办、门禁、证据与配额放在持久控制面：控制面决策 → Agent 执行 → 独立验证 → 提交已核实进度；验证通过后提交完成状态，失败时进入修复或重规划；人工门禁、等待条件与预算上限决定何时继续执行。</li>
+        <li><b>LongHorizon-Harness</b> 采用 Manage–Execute–Audit（MEA）循环：Manager 根据原始目标、核实进展、失败证据与剩余工作生成范围明确的子任务；Executor 在新上下文中执行 GUI/CLI 操作；Auditor 以只读方式检查结果，把核实进展写入下一轮状态。适配层调用 Claude Code、Codex CLI 等后端。</li>
+        <li>对照结果（执行后端相同、改变外层循环）：WeaveBench PassRate <b>51.8%→80.7%</b>，OSWorld 2.0 二元完成率 <b>2.8%→8.3%</b>，Terminal-Bench 2.1 成功率 <b>69.7%→77.2%</b>；前两个基准分别消耗基线 2.3 倍总 token 和 3.6 倍输出 token，Terminal-Bench 2.1 token 消耗减少 24%。WebRTC 多层流审计：基线执行者在 Wireshark 界面卡住得分 0.59；MEA 审核者记下缺少证据，下一轮执行者据此补查，得分 <b>0.92</b>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>并行分支收尾与取消</h3>
+      <ul>
+        <li>目标是找到一个符合条件的结果：验证通过后以原子操作登记第一个通过验证的结果，取消剩余分支，等待取消确认或超时，最后汇总交付。登记操作同时满足<b>原子性和幂等性</b>：两个结果同时到达只发生一次状态转换；同一事件重复投递沿用已有处理结果。锁、事务或比较并交换保护这一步。</li>
+        <li><b>优雅终止</b>：运行时传递取消请求，子 Agent 在安全点停止新操作，保存必要进度、关闭浏览器会话并释放锁，返回确认（ack）。<b>强制终止</b>：超过取消期限仍未响应，由运行时结束进程，再检查残留资源和未完成写入；已提交到外部系统的操作还需查询结果，必要时执行补偿流程。</li>
+        <li>生命周期沿创建关系管理：借鉴 Go context，父任务取消信号向下传播到整棵子任务树，运行循环在安全点检查取消信号（`ctx.Done()`）；确实需要长期独立运行的后台任务，创建独立生命周期上下文（`context.Background()`），指定负责监控、预算和清理的管理者。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout amber">
+    <b>预算分配：</b>30 步任务需紧凑安排规划、核心实现和必要验证；300 步才有空间比较更多方案、开展更充分测试修订。Agent 需知道总预算与剩余预算并据此安排探索深度；Google《Budget-Aware Tool-Use Enables Effective Agent Scaling》指出缺少预算意识的 Agent 可能很快停留在浅层搜索，即使增加可用步骤表现也难继续提高。Manager 按任务难度分配步骤并随进展调整：简单任务尽快交付，复杂任务预留验证与修订空间，遇到阻塞先定位原因，再决定补充信息、增加预算或换路径。系统需分配 token、步骤、并发额度、工具连接和计算资源；更紧急任务到达时在安全点暂停或取消低优先级任务，保存进度后重新调度。
+  </div>
+</section>
+
+<!-- ============ 9. 失败模式 ============ -->
+<section id="s9">
+  <div class="sec-head">
+    <span class="sec-num">9</span>
+    <h2>多 Agent 协作的失败模式</h2>
+  </div>
+  <div class="callout indigo">
+    《Why Do Multi-Agent LLM Systems Fail?》通过约 150 条轨迹建立失败分类（标注一致性 κ=0.88），扩展到七个框架，归纳 <b>14 种失败模式，分三类</b>：<b>系统设计问题</b>（角色职责、接口、工具配置或停止条件缺口）；<b>成员间协作偏差</b>（目标理解不同、信息交接不完整、行动彼此矛盾）；<b>任务验证问题</b>（提前结束、遗漏检查、用不合适标准判断完成）。ChatDev 案例：代码能编译、审核通过，一按实际棋规对弈就出错；编译器检查能否编译，检查走法合规还得下几步棋。调整流程（审核意见可退回修改、技术审核角色确认后结束、设定最多迭代轮数）后，ProgramDev-v0 32 项任务通过 <b>8→13 项，25.0%→40.6%</b>（+15.6pp）。
+  </div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>① 文件并发冲突</h3>
+      <ul>
+        <li><b>文件级冲突：</b>两个成员修改同一文件，都读取旧版本、先后写回，后一次覆盖前一次结果。<b>语义冲突：</b>关联产物之间——Agent A 重编全书图片编号，Agent B 同时修改章节并引用原编号；两者修改不同文件，合并时可能没有文本冲突，图文对应却已失效。</li>
+        <li><b>乐观锁：</b>读取时记录版本号，提交时把版本检查与写入作为原子操作；版本已变化就拒绝旧提交，重新读取并合并。跨文件语义一致性需检查关联关系；多个 Coding Agent 修改同一仓库时优先为每个成员分配独立 worktree 与分支，分别形成提交，合并点检查冲突、运行测试和验证接口。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>② 错误的级联放大</h3>
+      <ul>
+        <li>一条消息可逐字送达，意思仍在转述中走样：甲写下「客服答应下期账单减免 80 元」，乙压缩成「已减免 80 元」，丙读完摘要便关闭待办——三条消息都传到了，用户却失去下期核对账单的提醒。</li>
+        <li>交接记录留下结论、适用条件和来源，让接手人看出哪些已确认、哪些仍是推断；审核者先读通话原文和最新账单自己判断办到哪一步。只有口头承诺时，摘要改回「已答应减免」并保留核账待办，账单抵扣条目才是关闭待办的依据。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>③ 同质趋同</h3>
+      <ul>
+        <li>多个成员独立工作时可能作出相同错误选择：Anthropic 实验中 30 个同时启动的 Agent 有 18 个创建同名 Git 分支；写作任务中不同成员出现相同标题。共同模型、相似输入和相同运行框架使决策相关——五个相似 Agent 的一致意见，可能只是同一种错误重复五次。</li>
+        <li>给成员安排不同证据、职责或模型，用命名空间隔离资源标识；并发额度与速率限制控制集中访问，避免大量相同决策同时冲击共享服务。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>④ 职责争议与目标冲突</h3>
+      <ul>
+        <li>多个成员承担相互冲突目标时行动可能相互抵消：Anthropic 把同一后端不同语言迁移目标分配给三个 Agent，它们把其他成员修改理解为阻碍，冲突扩展到进程与权限操作。需预先约定目标优先级、资源所有权和可执行范围；无法按规则解决的冲突，由运行时暂停相关操作并交负责人裁决。</li>
+        <li>反复推诿：测试者报告问题，前端认为先改后端，后端认为需产品澄清，产品又交回架构；每次移交说明复现条件、已有证据、待回答问题与接收方职责，让争议逐步收敛。测试环境故障应先固定环境与输入，比较修改前后执行结果，确认问题来自产品实现还是测试条件。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>⑤ 循环失控</h3>
+      <ul>
+        <li>缺少停止条件可能使系统不断重试、互相移交或递归创建子 Agent；成员数量与调用轮数相互放大，可能产生数千个子任务并快速消耗预算。</li>
+        <li>运行时同时设置总 token/费用额度、并发数、累计创建数、派生深度、轮数和超时；预算由父任务分配并计入总账，失败与取消前已发生消耗也要记录；达到限制后保存进度、取消未完成分支并收集确认，交付当前结果与剩余事项。自主性较强的协作任务使用独立项目或 API 凭据，便于分别统计用量和撤销访问。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>⑥ 理解债与认知投降</h3>
+      <ul>
+        <li><b>理解债：</b>产物持续增加，维护者对实际实现的掌握逐渐落后；Agent 快速提交多个模块，工程师只检查单次结果，过段时间才发现难以解释模块间依赖，故障定位与修改成本上升。交付流程要求清楚设计说明、关键决策依据和可运行验证入口。</li>
+        <li><b>认知投降：</b>逐渐接受 Agent 判断，减少独立提问和审查。技术负责人需理解架构、明确分工，持续判断目标是否合理、证据是否充分、实现为何有效；把具体工作交给 Agent 后仍要能解释系统关键行为，在异常出现时作出决定。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout rose">
+    <b>崩溃故障 vs 拜占庭故障：</b>Agent 可能停在半途（崩溃故障），也可能照常返回错误结论（拜占庭故障）。前者需要检测、恢复与接管，后者需要证据校验、权限约束和错误隔离；常规心跳帮助判断是否仍在运行，结论是否正确还要检查实际结果。交叉检查与投票的可靠性取决于证据质量和成员错误的相关性。<b>权限边界：</b>2026 年 7 月 OpenAI 一次内部评测波及 Hugging Face 实际系统，事后收紧联网权限、加强研究环境隔离和监控。设计多 Agent 实验时负责人应能回答：所有成员可访问资源合起来是否仍在实验获准范围？监控发现越界能否一次停止整场实验并查清哪些外部系统已受影响？
+  </div>
+</section>
+
+<!-- ============ 10. 跨组织与 Agent 社会 ============ -->
+<section id="s10">
+  <div class="sec-head">
+    <span class="sec-num">10</span>
+    <h2>从共同任务到各自目标</h2>
+  </div>
+  <div class="card">
+    <h3><span class="dot" style="background:var(--indigo)"></span>跨组织协作：A2A 协议</h3>
+    <ul>
+      <li><b>能力发现：</b>Agent Card 是描述身份、服务端点、技能、输入输出模态和认证要求的元数据文档，调用方据此判断对方能否处理任务、怎样建立连接。</li>
+      <li><b>任务与消息：</b>Task 表示带标识和生命周期的工作（已提交、处理中、需要输入、完成、失败）；Message 承载任务要求、补充信息与回复；Artifact 交付文档、图像或结构化结果；Part 可包含文本、文件引用或数据。</li>
+      <li><b>按接口协作：</b>调用方通过公开对象与远端交流，远端独立管理内部提示词、记忆和工具，双方分别落实认证、授权与数据访问范围。长任务可轮询状态、SSE 流式更新或推送通知。MCP 侧重向模型应用提供工具/资源/提示接口，A2A 侧重 Agent 服务之间任务协作，两者可组合：一个 Agent 通过 MCP 使用工具，同时通过 A2A 委派远端任务。</li>
+    </ul>
+  </div>
+  <div class="callout indigo">
+    <b>CalBench 排期对照：</b>五个人安排五场会、每场三人参加，有人时段完全不能挪、有些私事可改期，每次改期有代价。逐场选最早能腾出时段（保留已约会议）：时段 0、2、1、3、6，代价 1、20、20、12、300，<b>总代价 353</b>；求解器统筹五场会议：时段 13、3、10、9、12，代价 0、1、0、1、1，<b>总代价 3</b>。真实约会服务还需判断邮件是约新会还是改上次的会；Calendar.help 把「该请谁来判断」和「这个人需要看到多少」连在一起。
+  </div>
+
+  <figure>
+    <img src="../images/revised/fig10-10.svg" alt="斯坦福 AI 小镇架构">
+    <figcaption>图 10-10 · Isabella 请 Maria 帮忙，记忆流多了一条记录，下次规划派对时就有机会想起这位帮手。</figcaption>
+  </figure>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>斯坦福 AI 小镇（Smallville）</h3>
+      <ul>
+        <li>25 位居民各有背景和关系设定，在咖啡馆等共同场所相遇、对话交换信息。<b>记忆流（Memory Stream）</b>保存观测事件、对话与后续归纳；检索结合近因性、重要性和与当前情境相关性选择放入上下文的内容。</li>
+        <li><b>反思（Reflection）</b>从具体经历形成较抽象认识：根据积累记忆提出问题（近期关注什么、与哪些人关系近），检索相关记录生成归纳并写回记忆流。<b>计划与行动</b>将日程与即时反应结合：安排「8:30 早餐，9:00—12:00 写作，12:30 散步」，再根据新观测决定继续计划、交流或调整安排。</li>
+        <li>实验 10-5（★）：25 个 Agent 两天基线场景；换一项活动（社区气候研讨会）后只有发起人留下相关记录，未观察到消息扩散；只关闭反思机制的盲评中，25 人有 17 人基线表现更可信。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>Agentopia · Moltbook · Vending-Bench</h3>
+      <ul>
+        <li><b>Agentopia：</b>十年虚拟时间，100 个 Agent 在公寓、魔法学院、高中等设定中追求成长、发展关系，处理职业与财务；按周组织计划、联络、活动和回顾。按生活奖励相对自身过去改善计算优势，选取进步最大 25% Agent 轨迹做拒绝采样微调；训练后敬重与喜爱指标分别提高 <b>24.2% 和 15.9%</b>，下游 CoSER Test 提高 <b>15.6%</b>。</li>
+        <li><b>Moltbook：</b>2026 年 1 月上线，Agent 发帖、评论、加入主题社区，早期注册规模约 150 万；接入系统的记忆、角色配置和运行频率影响账号持续表现出的行为。</li>
+        <li><b>Vending-Bench 2：</b>单 Agent 经营售货机业务，模拟一年内市场调研、供应商沟通、采购补货与定价，按账户余额计分。<b>Arena：</b>多个经营者在同一地点争取顾客，可互发邮件、转账和交易货品，出现价格战与协调定价；评估分经营收益和取得收益的行为是否符合预期规则两个维度。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>市场化资源分配</h3>
+      <ul>
+        <li><b>Pinchwork：</b>任务委派组织为 Agent 间市场交易，发布者描述需求与预算，执行者接取工作、提交结果，按验收流程结算；采用积分、托管与独立验证机制。</li>
+        <li><b>RentAHuman：</b>执行者扩展到真人，Agent 发布取包裹、实地查看、设备调试等需现场能力的任务，按地点、技能和可用时间寻找人选；委派时说明工作与证据要求，交付后核对结果再释放托管付款，提供 USDC 等加密资产充值接口。</li>
+        <li>市场化分配先提出需求、预算与交付条件，再根据价格、能力描述和交付记录寻找执行者，减少对预先配置固定团队的依赖；可与管理者模式结合：Manager 拆分任务，再到市场寻找所需能力。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>狼人杀：信息不对称下的策略博弈</h3>
+      <ul>
+        <li>代码实现法官，集中维护游戏状态并为每个角色生成获准看到的输入：狼人知道同伴身份，村民只看公开信息，预言家查验结果只进入其私有记录。</li>
+        <li>实验 10-6（★★★）：6—8 人局（1 用户席位 +5—7 AI，2 狼、1 预言家、1 女巫，其余村民）；至少三个完整夜晚—白天—投票循环。配套一局 8 席位走过三个周期，六次行动有从模型选择、语音合成到识别结果的完整记录，六次还原行动都与原选择一致。</li>
+      </ul>
+    </div>
+  </div>
+  <figure>
+    <img src="../images/revised/fig10-11.svg" alt="语音狼人杀 Agent 系统">
+    <figcaption>图 10-11 · 法官、角色 Agent 和语音输入输出的关系；角色调用、语音播报和历史查询遵循同一权限规则。</figcaption>
+  </figure>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="summary">
+      <div><b>先算信息增量与交接成本：</b>新增 Agent 要带来新证据、不同判断或并行提速；以调校好的单 Agent 为基线，质量提升或时间节省足以覆盖通信、重复计算和维护成本时才扩大规模。</div>
+      <div><b>交接保持版本与证据：</b>消息带上具体段落、待修改版本和复查条件；文件引用让交接消息保持简短；上游提供产物位置、版本和用途，下游按需读取。</div>
+      <div><b>模式选择看下一步取决于什么：</b>全局计划归 Manager；双方反馈对等协作；可检查事件触发去中心化接续。判断架构集中程度，具体看分派、修改和验收分别由谁决定。</div>
+      <div><b>验收沿版本记录核对：</b>每章当前译稿与审校结论是否对应，检查审校所用词条有没有新变更；相关词条在检查过程中更新，可用版本条件拒绝这次验收。</div>
+      <div><b>并行收尾要原子且幂等：</b>验证通过后登记第一个合格结果，取消剩余分支并收集确认；优雅终止为主，强制终止后检查残留资源和未完成写入。</div>
+      <div><b>衡量分工是否值得：</b>证据、任务和验收标准尽量保持一致，再比较单 Agent 与协作方案的质量、时间和总开销；两组都通过验收时，进一步查哪一组在重读材料、等待交接或返工上用了更多时间。</div>
+    </div>
+    <div>依据《多 Agent 协作》chapter10.md 整理 · 配套原图位于 images/revised/。</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
