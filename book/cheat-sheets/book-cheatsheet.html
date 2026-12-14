@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《深入理解 AI Agent》全书 Cheat Sheet</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --ink:#1f2430; --ink-soft:#4a5163; --muted:#7a8194;
+    --bg:#f4f6fa; --card:#ffffff; --line:#e3e8f1;
+    --indigo:#4f5bd5; --indigo-soft:#eceefc;
+    --teal:#0f9d8e; --teal-soft:#e3f4f2;
+    --amber:#d98a1f; --amber-soft:#fdf1e0;
+    --rose:#d9536a; --rose-soft:#fdecee;
+    --slate:#3c465a; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  header.hero{background:linear-gradient(135deg,#2b4a8f 0%,#4f5bd5 55%,#0f9d8e 130%);color:#fff;padding:44px 0 34px}
+  .hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;text-transform:uppercase;margin-bottom:10px}
+  .hero h1{font-size:32px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+  .hero p.lead{font-size:15px;max-width:820px;opacity:.92}
+  .formula-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .formula-strip .f{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:16px 18px}
+  .f .f-title{font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:6px}
+  .f .f-body{font-size:17px;font-weight:700;line-height:1.5}
+  .f .f-body small{font-weight:400;opacity:.85;font-size:13px}
+  nav.toc{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(31,36,48,.06)}
+  nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px;padding:10px 24px}
+  nav.toc a{color:var(--ink-soft);text-decoration:none;font-size:13px;padding:6px 12px;border-radius:8px}
+  nav.toc a:hover{background:var(--indigo-soft);color:var(--indigo)}
+  section{padding:38px 0 6px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+  .sec-num{font-size:13px;font-weight:700;color:#fff;background:var(--indigo);width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  .sec-head h2{font-size:22px;font-weight:800}
+  .grid{display:grid;gap:16px}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 3px rgba(31,36,48,.05)}
+  .card h3{font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .card h3 .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .card p{color:var(--ink-soft);font-size:14px}
+  .card ul{margin:8px 0 0 0;padding-left:18px;color:var(--ink-soft);font-size:14px}
+  .card ul li{margin:6px 0}
+  .card ul li b{color:var(--ink)}
+  .chapter-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:0 1px 3px rgba(31,36,48,.05);border-top:4px solid var(--indigo)}
+  .chapter-card.c2{border-top-color:#5b8dd6}
+  .chapter-card.c3{border-top-color:var(--teal)}
+  .chapter-card.c4{border-top-color:#3aa38a}
+  .chapter-card.c5{border-top-color:var(--amber)}
+  .chapter-card.c6{border-top-color:#c9772d}
+  .chapter-card.c7{border-top-color:var(--rose)}
+  .chapter-card.c8{border-top-color:#b8455c}
+  .chapter-card.c9{border-top-color:#7a5cc4}
+  .chapter-card.c10{border-top-color:#4f5bd5}
+  .chapter-card .ch-tag{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--muted);margin-bottom:2px}
+  .chapter-card h3{font-size:16.5px;font-weight:800;margin-bottom:8px}
+  .chapter-card p{font-size:13.5px;color:var(--ink-soft);margin-bottom:8px}
+  .chapter-card ul{padding-left:17px;font-size:13px;color:var(--ink-soft)}
+  .chapter-card ul li{margin:4px 0}
+  .chapter-card .numline{margin-top:10px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+  .chapter-card .numline b{color:var(--rose)}
+  figure{margin:14px 0}
+  figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:12px;background:#fff}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:700;color:var(--slate);font-size:12.5px}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink)}
+  .table-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:14px;color:var(--ink-soft)}
+  .callout.indigo{border-color:var(--indigo);background:var(--indigo-soft)}
+  .callout.teal{border-color:var(--teal);background:var(--teal-soft)}
+  .callout.rose{border-color:var(--rose);background:var(--rose-soft)}
+  .callout b{color:var(--ink)}
+  .pipeline{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .pipe-step{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--ink-soft);position:relative}
+  .pipe-step b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:3px}
+  .mini{flex:1 1 170px;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .mini .m-t{font-weight:700;font-size:14px;margin-bottom:4px}
+  .mini .m-d{font-size:13px;color:var(--muted)}
+  footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer .summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+  footer .summary div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--ink-soft)}
+  footer .summary div b{color:var(--indigo)}
+  @media (max-width:900px){.formula-strip,.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}footer .summary{grid-template-columns:1fr}}
+  @media print{nav.toc{display:none}body{background:#fff;font-size:12px}.card,.chapter-card,figure{break-inside:avoid}section{padding:18px 0 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">深入理解 AI Agent · Whole-Book Cheat Sheet</div>
+    <h1>一本书，一个公式，三个问题</h1>
+    <p class="lead">从构建能办事的助手，到检验它为何出错，再到让系统与模型一起改进。全书十章围绕同一个追问展开：这一刻 Agent 知道什么？它能采取哪些行动？它依据什么选择下一步？</p>
+    <div class="formula-strip">
+      <div class="f"><div class="f-title">核心公式</div><div class="f-body">Agent = LLM + 上下文 + 工具<br><small>大脑 · 当前决策视野 · 感官手脚</small></div></div>
+      <div class="f"><div class="f-title">生产分工</div><div class="f-body">Agent = Model + Harness<br><small>决策 · 上下文/工具/循环/约束</small></div></div>
+      <div class="f"><div class="f-title">判断原则</div><div class="f-body">看行动在外界留下的结果<br><small>“客服答应了” ≠ “钱已经退了”</small></div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#s1">① 三个问题</a>
+    <a href="#s2">② 十章地图</a>
+    <a href="#s3">③ 三条主线</a>
+    <a href="#s4">④ 贯穿案例</a>
+    <a href="#s5">⑤ 数字速查</a>
+    <a href="#s6">⑥ 阅读路径</a>
+    <a href="#s7">⑦ 两朵乌云</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">1</span><h2>一个公式，三个问题</h2></div>
+  <figure>
+    <img src="../images/revised/fig0-1.svg" alt="一次账单查询中的 LLM、上下文与工具">
+    <figcaption>图 0-1 · 一次账单查询：第一次作决定时模型只知道“用户对收费有疑问”，第二次已能指出要问哪一笔钱——差别全在上下文里补进了什么。</figcaption>
+  </figure>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>LLM = 决策</h3>
+      <p>负责理解、规划与决策。用强化学习的语言看，它的决策功能近似<b>策略（Policy）</b>：给定上下文，选择下一步动作。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>上下文 = 决策视野</h3>
+      <p>环境信息、对话历史、记忆与知识，加上系统指令、工具定义、任务状态。它决定模型“看得见什么”，也决定这次推理花多少钱。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>工具 = 感官与手脚</h3>
+      <p>搜索、读取、截图带回信息；点击、写入、业务接口调用改变外部状态。<b>观测空间</b>划定能获得哪些观测，<b>动作空间</b>划定允许哪些动作。</p>
+    </div>
+  </div>
+  <div class="callout indigo">
+    <b>为什么要在生产里分成 Model 与 Harness：</b>模型负责决策，Harness 组织上下文、工具接口、运行循环与状态，并实施约束、验证和纠正。Pine 在电话账单协商中摸索出的三件事后来都有了行业名字——<b>Skill</b>（用得着才加载提示词，工具多了改走命令行调用）、<b>Harness</b>（把执行环境、时间、用户工作状态写进状态栏，并约束危险操作）、<b>Loop 工程</b>（一个 Agent 办事、另一个核对账单，发现漏办就交回去补办）。
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">2</span><h2>十章地图：构建、检验、进化、协作</h2></div>
+  <figure>
+    <img src="../images/revised/fig0-2.svg" alt="全书结构：构建 Agent 与提升 Agent 能力">
+    <figcaption>图 0-2 · 左栏把 Agent 搭起来，右栏让它变好；第七章分出三条箭头——拿到评估结果后，按失败原因选择改上下文、改系统还是改模型。</figcaption>
+  </figure>
+  <div class="grid cols-3">
+    <div class="chapter-card">
+      <div class="ch-tag">CHAPTER 1</div>
+      <h3>AI Agent 入门</h3>
+      <p>建立全书的概念框架：核心组成、运行循环、Harness 与编排方式。</p>
+      <ul><li>从产品与工具调用实例切入，看见一次决策的完整闭环</li><li>Model / Harness 分工，以及若干常见编排模式</li></ul>
+      <div class="numline">起点实验：1-1 上下文的关键作用</div>
+    </div>
+    <div class="chapter-card c2">
+      <div class="ch-tag">CHAPTER 2</div>
+      <h3>上下文工程</h3>
+      <p>全书最关键的一章：怎样组织模型当前真正需要的信息。</p>
+      <ul><li>提示设计 → 按需加载 → 历史管理</li><li>用 KV Cache 解释这些做法如何同时影响质量与运行成本</li></ul>
+      <div class="numline">第一次读先记开头三条结论，做过实验再回头看原理</div>
+    </div>
+    <div class="chapter-card c3">
+      <div class="ch-tag">CHAPTER 3</div>
+      <h3>用户记忆和知识库</h3>
+      <p>跨会话保存与取用信息：记住人，也记住资料。</p>
+      <ul><li>用户记忆、RAG、结构化索引</li><li>知识更新：过期资料比没有资料更危险</li></ul>
+      <div class="numline">与第九章呼应：经验先写进记忆，才谈得上持续进化</div>
+    </div>
+    <div class="chapter-card c4">
+      <div class="ch-tag">CHAPTER 4</div>
+      <h3>工具</h3>
+      <p>把外部能力接进系统：获取观测、执行行动、请求协作。</p>
+      <ul><li>工具分类与接口设计</li><li>MCP 接入；执行管理（权限、重试、结果校验）</li></ul>
+      <div class="numline">核心权衡：工具越多越强，指令遵循与选择难度也越高</div>
+    </div>
+    <div class="chapter-card c5">
+      <div class="ch-tag">CHAPTER 5</div>
+      <h3>Coding Agent 与通用 Agent</h3>
+      <p>通用 Agent 的核心思路：以 Coding Agent 为执行核心，以文件系统为工作空间。</p>
+      <ul><li>先讲开发流程，再看多媒体、业务系统等案例</li><li>Agent 写程序解决问题 → 造工具 → 造新的 Agent</li></ul>
+      <div class="numline">“代码生成 + 文件系统”正是 Manus、Claude Code 一类产品的骨架</div>
+    </div>
+    <div class="chapter-card c6">
+      <div class="ch-tag">CHAPTER 6</div>
+      <h3>交互：观测与动作空间的扩展</h3>
+      <p>从模态与时序两个维度扩展交互：异步事件、语音、Computer Use、机器人。</p>
+      <ul><li>持续观测、事件唤醒、跨渠道送达</li><li>快慢路径分离与执行控制（取消、打断、状态同步）</li></ul>
+      <div class="numline">案例：用户话说到一半就改口，助手怎样接住新要求</div>
+    </div>
+    <div class="chapter-card c7">
+      <div class="ch-tag">CHAPTER 7</div>
+      <h3>Agent 的评估</h3>
+      <p>回答两个问题：系统现在有多好？这次改动到底有没有用？</p>
+      <ul><li>成功标准、评估环境与数据集 → 验证器、评分、统计分析</li><li>失败归因；对比实验、消融实验、A/B 测试与特性开关</li></ul>
+      <div class="numline">关键区分：机制指标（计划长度）≠ 目标指标（任务成功率）</div>
+    </div>
+    <div class="chapter-card c8">
+      <div class="ch-tag">CHAPTER 8</div>
+      <h3>模型后训练</h3>
+      <p>用数据与环境更新模型能力，主张优先投入数据质量与训练环境。</p>
+      <ul><li>监督微调、强化学习与奖励设计</li><li>示范学习与探索为何带来不同的泛化表现</li></ul>
+      <div class="numline">结论：只改算法往往收效有限</div>
+    </div>
+    <div class="chapter-card c9">
+      <div class="ch-tag">CHAPTER 9</div>
+      <h3>Agent 的持续进化</h3>
+      <p>把运行经验转成下一个版本：四类载体、验证、发布与恢复。</p>
+      <ul><li>知识 / 指令 / 程序 / 参数四类更新</li><li>在线与离线双循环、分层评估、安全边界</li></ul>
+      <div class="numline">判断标准：改动能否通过独立验证，并能回滚</div>
+    </div>
+    <div class="chapter-card c10">
+      <div class="ch-tag">CHAPTER 10</div>
+      <h3>多 Agent 协作</h3>
+      <p>多个成员何时带来额外价值，以及怎样分工、通信与协调。</p>
+      <ul><li>上下文经济学；是否共享上下文、由谁决定下一步</li><li>对等 / 管理者 / 去中心化三类模式；六类失败模式</li></ul>
+      <div class="numline">全书用“合译一本书”贯穿本章</div>
+    </div>
+  </div>
+  <div class="callout">
+    每章都配实验与思考题，编号“实验 X-Y”，星级表示难度：★ 入门、★★ 需工程经验、★★★ 开放性问题或复杂系统设计。代码集中放在开源仓库 <b>bojieli/ai-agent-book</b>，按 <code>chapterX/README.md</code> 查项目与运行方法。全书插图均已重绘为适合印刷的灰度矢量图。
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">3</span><h2>三条主线：从搭起来，到变好</h2></div>
+  <div class="pipeline">
+    <div class="pipe-step"><b>① 构建（2–6 章）</b>上下文 → 记忆知识 → 工具 → 代码与文件系统 → 交互扩展</div>
+    <div class="pipe-step"><b>② 评估与进化（7–9 章）</b>先量出差距，再决定改数据、改参数还是改系统</div>
+    <div class="pipe-step"><b>③ 协作（10 章）</b>把任务拆给多个成员，并为共享状态与争议设计规则</div>
+  </div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>层次</th><th>改动什么</th><th>典型手段</th><th>什么时候优先</th></tr></thead>
+      <tbody>
+        <tr><td><b>上下文层</b></td><td>模型这一刻看到的信息</td><td>提示重写、按需加载 Skill、历史压缩、检索重排</td><td>信息缺失、过时或太吵；成本高但能力够</td></tr>
+        <tr><td><b>系统层（Harness）</b></td><td>工具、循环、约束、验证</td><td>补工具、加自检、改预算分配、加权限校验</td><td>模型能力足够，却反复在同类步骤失败</td></tr>
+        <tr><td><b>知识层</b></td><td>跨会话的记忆与文档</td><td>用户记忆、RAG、结构化索引、知识更新</td><td>同一错误随资料过期反复出现</td></tr>
+        <tr><td><b>参数层</b></td><td>模型权重与行为倾向</td><td>SFT、RL、奖励设计、数据清洗</td><td>上下文与工具都给足了，模型仍选错</td></tr>
+        <tr><td><b>组织层</b></td><td>成员分工与协调机制</td><td>角色、共享空间、验收与取消、A2A</td><td>单 Agent 上下文装不下，或需要并行与独立审核</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout teal">
+    <b>顺序不能颠倒：</b>先量，再改。第七章的方法用来判断“是不是真变好了”；没有它，一次成功可能只是这次遇到的客服恰好有权减免。拿到失败原因后再分流：知识或流程过时读第九章，报价与工具都给足仍选错才考虑第八章的训练投入。
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">4</span><h2>三个贯穿全书的案例</h2></div>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>账单协商（Pine）</h3>
+      <ul>
+        <li>客服说“可以减免”，助手只能报“答应了”；要说“钱已退”，得等账单出现这笔退款。</li>
+        <li>贯穿：授权记住什么、下一步查什么、事情办到哪一步 → Skill / Harness / Loop 工程的由来。</li>
+        <li>验证原则：<b>判断完成要看行动在外界留下的结果</b>，凭据随业务变，原则不变。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>1200 元订票委托</h3>
+      <ul>
+        <li>一次预算 1200 元的订票任务，串起第一、六、九章。</li>
+        <li>第一章看观测与动作空间；第六章看中途改口、异步事件与快慢路径；第九章看这次经验怎样沉淀成下次的改进。</li>
+        <li>同一件事在三章里换了三种问法：能做什么、变化怎样进来、下次怎样更好。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>合译一本书（第十章）</h3>
+      <ul>
+        <li>十个成员各译一章，术语、审校与验收都要跨章对齐。</li>
+        <li>引出上下文经济学：保留背景、重新检索、交接同步，三种成本必选其一。</li>
+        <li>引出两项选择：<b>成员间是否共享上下文</b>、<b>由谁决定下一步</b>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">5</span><h2>关键数字速查</h2></div>
+  <div class="table-card">
+    <table>
+      <thead><tr><th>结论</th><th>数据</th><th>出处</th></tr></thead>
+      <tbody>
+        <tr><td>只改 Harness 也能显著涨分</td><td>固定 GPT-5.2-Codex，Terminal Bench 2.0 <b>52.8% → 66.5%</b></td><td>第一章 / 后记（LangChain 案例）</td></tr>
+        <tr><td>任务被打断的代价</td><td>Switch-SWE 七个编码 Agent 原任务解决率平均 <b>下降 11.5 个百分点</b></td><td>第十章</td></tr>
+        <tr><td>上下文被压缩后，重找信息的开销浮出水面</td><td>完成率无显著变化，平均检索调用 <b>21.0 → 63.9 次</b></td><td>第十章</td></tr>
+        <tr><td>共享上下文带来的搜索收益</td><td>45 Agent 共享论坛：<b>2700 万 token / 266 个漏洞</b>；独立并行：<b>650 万 / 21 个</b></td><td>第十章（Anthropic 2026）</td></tr>
+        <tr><td>换角色 vs 加载 Skill</td><td>30 项任务：加载 Skill 通过 <b>15 项</b>，切换系统提示词通过 <b>2 项</b></td><td>第十章 实验 10-1</td></tr>
+        <tr><td>分工把单次上下文压下来</td><td>四角色合计 <b>203,277</b> token，单 Agent <b>1,317,808</b>；译者单次最大输入 2,857</td><td>第十章 实验 10-2</td></tr>
+        <tr><td>有视觉反馈的审核者更有效</td><td>WebGen-Bench 上 Claude 3.5 Sonnet <b>26.4% → 51.9%</b></td><td>第十章</td></tr>
+        <tr><td>并行确实省时间</td><td>串行 <b>44.971 s</b> vs 并行 <b>24.022 s</b>（比值 1.872）</td><td>第十章 实验 10-4</td></tr>
+        <tr><td>外层循环独立于模型能力</td><td>MEA：WeaveBench <b>51.8%→80.7%</b>、OSWorld 2.0 <b>2.8%→8.3%</b>、Terminal-Bench 2.1 <b>69.7%→77.2%</b></td><td>第十章（LongHorizon-Harness）</td></tr>
+        <tr><td>验收标准决定“改进”是否成立</td><td>ProgramDev-v0 32 项任务通过 <b>8 → 13 项</b>（25.0% → 40.6%）</td><td>第十章（ChatDev 案例）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout rose">
+    <b>读数字的三条纪律：</b>① 先看任务是否通过，再看拿了多少分；② 机制指标（计划长度、检索次数）说明改动生效，目标指标（成功率、成本）说明是否值得；③ 报告均值时同时看 p95 / p99——大量快请求会掩盖少数卡死的任务。
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">6</span><h2>四条阅读路径</h2></div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--indigo)"></span>从头构建 Agent 产品</h3>
+      <p>通读全书。先用 1–6 章搭起能办事的助手，再用第七章检验它在哪些任务上容易出错；7–9 章讨论怎样根据这些失败改进模型、系统或分工。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>先建立整体认识</h3>
+      <p>依次读 1、2、4、7 章。沿一次工具调用看下去：运行循环 → 模型收到哪些信息 → 工具实际做了什么 → 结果是否符合用户要求。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--amber)"></span>重点学模型训练</h3>
+      <p>先读 1、2 章理解 Agent 的运行方式，再结合第七章的评估方法读第八章，把训练目标与实际任务表现连起来。</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>维护已上线的 Agent</h3>
+      <p>从第七章选一批真实任务做评估。例如助手报了旧价，先查它拿到的是哪一版报价：知识或流程过时读第九章；报价与工具都给足仍反复选错，再读第八章。</p>
+    </div>
+  </div>
+  <div class="callout">
+    <b>前置知识：</b>必需 Python、LLM 使用经验、软件工程常识（命令行、Git、JSON、REST API）。推荐按章补：第八章需机器学习基础；第二、三、七、八章用到向量、矩阵与概率统计；第六章需 HTTP / WebSocket；第二、八章需 Transformer 基础。除第八章外，数学要求不高。
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <div class="sec-head"><span class="sec-num">7</span><h2>后记：两朵乌云与一条护城河</h2></div>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3><span class="dot" style="background:var(--rose)"></span>第一朵乌云：跟上变化的环境</h3>
+      <ul>
+        <li>期望的是“活着”的感觉：边听边想、边说边想，用户话说到一半就开始规划，也能主动发现“这封邮件该处理了”。</li>
+        <li><b>架构上分离快慢路径</b>：前台判断何时接话、何时停下来听，后台检索与推理；查到结果再交回前台决定怎样答复，失效的查询可以取消。</li>
+        <li><b>加快推理</b>：小米 MiMo 在单台通用 8 卡节点实现万亿参数模型 &gt;1000 token/s；Taalas HC1 用模型专用芯片，在 Llama 3.1 8B 上报告约 17000 token/s。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot" style="background:var(--teal)"></span>第二朵乌云：从交互中持续学习</h3>
+      <ul>
+        <li><b>小世界假设</b>：通用知识可被足够大的模型吸收，瓶颈在高质量数据；编程因有公开代码、文档与可执行测试而特别适合。</li>
+        <li><b>大世界假设</b>：公司代码规范、用户 PPT 风格、客户沟通习惯，个体差异大又不断变化，一次预训练覆盖不了，系统必须持续维护记忆、知识与操作方法。</li>
+        <li>经验可以先写成知识文档、指令或程序，经筛选验证后再更新参数——这正是第三章与第九章贯穿的问题。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout indigo">
+    <b>模型会不会吃掉 Harness？</b>“会一层一层地吃下去，而 Harness 会不断走向新的能力前沿。”模型每稳定掌握一种原本靠外部编排实现的能力，相应编排就可以简化；但业务权限、预算与外部操作要留在模型之外——企业今天改了审批规则，助手今天就得按新规办事。对应用团队的建议是：<b>把 Harness 作为短期最锋利的技术杠杆</b>，用它争取时间，再用独特数据、渠道、用户信任与真实场景建立长期优势。
+  </div>
+  <div class="pipeline">
+    <div class="pipe-step"><b>交互模型</b>已有可体验的实现</div>
+    <div class="pipe-step"><b>快速推理</b>已有可测量的实现</div>
+    <div class="pipe-step"><b>触达现实世界的工具</b>正在铺开</div>
+    <div class="pipe-step"><b>面向人与多 Agent 的原生 OS</b>仍待新设计</div>
+    <div class="pipe-step"><b>长期使用中学会判断的持续学习系统</b>仍待新设计</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="summary">
+      <div><b>三问常驻：</b>这一刻知道什么？能采取哪些行动？依据什么选择下一步？新能力来了，先判断它该放在上下文、工具还是模型里。</div>
+      <div><b>先量再改：</b>没有评估，一次成功可能只是运气；机制指标证明改动生效，目标指标证明改动值得。</div>
+      <div><b>结果在外界：</b>判断任务是否完成，看这项行动在外面留下了什么；“答应了”和“已到账”是两件事。</div>
+      <div><b>能穿越迭代的原则：</b>好原则不随模型换代失效；具体凭据随业务变，判断方法不变。</div>
+    </div>
+    <div>依据 introduction.md、chapter1–10.md 与 afterword.md 整理 · 配图为 ../images/revised/fig0-1、fig0-2。</div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
