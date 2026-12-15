@@ -150,7 +150,7 @@
   <div class="grid cols-3" style="margin-top:16px">
     <div class="card">
       <h3><span class="dot" style="background:var(--indigo)"></span>专用工具</h3>
-      <p>为确定操作提供结构化接口：开发者定义参数 Schema、校验规则、执行逻辑与返回格式，便于单独测试和授权；占用量取决于字段、描述和示例长度。</p>
+      <p>为确定操作提供结构化接口：开发者定义参数 Schema、校验规则、执行逻辑与返回格式，便于单独测试和授权；上下文占用量取决于字段、描述和示例长度。</p>
     </div>
     <div class="card">
       <h3><span class="dot" style="background:var(--teal)"></span>通用执行器 + Skill</h3>
@@ -158,7 +158,7 @@
     </div>
     <div class="card">
       <h3><span class="dot" style="background:var(--amber)"></span>设计建议</h3>
-      <p><b>优先通用工具</b>，再按权限、参数和性能需求补专用接口。沙盒解释器配齐 SymPy / NumPy / pandas，模型写代码组合已有库；执行环境负责限制文件、网络与资源访问。专用接口也优先整合功能相近、常一起使用的操作（按功能相似性与场景重叠度合并，如 <code>read_document</code> 用 <code>file_type</code> 区分格式）。</p>
+      <p><b>优先通用工具</b>，再按权限、参数和性能需求补专用接口。沙盒解释器配齐 SymPy / NumPy / pandas，模型写代码用来组合已有库；执行环境负责限制文件、网络与资源访问。专用接口应该优先整合功能相近、常一起使用的操作（按功能相似性与场景重叠度合并，如 <code>read_document</code> 用 <code>file_type</code> 区分格式）。</p>
     </div>
   </div>
 
@@ -249,7 +249,7 @@
 
   <div class="grid cols-3" style="margin-top:16px">
     <div class="mini"><div class="m-t">传输：stdio</div><div class="m-d">本地子进程经标准输入/输出传递 JSON-RPC 消息。</div></div>
-    <div class="mini"><div class="m-t">传输：Streamable HTTP</div><div class="m-d">HTTP 发请求，响应可为 JSON 或 SSE 流逐步返回；替代早期 HTTP+SSE，继续用 SSE 做流式响应。</div></div>
+    <div class="mini"><div class="m-t">传输：Streamable HTTP</div><div class="m-d">HTTP 发请求，响应可为 JSON 或 SSE（Server-Sent Events）流逐步返回；替代早期 HTTP+SSE，继续用 SSE 做流式响应。</div></div>
     <div class="mini"><div class="m-t">三原语分工</div><div class="m-d">工具 = 调用入口；资源 resources = 数据入口（文件、记录，按 URI 列举读取）；提示模板 prompts = 任务入口（可复用消息/任务模板）。</div></div>
   </div>
 
